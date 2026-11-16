@@ -29,40 +29,17 @@ async function syncSpeakers() {
     }
   }
 
-  // Parse Web.config connection string
-  let host = 'localhost';
-  let port = 14333;
-  let database = 'SAIRH';
-  let user = 'sa';
-  let password = process.env.SA_PASSWORD || 'SAdaleenRH@1013';
-
-  const webConfig = path.join(BASE_DIR, 'Web.config');
-  if (fs.existsSync(webConfig)) {
-    const content = fs.readFileSync(webConfig, 'utf8');
-    const m = content.match(/name=["']AIEConnectionString["']\s+connectionString=["']([^"']+)["']/i);
-    if (m) {
-      const parts = {};
-      m[1].split(';').forEach(p => {
-        const idx = p.indexOf('=');
-        if (idx > -1) parts[p.slice(0, idx).trim().toLowerCase()] = p.slice(idx + 1).trim();
-      });
-      const srv = parts['server'] || parts['data source'] || 'localhost';
-      if (srv.includes(',')) {
-        const sp = srv.split(',');
-        host = sp[0].trim();
-        port = parseInt(sp[1].trim(), 10) || 14333;
-      }
-      database = parts['database'] || parts['initial catalog'] || 'SAIRH';
-      user = parts['user id'] || parts['uid'] || 'sa';
-      password = parts['password'] || parts['pwd'] || password;
-    }
+  // The database password is no longer in the code or in Web.config:
+  // it comes from environment variables or the ASP.NET User Secrets file (see AIE/AIE/dbSecrets.js and SECRETS.md).
+  const { getDbConfig } = require(path.join(BASE_DIR, 'dbSecrets.js'));
+  const found = getDbConfig(5000);
+  if (!found) {
+    console.error('[ERROR] No database password configured. See SECRETS.md (User Secrets or DB_PASSWORD).');
+    process.exit(1);
   }
-
-  const configs = [
-    { user, password, server: host, port, database, options: { trustServerCertificate: true, encrypt: false, connectTimeout: 5000 } },
-    { user: 'sa', password: 'SAdaleenRH@1013', server: 'localhost', port: 14333, database: 'SAIRH', options: { trustServerCertificate: true, encrypt: false, connectTimeout: 5000 } },
-    { user: 'sa', password: 'SairhPass2026!', server: 'localhost', port: 14333, database: 'SAIRH_DB', options: { trustServerCertificate: true, encrypt: false, connectTimeout: 5000 } }
-  ];
+  const { source, ...dbConfig } = found;
+  console.log(`[Config] Using the database settings from ${source}.`);
+  const configs = [dbConfig];
 
   let pool = null;
   for (const cfg of configs) {

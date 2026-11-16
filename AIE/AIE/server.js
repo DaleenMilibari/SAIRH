@@ -13,6 +13,7 @@ const path = require('path');
 const url = require('url');
 const querystring = require('querystring');
 const crypto = require('crypto');
+const { getDbConfig } = require('./dbSecrets.js');
 
 const BASE_DIR = __dirname;
 
@@ -54,66 +55,20 @@ try {
   console.info("[SAIRH DB] 'mssql' package not installed in Node.js. Running in local fallback storage mode.");
 }
 
+let dbConfigLogged = false; // say once where the settings come from
 function getDbConfigCandidates() {
-  const candidates = [];
-
-  // 1. Try reading Web.config
-  const webConfigPath = path.join(BASE_DIR, 'Web.config');
-  if (fs.existsSync(webConfigPath)) {
-    try {
-      const content = fs.readFileSync(webConfigPath, 'utf8');
-      const m = content.match(/name=["']AIEConnectionString["']\s+connectionString=["']([^"']+)["']/i);
-      if (m) {
-        const parts = {};
-        m[1].split(';').forEach(p => {
-          const idx = p.indexOf('=');
-          if (idx > -1) parts[p.slice(0, idx).trim().toLowerCase()] = p.slice(idx + 1).trim();
-        });
-        const serverRaw = parts['server'] || parts['data source'] || 'localhost';
-        let host = serverRaw;
-        let port = 14333;
-        if (host.includes(',')) {
-          const split = host.split(',');
-          host = split[0].trim();
-          port = parseInt(split[1].trim(), 10) || 14333;
-        } else if (host.includes(':')) {
-          const split = host.split(':');
-          host = split[0].trim();
-          port = parseInt(split[1].trim(), 10) || 14333;
-        }
-        candidates.push({
-          user: parts['user id'] || parts['uid'] || 'sa',
-          password: parts['password'] || parts['pwd'] || 'SAdaleenRH@1013',
-          server: host,
-          port: port,
-          database: parts['database'] || parts['initial catalog'] || 'SAIRH',
-          options: { trustServerCertificate: true, encrypt: false, connectTimeout: 4000 }
-        });
-      }
-    } catch (e) {}
+  // The database password is no longer in the code or in Web.config: it comes from environment variables
+  // or the ASP.NET User Secrets file (see dbSecrets.js and SECRETS.md). No password set = local mock storage.
+  const cfg = getDbConfig(4000);
+  if (!cfg) {
+    if (!dbConfigLogged) console.info("[SAIRH DB] No database password configured (see SECRETS.md). Running in local fallback storage mode.");
+    dbConfigLogged = true;
+    return [];
   }
-
-  // 2. Default SAIRH config on 14333
-  candidates.push({
-    user: 'sa',
-    password: process.env.SA_PASSWORD || 'SAdaleenRH@1013',
-    server: process.env.DB_SERVER || 'localhost',
-    port: parseInt(process.env.DB_PORT || '14333', 10),
-    database: process.env.DB_DATABASE || 'SAIRH',
-    options: { trustServerCertificate: true, encrypt: false, connectTimeout: 4000 }
-  });
-
-  // 3. Fallback database name SAIRH_DB
-  candidates.push({
-    user: 'sa',
-    password: process.env.SA_PASSWORD || 'SairhPass2026!',
-    server: 'localhost',
-    port: 14333,
-    database: 'SAIRH_DB',
-    options: { trustServerCertificate: true, encrypt: false, connectTimeout: 4000 }
-  });
-
-  return candidates;
+  const { source, ...connection } = cfg;
+  if (!dbConfigLogged) console.info(`[SAIRH DB] Using the database settings from ${source}.`);
+  dbConfigLogged = true;
+  return [connection];
 }
 
 let connectingPromise = null;
