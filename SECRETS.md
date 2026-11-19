@@ -1,4 +1,4 @@
-# Database password – where it lives now
+# Database password and API keys – where they live now
 
 The database password is **not** in `Web.config`, `server.js` or any other file in git any more.
 Each computer keeps it in its own **User Secrets** file, outside the project:
@@ -21,6 +21,22 @@ It asks for the server, database, user and password (the password is not shown o
 Or copy `AIE/AIE/secrets.example.xml` to the path above and fill it in by hand.
 In Visual Studio: right-click the AIE project → **Manage User Secrets** opens the same file.
 
+## API keys and other secret settings
+
+`Web.config`'s `<appSettings configBuilders="SecretSettings">` reads the same `secrets.xml`, so these never go in git either:
+
+| Secret name | Used for | Needed? |
+|---|---|---|
+| `Gemini:ApiKey` | the website chatbot (`ChatController`) | only if you test the chatbot |
+| `EncryptionKey` | `DBFunction` encrypt/decrypt | only where encrypted data is used. It must be **the same on every computer and server**, or old data can't be read. Get it from the team lead, never from git or chat |
+
+`setup-secrets.ps1` asks for both (press Enter to skip). `SecretSettings` is *Greedy*: a key in `secrets.xml` is added
+even if `Web.config` doesn't list it, so `EncryptionKey` needs no placeholder.
+
+Note: `DBFunction.cs` on `main` still has an old encryption key written in the code (nothing on `main` calls those functions
+today). When the code is updated to read `EncryptionKey` from the settings, that old key should be removed from the code and
+**replaced with a new one**, because it is in the git history.
+
 ## Servers / CI (no User Secrets file)
 
 The Node tools also accept environment variables:
@@ -33,4 +49,4 @@ For IIS / Azure, set the connection strings in the host's configuration instead 
    Moving it out of the files stops new leaks; only a new password makes the old one useless.
 2. **Stop using `sa`.** `sa` is the full administrator of SQL Server. The website should use its own login that can only
    read/write the SAIRH tables.
-3. Never commit `secrets.xml`, real connection strings or `.env` files.
+3. Never commit `secrets.xml`, real connection strings, API keys or `.env` files.
