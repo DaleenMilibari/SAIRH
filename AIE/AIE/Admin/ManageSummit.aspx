@@ -1,4 +1,4 @@
-<%@ Page Title="Summit Management (Admin) | SAIRH 2026" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="ManageSummit.aspx.cs" Inherits="AIE.Admin.ManageSummit" %>
+<%@ Page Title="Summit Management (Admin) | SAIRH 2027" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="ManageSummit.aspx.cs" Inherits="AIE.Admin.ManageSummit" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="<%= ResolveUrl("~/Content/css/admin.css") %>" rel="stylesheet" />
@@ -70,11 +70,11 @@
                         </div>
                         <div class="admin-form-group">
                             <label>Start Date</label>
-                            <input type="date" id="txtStartDate" class="admin-form-input" value="2026-12-12" />
+                            <input type="date" id="txtStartDate" class="admin-form-input" value="2027-03-28" />
                         </div>
                         <div class="admin-form-group">
                             <label>End Date</label>
-                            <input type="date" id="txtEndDate" class="admin-form-input" value="2026-12-13" />
+                            <input type="date" id="txtEndDate" class="admin-form-input" value="2027-03-29" />
                         </div>
                         <div class="admin-form-group">
                             <label>Venue (English)</label>

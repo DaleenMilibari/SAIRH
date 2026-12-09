@@ -1,4 +1,4 @@
-<%@ Page Title="المسار الشخصي للقمة - SAIRH 2026" Language="C#" MasterPageFile="~/Ar_Sa/PublicAr.Master" AutoEventWireup="true" CodeBehind="Survey.aspx.cs" Inherits="AIE.Ar_Sa.Survey" %>
+<%@ Page Title="المسار الشخصي للقمة - SAIRH 2027" Language="C#" MasterPageFile="~/Ar_Sa/PublicAr.Master" AutoEventWireup="true" CodeBehind="Survey.aspx.cs" Inherits="AIE.Ar_Sa.Survey" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>
@@ -206,7 +206,7 @@
             </h1>
             <div style="width: 80px; height: 3px; background: linear-gradient(90deg, #38bdf8, #2563eb); margin: 0 auto; border-radius: 2px;"></div>
             <p class="text-secondary mx-auto mt-4" style="max-width: 760px; font-size: 1.15rem; line-height: 1.8;">
-                أخبرنا باهتماماتك وسنقترح عليك أجنحة الرعاة والعروض البحثية الأكثر توافقاً مع اهتماماتك وتخصصك في SAIRH 2026.
+                أخبرنا باهتماماتك وسنقترح عليك أجنحة الرعاة والعروض البحثية الأكثر توافقاً مع اهتماماتك وتخصصك في SAIRH 2027.
             </p>
         </div>
     </section>
@@ -220,7 +220,7 @@
             </div>
             <div>
                 <h4 class="text-white font-weight-bold mb-1">
-                    أهلاً بك في SAIRH 2026، <asp:Literal ID="LitUserName" runat="server">المشارك الكريم</asp:Literal>!
+                    أهلاً بك في SAIRH 2027، <asp:Literal ID="LitUserName" runat="server">المشارك الكريم</asp:Literal>!
                 </h4>
                 <p class="text-light mb-0 small" style="opacity: 0.9;">
                     تم إنشاء حسابك بنجاح! نرجو تعبئة هذا الاستبيان القصير (دقيقة واحدة) لمساعدتك في استكشاف الأجنحة المتوافقة وتلوين خريطة المعرض الخاصة بك.
@@ -234,7 +234,7 @@
         <div class="survey-glass-card">
             <div class="survey-num">01</div>
             <div>
-                <h2 class="survey-q-title">ما المجالات التي تهتم باستكشافها أكثر في SAIRH 2026؟</h2>
+                <h2 class="survey-q-title">ما المجالات التي تهتم باستكشافها أكثر في SAIRH 2027؟</h2>
                 <p class="survey-q-subtitle">يمكنك اختيار أكثر من خيار.</p>
                 
                 <div class="options-grid">

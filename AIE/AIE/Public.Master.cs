@@ -13,8 +13,6 @@ namespace AIE
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            UpdateAuthVisibility();
-
             if (!IsPostBack)
             {
                 linkHome.HRef = ResolveUrl("~/Default.aspx");
@@ -34,32 +32,6 @@ namespace AIE
                     linkContactUs.Attributes["class"] += " active";
                 else if (currentPage.EndsWith("/default.aspx") || currentPage.EndsWith("/default") || currentPage == "/" || currentPage.EndsWith("/"))
                     linkHome.Attributes["class"] += " active";
-            }
-        }
-
-        protected void Page_PreRender(object sender, EventArgs e)
-        {
-            UpdateAuthVisibility();
-        }
-
-        private void UpdateAuthVisibility()
-        {
-            bool isSignedIn = (Ado.UserDetails != null) ||
-                              (Context.User != null && Context.User.Identity != null && Context.User.Identity.IsAuthenticated);
-
-            if (isSignedIn)
-            {
-                liLogin.Visible = false;
-                liProfile.Visible = true;
-                liLogOut.Visible = true;
-                liDashboard.Visible = false;
-            }
-            else
-            {
-                liLogin.Visible = true;
-                liProfile.Visible = false;
-                liLogOut.Visible = false;
-                liDashboard.Visible = false;
             }
         }
 
@@ -95,14 +67,6 @@ namespace AIE
             {
                 Response.Redirect("~/Ar_Sa/ContactUs");
             }
-            else if (absolutepath.Contains("Login"))
-            {
-                Response.Redirect("~/Ar_Sa/Login");
-            }
-            else if (absolutepath.Contains("Register"))
-            {
-                Response.Redirect("~/Ar_Sa/Register");
-            }
             else if (absolutepath.Contains("Ceremony"))
             {
                 Response.Redirect("~/Ar_Sa/Ceremony");
@@ -110,10 +74,6 @@ namespace AIE
             else if (absolutepath.Contains("Publication"))
             {
                 Response.Redirect("~/Ar_Sa/Publication");
-            }
-            else if (absolutepath.Contains("Profile"))
-            {
-                Response.Redirect("~/Ar_Sa/Profile");
             }
             else if (absolutepath.Contains("Dashboard"))
             {
@@ -124,17 +84,6 @@ namespace AIE
         protected void BtnToAr_Click(object sender, EventArgs e)
         {
             GetAbsolutePath();
-        }
-
-        protected void BtnSignOut_Click(object sender, EventArgs e)
-        {
-            AuthService.EndSession();
-            Response.Redirect("~/");
-        }
-
-        protected void BtnProfile_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

@@ -158,15 +158,10 @@
     <Content Include="Ar_Sa\Default.aspx" />
     <Content Include="Ar_Sa\DefaultAr.aspx" />
     <Content Include="Ar_Sa\Speakers.aspx" />
-    <Content Include="Ar_Sa\Login.aspx" />
-    <Content Include="Ar_Sa\Profile.aspx" />
     <Content Include="Ar_Sa\Publication.aspx" />
-    <Content Include="Ar_Sa\Register.aspx" />
     <Content Include="Ar_Sa\Schedules.aspx" />
     <Content Include="Ar_Sa\Sponsors.aspx" />
     <Content Include="Ar_Sa\Survey.aspx" />
-    <Content Include="Ar_Sa\ForgotPassword.aspx" />
-    <Content Include="Ar_Sa\ResetPassword.aspx" />
     <Content Include="Ar_Sa\BoothVisit.aspx" />
     <Content Include="Ar_Sa\Admin\ManageSummit.aspx" />
     <Content Include="Ceremony.aspx" />
@@ -1081,8 +1076,6 @@
     <Content Include="Content\fonts\font-awesome\scss\_variables.scss" />
     <Content Include="Speakers.aspx" />
     <Content Include="Judges_m.aspx" />
-    <Content Include="Login.aspx" />
-    <Content Include="Profile.aspx" />
     <Content Include="BoothVisit.aspx" />
     <Content Include="Admin\ManageSummit.aspx" />
     <Content Include="Content\css\admin.css" />
@@ -1101,7 +1094,6 @@
     <Content Include="Publication.aspx" />
     <Content Include="Publication_m.aspx" />
     <Content Include="QrCode.aspx" />
-    <Content Include="Register.aspx" />
     <Content Include="Schedules.aspx" />
     <Content Include="Schedules_m.aspx" />
     <Content Include="Sponsors.aspx" />
@@ -1216,8 +1208,6 @@
     <Content Include="Scripts\WebForms\WebUIValidation.js" />
     <Content Include="Site.Master" />
     <Content Include="Survey.aspx" />
-    <Content Include="ForgotPassword.aspx" />
-    <Content Include="ResetPassword.aspx" />
     <Content Include="ViewSwitcher.ascx" />
     <Content Include="Web.config" />
     <Content Include="Bundle.config" />
@@ -1272,20 +1262,6 @@
     <Compile Include="Ar_Sa\Speakers.aspx.designer.cs">
       <DependentUpon>Speakers.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Ar_Sa\Login.aspx.cs">
-      <DependentUpon>Login.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Ar_Sa\Login.aspx.designer.cs">
-      <DependentUpon>Login.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Ar_Sa\Profile.aspx.cs">
-      <DependentUpon>Profile.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Ar_Sa\Profile.aspx.designer.cs">
-      <DependentUpon>Profile.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Ar_Sa\BoothVisit.aspx.cs">
       <DependentUpon>BoothVisit.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1307,13 +1283,6 @@
     <Compile Include="Ar_Sa\Publication.aspx.designer.cs">
       <DependentUpon>Publication.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Ar_Sa\Register.aspx.cs">
-      <DependentUpon>Register.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Ar_Sa\Register.aspx.designer.cs">
-      <DependentUpon>Register.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Ar_Sa\Schedules.aspx.cs">
       <DependentUpon>Schedules.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1334,20 +1303,6 @@
     </Compile>
     <Compile Include="Ar_Sa\Survey.aspx.designer.cs">
       <DependentUpon>Survey.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Ar_Sa\ForgotPassword.aspx.cs">
-      <DependentUpon>ForgotPassword.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Ar_Sa\ForgotPassword.aspx.designer.cs">
-      <DependentUpon>ForgotPassword.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Ar_Sa\ResetPassword.aspx.cs">
-      <DependentUpon>ResetPassword.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Ar_Sa\ResetPassword.aspx.designer.cs">
-      <DependentUpon>ResetPassword.aspx</DependentUpon>
     </Compile>
     <Compile Include="BasicAuthenticationAttribute.cs" />
     <Compile Include="Ceremony.aspx.cs">
@@ -1430,20 +1385,6 @@
     <Compile Include="Judges_m.aspx.designer.cs">
       <DependentUpon>Judges_m.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Login.aspx.cs">
-      <DependentUpon>Login.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Login.aspx.designer.cs">
-      <DependentUpon>Login.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Profile.aspx.cs">
-      <DependentUpon>Profile.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Profile.aspx.designer.cs">
-      <DependentUpon>Profile.aspx</DependentUpon>
-    </Compile>
     <Compile Include="BoothVisit.aspx.cs">
       <DependentUpon>BoothVisit.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1501,13 +1442,6 @@
     <Compile Include="QrCode.aspx.designer.cs">
       <DependentUpon>QrCode.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Register.aspx.cs">
-      <DependentUpon>Register.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Register.aspx.designer.cs">
-      <DependentUpon>Register.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Schedules.aspx.cs">
       <DependentUpon>Schedules.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1549,20 +1483,6 @@
     </Compile>
     <Compile Include="Survey.aspx.designer.cs">
       <DependentUpon>Survey.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ForgotPassword.aspx.cs">
-      <DependentUpon>ForgotPassword.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ForgotPassword.aspx.designer.cs">
-      <DependentUpon>ForgotPassword.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="ResetPassword.aspx.cs">
-      <DependentUpon>ResetPassword.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="ResetPassword.aspx.designer.cs">
-      <DependentUpon>ResetPassword.aspx</DependentUpon>
     </Compile>
     <Compile Include="ViewSwitcher.ascx.cs">
       <DependentUpon>ViewSwitcher.ascx</DependentUpon>

@@ -1,5 +1,5 @@
 /**
- * SAIRH 2026 - Interactive Speakers & Filters Engine
+ * SAIRH 2027 - Interactive Speakers & Filters Engine
  * Handles real-time search, track filtering, and responsive modal display.
  */
 

@@ -1,4 +1,4 @@
-<%@ Page Title="Booth Visit | SAIRH 2026" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="BoothVisit.aspx.cs" Inherits="AIE.BoothVisit" %>
+<%@ Page Title="Booth Visit | SAIRH 2027" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="BoothVisit.aspx.cs" Inherits="AIE.BoothVisit" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="<%= ResolveUrl("~/Content/css/booth-visit.css") %>" rel="stylesheet" />
@@ -108,9 +108,6 @@
                 <div class="d-flex flex-column gap-2">
                     <a href="Schedules" class="btn btn-primary rounded-pill py-3 font-weight-bold">
                         <i class="bi bi-map mr-1"></i> Continue on Exhibition Map
-                    </a>
-                    <a href="Profile" class="btn btn-outline-light rounded-pill py-2 small font-weight-semibold">
-                        <i class="bi bi-person-badge mr-1"></i> My Profile & Roadmap
                     </a>
                 </div>
             </div>

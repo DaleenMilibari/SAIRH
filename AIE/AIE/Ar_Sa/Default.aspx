@@ -16,7 +16,7 @@
         <div class="container">
             <div id="heroSummitCarousel" class="carousel slide carousel-fade hero-carousel" data-ride="carousel" data-interval="6000" data-pause="hover">
                 <div class="carousel-inner">
-                    <!-- Slide 1: Main Summit Overview (Existing Hero with Typed 2026 Effect) -->
+                    <!-- Slide 1: Main Summit Overview (Existing Hero with Typed 2027 Effect) -->
                     <div class="carousel-item active" data-slide-index="0">
                         <div class="row align-items-center justify-content-start">
                             <div class="col-lg-8 col-xl-8 hero-text-col text-right">
@@ -27,7 +27,7 @@
 
                                     <div class="hero-typed-wrap">
                                         <div class="typed-strings">
-                                            <p>2026</p>
+                                            <p>2027</p>
                                         </div>
                                         <div class="typed display-4 font-weight-bold text-info"></div>
                                     </div>
@@ -40,7 +40,7 @@
                                         </div>
                                         <div class="hero-meta-item">
                                             <i class="bi bi-calendar3"></i>
-                                            <span>12 – 13 ديسمبر 2026</span>
+                                            <span>28 – 29 مارس 2027</span>
                                         </div>
                                         <div class="hero-meta-item">
                                             <i class="bi bi-stack"></i>
@@ -62,7 +62,7 @@
                         </div>
                     </div>
 
-                    <!-- Slide 2: Summit Inauguration Live Countdown Timer (12 December, 09:00 AM AST) -->
+                    <!-- Slide 2: Summit Inauguration Live Countdown Timer (28 March, 09:00 AM AST) -->
                     <div class="carousel-item" data-slide-index="1">
                         <div class="row align-items-center justify-content-start">
                             <div class="col-lg-8 col-xl-8 hero-text-col text-right">
@@ -175,8 +175,8 @@
                 <div class="sairh-slider">
                     <!-- الجلسة 1 -->
                     <article class="sairh-session-slide active"
-                             data-start="2026-10-01T07:00:00"
-                             data-end="2026-10-01T07:45:00"
+                             data-start="2027-03-28T07:00:00"
+                             data-end="2027-03-28T07:45:00"
                              data-language="ar">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
@@ -243,8 +243,8 @@
 
                     <!-- الجلسة 2 -->
                     <article class="sairh-session-slide"
-                             data-start="2026-10-01T08:00:00"
-                             data-end="2026-10-01T08:45:00"
+                             data-start="2027-03-28T08:00:00"
+                             data-end="2027-03-28T08:45:00"
                              data-language="ar">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
@@ -311,8 +311,8 @@
 
                     <!-- الجلسة 3 -->
                     <article class="sairh-session-slide"
-                             data-start="2026-10-01T09:00:00"
-                             data-end="2026-10-01T09:50:00"
+                             data-start="2027-03-28T09:00:00"
+                             data-end="2027-03-28T09:50:00"
                              data-language="ar">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
@@ -379,8 +379,8 @@
 
                     <!-- الجلسة 4 -->
                     <article class="sairh-session-slide"
-                             data-start="2026-10-01T10:15:00"
-                             data-end="2026-10-01T11:00:00"
+                             data-start="2027-03-28T10:15:00"
+                             data-end="2027-03-28T11:00:00"
                              data-language="ar">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
@@ -447,8 +447,8 @@
 
                     <!-- الجلسة 5 -->
                     <article class="sairh-session-slide"
-                             data-start="2026-10-01T11:30:00"
-                             data-end="2026-10-01T12:15:00"
+                             data-start="2027-03-28T11:30:00"
+                             data-end="2027-03-28T12:15:00"
                              data-language="ar">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
@@ -515,8 +515,8 @@
 
                     <!-- الجلسة 6 -->
                     <article class="sairh-session-slide"
-                             data-start="2026-10-01T13:00:00"
-                             data-end="2026-10-01T13:50:00"
+                             data-start="2027-03-28T13:00:00"
+                             data-end="2027-03-28T13:50:00"
                              data-language="ar">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
@@ -583,8 +583,8 @@
 
                     <!-- الجلسة 7 -->
                     <article class="sairh-session-slide"
-                             data-start="2026-10-01T14:15:00"
-                             data-end="2026-10-01T15:00:00"
+                             data-start="2027-03-28T14:15:00"
+                             data-end="2027-03-28T15:00:00"
                              data-language="ar">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
@@ -651,8 +651,8 @@
 
                     <!-- الجلسة 8 -->
                     <article class="sairh-session-slide"
-                             data-start="2026-10-01T16:00:00"
-                             data-end="2026-10-01T16:45:00"
+                             data-start="2027-03-28T16:00:00"
+                             data-end="2027-03-28T16:45:00"
                              data-language="ar">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
@@ -861,7 +861,7 @@
                                 <rect x="75" y="75" width="15" height="15" fill="#040816" />
                             </svg>
                         </div>
-                        <h4 class="text-white font-weight-bold mb-2">امسح الرمز للمشاركة وتنزيل تطبيق SRAS</h4>
+                        <h4 class="text-white font-weight-bold mb-2">امسح الرمز للمشاركة وتنزيل تطبيق SAIRH</h4>
                         <p class="text-secondary mb-4 mx-auto" style="max-width: 540px; font-size: 1.05rem; line-height: 1.7;">
                             قم بتنزيل تطبيق الفعالية الرسمي للاطلاع على جدول الجلسات، وتصاريح الحضور، والمشاركة التفاعلية في كافة مسارات القمة.
                         </p>

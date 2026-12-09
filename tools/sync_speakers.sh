@@ -1,6 +1,6 @@
 #!/bin/bash
 # ==============================================================================
-# SAIRH 2026 - Sync Speakers from Database to Website
+# SAIRH 2027 - Sync Speakers from Database to Website
 # Runs TestDbConnection with --sync to fetch all active speakers from SQL Server
 # and immediately update AIE/AIE/Content/data/speakers.json
 # ==============================================================================
@@ -9,7 +9,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(dirname "$SCRIPT_DIR")"
 
 echo "=================================================================="
-echo "   SAIRH 2026 - Database Speakers Synchronizer   "
+echo "   SAIRH 2027 - Database Speakers Synchronizer   "
 echo "=================================================================="
 
 cd "$ROOT_DIR" || exit 1

@@ -448,8 +448,8 @@ const BOOTH_VISITS_LOG = [];
 let SUMMIT_SETTINGS = {
   titleEn: "Saudi AI in Radiology & Healthcare Summit 2026",
   titleAr: "ملتقى الذكاء الاصطناعي في الأشعة والرعاية الصحية 2026",
-  startDate: "2026-12-12",
-  endDate: "2026-12-13",
+  startDate: "2027-03-28",
+  endDate: "2027-03-29",
   venueEn: "Crowne Plaza RDC Hotel & Convention, Riyadh",
   venueAr: "فندق كراون بلازا آر دي سي ومركز المؤتمرات، الرياض"
 };
@@ -2116,6 +2116,21 @@ async function handleRequest(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
 
+  // Login / registration / account pages and the auth API have been removed from the site.
+  {
+    const lp = pathname.toLowerCase().replace(/\.aspx$/, '').replace(/\/+$/, '');
+    const isArPath = lp.startsWith('ar_sa/');
+    const slug = isArPath ? lp.slice(6) : lp;
+    if (['login', 'register', 'profile', 'forgotpassword', 'resetpassword'].includes(slug)) {
+      res.writeHead(302, { 'Location': isArPath ? '/Ar_Sa/' : '/' });
+      return res.end();
+    }
+    if (lp.startsWith('api/auth/')) {
+      res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+      return res.end(JSON.stringify({ success: false, message: 'Not found' }));
+    }
+  }
+
   // Handle Logout
   if (parsed.query.logout) {
     res.writeHead(302, {
@@ -3105,8 +3120,8 @@ async function handlePostRequest(req, res, pathname, post, currentUser) {
     }
 
     const successMsg = isArabic
-      ? 'تم إرسال رسالتك بنجاح! شكراً لتواصلك مع فريق SAIRH 2026.'
-      : 'Your message has been submitted successfully! Thank you for contacting SAIRH 2026.';
+      ? 'تم إرسال رسالتك بنجاح! شكراً لتواصلك مع فريق SAIRH 2027.'
+      : 'Your message has been submitted successfully! Thank you for contacting SAIRH 2027.';
 
     if (isAjax) {
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });

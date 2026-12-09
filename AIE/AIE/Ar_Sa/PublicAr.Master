@@ -6,7 +6,7 @@
     <title>القمة السعودية للذكاء الاصطناعي في الاشعة والابتكار الصحي</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta content="القمة السعودية الأولى للذكاء الاصطناعي في الأشعة والابتكار الصحي" name="description" />
-    <meta content="الذكاء الاصطناعي، الأشعة، الابتكار الصحي، السعودية، 2026" name="keywords" />
+    <meta content="الذكاء الاصطناعي، الأشعة، الابتكار الصحي، السعودية، 2027" name="keywords" />
     <meta content="SAIRH" name="author" />
 
     <!-- Core Stylesheets -->
@@ -59,40 +59,6 @@
 
                             <!-- Account & Language Switcher Group -->
                             <div class="header-actions">
-                                <!-- قائمة حساب المستخدم (دائمة الظهور كنقطة وصول رئيسية) -->
-                                <div class="header-user-dropdown" id="userAccountDropdownAr">
-                                    <button type="button" class="action-pill user-dropdown-toggle" id="userDropdownTriggerAr" aria-label="قائمة الحساب" aria-haspopup="true">
-                                        <i class="bi bi-person-circle"></i>
-                                        <span>حسابي</span>
-                                        <i class="bi bi-chevron-down user-dropdown-caret"></i>
-                                    </button>
-                                    <div class="user-dropdown-menu" id="userDropdownMenuAr">
-                                        <!-- حالة المستخدم المسجل: إدارة الحساب وتسجيل الخروج فقط -->
-                                        <div runat="server" id="liProfile" ClientIDMode="Static" class="user-dropdown-group">
-                                            <asp:LinkButton ID="BtnProfile" runat="server" PostBackUrl="~/Ar_Sa/Profile.aspx" CssClass="user-dropdown-item">
-                                                <i class="bi bi-person-gear"></i> <span>إدارة الحساب</span>
-                                            </asp:LinkButton>
-                                            <div class="user-dropdown-divider"></div>
-                                            <span runat="server" id="liLogOut">
-                                                <asp:LinkButton ID="BtnSignOut" runat="server" OnClick="BtnSignOut_Click" CssClass="user-dropdown-item user-dropdown-item-danger">
-                                                    <i class="bi bi-box-arrow-right"></i> <span>تسجيل الخروج</span>
-                                                </asp:LinkButton>
-                                            </span>
-                                            <span runat="server" id="liDashboard" style="display:none;"></span>
-                                        </div>
-
-                                        <!-- حالة الزائر غير المسجل: التسجيل وتسجيل الدخول فقط -->
-                                        <div runat="server" id="liLogin" ClientIDMode="Static" class="user-dropdown-group">
-                                            <a href="<%= ResolveUrl("~/Ar_Sa/Register.aspx") %>" class="user-dropdown-item">
-                                                <i class="bi bi-person-plus"></i> <span>التسجيل</span>
-                                            </a>
-                                            <a href="<%= ResolveUrl("~/Ar_Sa/Login.aspx") %>" class="user-dropdown-item">
-                                                <i class="bi bi-box-arrow-in-right"></i> <span>تسجيل الدخول</span>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-
                                 <!-- محول اللغة -->
                                 <div class="menu-action-lang">
                                     <asp:LinkButton ID="BtnToEn" runat="server" CssClass="action-pill lang-switcher-pill" OnClick="BtnToEn_Click"><i class="bi bi-globe"></i> <span>English</span></asp:LinkButton>
@@ -187,9 +153,9 @@
                 <div class="container">
                     <div class="sairh-footer-inner">
                         <div class="sairh-footer-social">
-                            <a href="mailto:iie@iau.edu.sa" title="البريد الإلكتروني" class="sairh-footer-link">
+                            <a href="mailto:Rad-AI@iau.edu.sa" title="البريد الإلكتروني" class="sairh-footer-link">
                                 <i class="bi bi-envelope"></i>
-                                <span>iie@iau.edu.sa</span>
+                                <span>Rad-AI@iau.edu.sa</span>
                             </a>
                             <a href="https://twitter.com/IAU_VPSRI" target="_blank" rel="noopener noreferrer" title="منصة إكس" class="sairh-footer-link">
                                 <i class="bi bi-twitter-x"></i>

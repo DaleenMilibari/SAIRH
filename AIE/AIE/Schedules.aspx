@@ -1,4 +1,4 @@
-<%@ Page Title="Exhibition & Partner Participation - SAIRH 2026" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="Schedules.aspx.cs" Inherits="AIE.Schedules" %>
+<%@ Page Title="Exhibition & Partner Participation - SAIRH 2027" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="Schedules.aspx.cs" Inherits="AIE.Schedules" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>
@@ -147,21 +147,6 @@
     <!-- Main Exhibition Showcase & SiteMap -->
     <section class="py-5" aria-label="Exhibition Hall">
         <div class="container">
-            <!-- Build / Retake Roadmap Action (Prominently Placed Above Meta Banner) -->
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
-                <div class="d-flex align-items-center gap-2">
-                    <span class="badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.8rem; padding: 6px 14px; border-radius: 9999px;">
-                        <i class="bi bi-compass mr-1"></i> Personalized Tour
-                    </span>
-                    <span class="text-secondary small">Custom-tailored exhibition navigation based on your clinical interests</span>
-                </div>
-                <div>
-                    <a href="Survey" class="cyan-glow-btn d-inline-flex align-items-center px-4 py-2 text-white font-weight-bold text-decoration-none">
-                        <i class="bi bi-compass mr-2"></i> Build / Retake Roadmap
-                    </a>
-                </div>
-            </div>
-
             <!-- Expo Meta Banner (3 Balanced Columns) -->
             <div class="expo-meta-banner mb-4">
                 <div class="expo-meta-item">
@@ -175,7 +160,7 @@
                     <div class="expo-meta-icon"><i class="bi bi-calendar3"></i></div>
                     <div>
                         <div class="text-white font-weight-bold">Summit Dates</div>
-                        <div class="text-secondary small">12 – 13 December 2026 • 09:00 - 18:00</div>
+                        <div class="text-secondary small">28 – 29 March 2027 • 09:00 - 18:00</div>
                     </div>
                 </div>
                 <div class="expo-meta-item">
