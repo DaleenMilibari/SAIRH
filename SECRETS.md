@@ -1,4 +1,4 @@
-# Database password and API keys – where they live now
+# Passwords, keys and certificates – where they live now
 
 The database password is **not** in `Web.config`, `server.js` or any other file in git any more.
 Each computer keeps it in its own **User Secrets** file, outside the project:
@@ -37,16 +37,35 @@ Note: `DBFunction.cs` on `main` still has an old encryption key written in the c
 today). When the code is updated to read `EncryptionKey` from the settings, that old key should be removed from the code and
 **replaced with a new one**, because it is in the git history.
 
+## The local test servers (server.js and dev_server.py)
+
+- **Sign-in cookie key:** `dev_server.py` no longer has a key written in the code. Set `SESSION_SECRET` (any long random text) to
+  stay signed in across restarts; without it a random key is made each time the server starts.
+- **Database:** `dev_server.py` reads the connection from the same places as the Node tools: `SAIRH_DB_CONNECTION`, then this PC's
+  User Secrets file, then Web.config.
+- **HTTPS:** the certificate and private key are no longer in git (`.certs/` is ignored). Without them both servers run on HTTP only
+  (http://localhost:52541). To have HTTPS on your own PC, make your own development certificate, for example:
+
+  ```powershell
+  dotnet dev-certs https --export-path AIE\AIE\.certs\cert.pem --format PEM --no-password
+  ```
+
+  This writes `cert.pem` and `key.pem` into `AIE\AIE\.certs` (only on your PC; never commit them).
+- **Test accounts:** `mock_users.json` is no longer in git. The local servers make it again when they need it.
+
 ## Servers / CI (no User Secrets file)
 
 The Node tools also accept environment variables:
 `SAIRH_DB_CONNECTION` (a full connection string), or `DB_SERVER`, `DB_PORT`, `DB_DATABASE`, `DB_USER`, `DB_PASSWORD`.
 For IIS / Azure, set the connection strings in the host's configuration instead of in `Web.config`.
 
-## Still to do (needs whoever manages the database)
+## Still to do (needs the people who own the database and the Google account)
 
 1. **Change the database password.** The old one is still in the git history, so anyone with the repo can read it.
    Moving it out of the files stops new leaks; only a new password makes the old one useless.
 2. **Stop using `sa`.** `sa` is the full administrator of SQL Server. The website should use its own login that can only
    read/write the SAIRH tables.
-3. Never commit `secrets.xml`, real connection strings, API keys or `.env` files.
+3. **Cancel the old Google Maps key.** It was in `Content/js/maps.api.js` (an unused 2014 copy of Google's script, now deleted).
+   Whoever owns the Google Cloud project should delete that key there; deleting the file does not make the old key stop working.
+4. **Throw away the old HTTPS key.** `.certs/key.pem` was in git, so it must never be used for a real server. Each PC makes its own.
+5. Never commit `secrets.xml`, real connection strings, API keys, private keys, certificates or `.env` files.

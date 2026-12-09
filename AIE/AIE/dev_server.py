@@ -425,7 +425,11 @@ def is_password_in_history(new_password, history_list, max_history=3):
 # Enterprise Session Security & HMAC-SHA256 Cookie Signing
 # -----------------------------------------------------------------------------
 SESSION_COOKIE_NAME = 'sairh_user'
-SESSION_SECRET = os.environ.get('SESSION_SECRET', 'sairh_enterprise_session_hmac_secret_2026_dev_key')
+# The key that signs the sign-in cookie is never written in the code (it was public in git). Set SESSION_SECRET to keep people
+# signed in across restarts; without it a random key is made each time the server starts (everyone signs in again after a restart).
+SESSION_SECRET = os.environ.get('SESSION_SECRET') or secrets.token_hex(32)
+if not os.environ.get('SESSION_SECRET'):
+    print('[SAIRH] SESSION_SECRET is not set: using a random key for this run (see SECRETS.md).')
 
 def sign_session(email):
     normalized = (email or '').strip().lower()
@@ -561,17 +565,44 @@ def render_error_list(errors):
     return f'<ul class="auth-alert-list">{items}</ul>'
 
 
-def get_db_connection_params():
-    web_config = os.path.join(BASE_DIR, 'Web.config')
-    if not os.path.exists(web_config):
-        return None
+def _connection_string():
+    """The database connection, from the same places as dbSecrets.js (SECRETS.md): the SAIRH_DB_CONNECTION environment variable,
+    then this PC's User Secrets file, then Web.config (which only holds a placeholder now). None when nothing usable is set."""
+    env = os.environ.get('SAIRH_DB_CONNECTION', '').strip()
+    if env:
+        return env
+    pattern = r'name=["\']AIEConnectionString["\']\s+(?:value|connectionString)=["\']([^"\']+)["\']'
+    candidates = []
     try:
-        with open(web_config, 'r', encoding='utf-8') as f:
-            content = f.read()
-        match = re.search(r'name=["\']AIEConnectionString["\']\s+connectionString=["\']([^"\']+)["\']', content)
-        if not match:
+        with open(os.path.join(BASE_DIR, 'Web.config'), 'r', encoding='utf-8') as f:
+            web = f.read()
+        sid = re.search(r'userSecretsId=["\']([^"\']+)["\']', web)
+        if sid:
+            base = os.environ.get('APPDATA') or os.path.join(os.path.expanduser('~'), 'AppData', 'Roaming')
+            if os.name != 'nt':
+                base = os.path.join(os.path.expanduser('~'), '.microsoft', 'usersecrets')
+                candidates.append(os.path.join(base, sid.group(1), 'secrets.xml'))
+            else:
+                candidates.append(os.path.join(base, 'Microsoft', 'UserSecrets', sid.group(1), 'secrets.xml'))
+        candidates.append(os.path.join(BASE_DIR, 'Web.config'))
+    except Exception:
+        return None
+    for path in candidates:
+        try:
+            with open(path, 'r', encoding='utf-8-sig') as f:
+                m = re.search(pattern, f.read())
+            if m and 'set in user secrets' not in m.group(1).lower():
+                return html_lib.unescape(m.group(1))
+        except Exception:
+            continue
+    return None
+
+
+def get_db_connection_params():
+    try:
+        conn_str = _connection_string()
+        if not conn_str:
             return None
-        conn_str = match.group(1)
         params = {}
         for part in conn_str.split(';'):
             if '=' in part:
@@ -2299,9 +2330,15 @@ class SairhRequestHandler(SimpleHTTPRequestHandler):
         super().end_headers()
 
 
-def run_https(port=7198):
+def https_files():
+    """This PC's own development certificate, if it has one. It is never in git (see SECRETS.md)."""
     cert_file = os.path.join(BASE_DIR, '.certs', 'cert.pem')
     key_file = os.path.join(BASE_DIR, '.certs', 'key.pem')
+    return (cert_file, key_file) if os.path.exists(cert_file) and os.path.exists(key_file) else None
+
+
+def run_https(port=7198):
+    cert_file, key_file = https_files()
     
     server_address = ('0.0.0.0', port)
     httpd = HTTPServer(server_address, SairhRequestHandler)
@@ -2332,9 +2369,13 @@ if __name__ == '__main__':
     print(f"  HTTP:  http://localhost:{http_port}")
     print("==========================================================")
 
-    # Start HTTP server in a background thread
-    http_thread = threading.Thread(target=run_http, args=(http_port,), daemon=True)
-    http_thread.start()
+    if https_files():
+        # Start HTTP server in a background thread
+        http_thread = threading.Thread(target=run_http, args=(http_port,), daemon=True)
+        http_thread.start()
 
-    # Start HTTPS server on main thread
-    run_https(https_port)
+        # Start HTTPS server on main thread
+        run_https(https_port)
+    else:
+        print("[*] No .certs/cert.pem and key.pem on this PC, so HTTPS is off (see SECRETS.md to make your own). HTTP only.")
+        run_http(http_port)

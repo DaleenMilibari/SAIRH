@@ -20,6 +20,15 @@ Thumbs.db
 .env.*
 *.local.json
 appsettings.*.local.json
+# each PC's own development HTTPS certificate and private key (SECRETS.md)
+.certs/
+*.pem
+*.pfx
+# the local dev servers' test accounts (made again by server.js / dev_server.py when missing)
+mock_users.json
+# stray backup copies of code
+*.backup
+*.bak
 
 # Python
 __pycache__/

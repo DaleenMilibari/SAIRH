@@ -3216,15 +3216,17 @@ if (require.main === module) {
     console.log(`[*] SAIRH HTTP Server active on http://localhost:${httpPort}`);
   });
 
-  // Start HTTPS Server
-  const sslOptions = {
-    key: fs.readFileSync(path.join(BASE_DIR, '.certs/key.pem')),
-    cert: fs.readFileSync(path.join(BASE_DIR, '.certs/cert.pem'))
-  };
-
-  https.createServer(sslOptions, requestListener).listen(httpsPort, '0.0.0.0', () => {
-    console.log(`[*] SAIRH HTTPS Server active on https://localhost:${httpsPort}`);
-  });
+  // Start HTTPS Server, only with this PC's own development certificate (never kept in git, see SECRETS.md)
+  const keyFile = path.join(BASE_DIR, '.certs/key.pem');
+  const certFile = path.join(BASE_DIR, '.certs/cert.pem');
+  if (fs.existsSync(keyFile) && fs.existsSync(certFile)) {
+    const sslOptions = { key: fs.readFileSync(keyFile), cert: fs.readFileSync(certFile) };
+    https.createServer(sslOptions, requestListener).listen(httpsPort, '0.0.0.0', () => {
+      console.log(`[*] SAIRH HTTPS Server active on https://localhost:${httpsPort}`);
+    });
+  } else {
+    console.log('[*] No .certs/cert.pem and key.pem on this PC, so HTTPS is off (see SECRETS.md to make your own). HTTP only.');
+  }
 
   console.log('==========================================================');
   console.log('  SAIRH - Saudi AI in Radiology Platform Node Server      ');
