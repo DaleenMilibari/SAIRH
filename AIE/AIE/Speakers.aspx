@@ -150,7 +150,7 @@
                 <!-- Track Filters Below It -->
                 <div class="speakers-track-tabs" role="tablist" aria-label="Filter by Track">
                     <button type="button" class="track-tab-btn active" data-track="all">
-                        <i class="bi bi-grid-fill"></i> All Tracks <span class="tab-count">29</span>
+                        <i class="bi bi-grid-fill"></i> All Tracks <span class="tab-count">26</span>
                     </button>
                     <button type="button" class="track-tab-btn" data-track="track-a">
                         <i class="bi bi-cpu"></i> Track A: AI &amp; Transformation <span class="tab-count">10</span>
@@ -166,7 +166,7 @@
                 <!-- Status & Reset Bar -->
                 <div class="speakers-status-bar">
                     <div>
-                        Showing <strong id="speakersCount" class="text-white">29</strong> of <span id="speakersTotalCount">29</span> Speakers
+                        Showing <strong id="speakersCount" class="text-white">26</strong> of <span id="speakersTotalCount">26</span> Speakers
                     </div>
                     <div>
                         <button type="button" id="btnResetFilters" class="btn-reset-filters" style="display:none;">

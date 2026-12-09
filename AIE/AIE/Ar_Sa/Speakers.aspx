@@ -151,7 +151,7 @@
                 <!-- Track Filters Below It -->
                 <div class="speakers-track-tabs" role="tablist" aria-label="تصفية حسب المسار">
                     <button type="button" class="track-tab-btn active" data-track="all">
-                        <i class="bi bi-grid-fill"></i> جميع المسارات <span class="tab-count">29</span>
+                        <i class="bi bi-grid-fill"></i> جميع المسارات <span class="tab-count">26</span>
                     </button>
                     <button type="button" class="track-tab-btn" data-track="track-a">
                         <i class="bi bi-cpu"></i> المسار أ: الذكاء الاصطناعي والتحول الرقمي <span class="tab-count">10</span>
@@ -167,7 +167,7 @@
                 <!-- Status & Reset Bar -->
                 <div class="speakers-status-bar">
                     <div>
-                        عرض <strong id="speakersCount" class="text-white">29</strong> من أصل <span id="speakersTotalCount">29</span> متحدثاً
+                        عرض <strong id="speakersCount" class="text-white">26</strong> من أصل <span id="speakersTotalCount">26</span> متحدثاً
                     </div>
                     <div>
                         <button type="button" id="btnResetFilters" class="btn-reset-filters" style="display:none;">

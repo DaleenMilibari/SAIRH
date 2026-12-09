@@ -896,8 +896,8 @@
                         <p class="text-secondary mb-4" style="font-size: 1.1rem;">
                             Al Olaya, Alkhobar, Eastern Province, Kingdom of Saudi Arabia
                         </p>
-                        <a href="https://maps.google.com/?q=Grand+Hyatt+Alkhobar" target="_blank" class="btn btn-outline-info rounded-pill px-4 py-2">
-                            <i class="bi bi-geo-alt mr-1"></i> View on Google Maps
+                        <a href="https://www.hyatt.com/en-US/hotel/saudi-arabia/grand-hyatt-al-khobar/dmmgh" target="_blank" class="btn btn-outline-info rounded-pill px-4 py-2">
+                            <i class="bi bi-box-arrow-up-right mr-1"></i> Visit Hotel Website
                         </a>
                     </div>
                 </div>

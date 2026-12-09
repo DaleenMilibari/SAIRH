@@ -96,12 +96,23 @@
     applyFilters();
   }
 
+  // A speaker may have sessions in several tracks: data-tracks holds them all (space separated).
+  function cardTracks(card) {
+    return (card.getAttribute('data-tracks') || card.getAttribute('data-track') || '')
+      .toLowerCase().trim().split(/\s+/).filter(Boolean);
+  }
+  function countTrack(track) {
+    return Array.prototype.filter.call(document.querySelectorAll('.speaker-card'), function (c) {
+      return cardTracks(c).indexOf(track) !== -1;
+    }).length;
+  }
+
   function updateCounts() {
     var cards = document.querySelectorAll('.speaker-card');
     var totalCards = cards.length;
-    var trackACards = document.querySelectorAll('.speaker-card[data-track="track-a"]').length;
-    var trackBCards = document.querySelectorAll('.speaker-card[data-track="track-b"]').length;
-    var trackCCards = document.querySelectorAll('.speaker-card[data-track="track-c"]').length;
+    var trackACards = countTrack('track-a');
+    var trackBCards = countTrack('track-b');
+    var trackCCards = countTrack('track-c');
 
     var totalBadge = document.querySelector('.track-tab-btn[data-track="all"] .tab-count');
     if (totalBadge) totalBadge.textContent = totalCards;
@@ -153,7 +164,7 @@
       var normCardText = normalizeText(combinedText);
 
       // Track match
-      var matchTrack = (currentTrack === 'all' || cardTrack === currentTrack);
+      var matchTrack = (currentTrack === 'all' || cardTracks(card).indexOf(currentTrack) !== -1);
 
       // Search match: all tokens must be present
       var matchSearch = true;
@@ -291,9 +302,39 @@
     // Lecture & Presentation Details
     var lectureEl = document.getElementById('modalLectureTitle');
     var lectureWrap = document.getElementById('modalLectureWrapper');
-    if (lectureEl) lectureEl.textContent = lecture;
+    var sessions = [];
+    try { sessions = JSON.parse(card.getAttribute('data-sessions') || '[]'); } catch (e) { sessions = []; }
+    var multi = sessions.length > 1;
+    if (lectureEl) {
+      if (multi) {
+        var isArModal = document.documentElement.getAttribute('dir') === 'rtl' || document.body.getAttribute('dir') === 'rtl';
+        lectureEl.textContent = '';
+        var decode = function (t) { var ta = document.createElement('textarea'); ta.innerHTML = t || ''; return ta.value; };
+        sessions.forEach(function (sx, i) {
+          var item = document.createElement('div');
+          item.style.marginTop = i ? '14px' : '0';
+          var t = document.createElement('div');
+          t.textContent = (i + 1) + '. ' + decode(sx.lecture);
+          item.appendChild(t);
+          var meta = [];
+          if (sx.trackName) meta.push(decode(sx.trackName));
+          if (sx.day) meta.push((isArModal ? 'اليوم ' : 'Day ') + sx.day);
+          if (sx.time) meta.push(sx.time);
+          if (sx.room) meta.push(sx.room);
+          if (meta.length) {
+            var m = document.createElement('div');
+            m.style.cssText = 'font-size:0.8rem;font-weight:400;opacity:0.75;margin-top:4px;';
+            m.textContent = meta.join(' \u2022 ');
+            item.appendChild(m);
+          }
+          lectureEl.appendChild(item);
+        });
+      } else {
+        lectureEl.textContent = lecture;
+      }
+    }
     if (lectureWrap) {
-      lectureWrap.style.display = lecture ? 'block' : 'none';
+      lectureWrap.style.display = (lecture || multi) ? 'block' : 'none';
     }
 
     // Session Meta: Room, Time, Day
@@ -317,7 +358,7 @@
 
     var metaRow = document.getElementById('modalSessionMeta');
     if (metaRow) {
-      metaRow.style.display = (room || time || day) ? 'flex' : 'none';
+      metaRow.style.display = (!multi && (room || time || day)) ? 'flex' : 'none';
     }
 
     var initialsEl = document.getElementById('modalSpeakerInitials');
@@ -395,24 +436,39 @@
 
         var tBadge = isAr ? (track === 'track-a' ? 'المسار أ' : track === 'track-b' ? 'المسار ب' : 'المسار ج') : (track === 'track-a' ? 'Track A' : track === 'track-b' ? 'Track B' : 'Track C');
         var sBadge = isAr ? (sector === 'clinical' ? 'قطاع سريري' : sector === 'academic' ? 'قطاع أكاديمي' : sector === 'industry' ? 'قطاع صناعي' : 'دولي') : (sector === 'clinical' ? 'Clinical' : sector === 'academic' ? 'Academic' : sector === 'industry' ? 'Industry' : 'International');
+        var sessArr = (s.sessions && s.sessions.length) ? s.sessions : [{ lectureTitle: s.lectureTitle, track: track, trackName: s.trackName, room: s.room, day: s.day, time: s.time, sessionRole: s.sessionRole }];
+        var lecturesArr = sessArr.map(function (x) { return x.lectureTitle || ''; }).filter(Boolean);
+        var tracksArr = [];
+        sessArr.forEach(function (x) { var t = (x.track || track).toLowerCase(); if (tracksArr.indexOf(t) === -1) tracksArr.push(t); });
+        var badgeOf = function (t) { return isAr ? (t === 'track-a' ? 'المسار أ' : t === 'track-b' ? 'المسار ب' : 'المسار ج') : (t === 'track-a' ? 'Track A' : t === 'track-b' ? 'Track B' : 'Track C'); };
+        var trackTags = tracksArr.map(function (t) {
+          return '<span class="speaker-track-tag tag-' + t + '" onclick="filterToTrack(\'' + t + '\')" style="cursor:pointer;"><i class="' + (trackIcons[t] || 'bi bi-cpu') + '"></i> ' + badgeOf(t) + '</span>';
+        }).join('');
+        var attrEsc = function (v) { return String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+        var sessionsAttr = attrEsc(JSON.stringify(sessArr.map(function (x) {
+          return { lecture: x.lectureTitle || '', track: x.track || track, trackName: x.trackName || '', room: x.room || '', day: x.day || 1, time: x.time || '', role: x.sessionRole || '' };
+        })));
         var lecLabel = isAr ? 'عنوان المحاضرة' : 'Lecture Presentation';
+        if (lecturesArr.length > 1) lecLabel = isAr ? 'المحاضرات' : 'Lecture Presentations';
         var quickBtn = isAr ? 'نظرة سريعة' : 'Quick Overview';
 
-        var lecHtml = s.lectureTitle ? '<div class="speaker-lecture-card">' +
+        var lecHtml = lecturesArr.length ? '<div class="speaker-lecture-card">' +
             '<div class="speaker-lecture-label"><i class="bi bi-mic-fill"></i> ' + lecLabel + '</div>' +
-            '<p class="speaker-lecture-title">' + s.lectureTitle + '</p>' +
+            lecturesArr.map(function (t, i) { return '<p class="speaker-lecture-title"' + (i ? ' style="margin-top:10px;"' : '') + '>' + t + '</p>'; }).join('') +
         '</div>' : '';
 
         return '<article class="speaker-card ' + track + '"' +
           ' data-photo="' + (s.photo || '') + '"' +
           ' data-cv="' + (s.cvPdfPath || '') + '"' +
           ' data-track="' + track + '"' +
+          ' data-tracks="' + tracksArr.join(' ') + '"' +
+          ' data-sessions="' + sessionsAttr + '"' +
           ' data-sector="' + sector + '"' +
           ' data-region="' + region + '"' +
           ' data-name="' + (s.name || '') + '"' +
           ' data-role="' + (s.role || '') + '"' +
           ' data-org="' + (s.organization || '') + '"' +
-          ' data-lecture="' + (s.lectureTitle || '') + '"' +
+          ' data-lecture="' + attrEsc(lecturesArr.join(' | ')) + '"' +
           ' data-track-name="' + (s.trackName || '') + '"' +
           ' data-sector-name="' + (s.sectorName || '') + '"' +
           ' data-region-name="' + (s.regionName || '') + '"' +
@@ -423,9 +479,7 @@
           ' data-day="' + (s.day || 1) + '"' +
           ' data-session-role="' + (s.sessionRole || '') + '">' +
           '<div class="speaker-card-header">' +
-              '<span class="speaker-track-tag tag-' + track + '" onclick="filterToTrack(\'' + track + '\')" style="cursor:pointer;">' +
-                  '<i class="' + tIcon + '"></i> ' + tBadge +
-              '</span>' +
+              '<span style="display:inline-flex;gap:6px;flex-wrap:wrap;">' + trackTags + '</span>' +
               '<span class="speaker-sector-tag">' +
                   '<i class="' + sIcon + '"></i> ' + sBadge +
               '</span>' +

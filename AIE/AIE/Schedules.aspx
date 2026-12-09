@@ -225,9 +225,6 @@
                         <button type="button" class="expo-filter-pill active" id="fltAll" onclick="setMapFilter('all')">
                             <i class="bi bi-grid-fill mr-1"></i> All (<span id="cntAll">45</span>)
                         </button>
-                        <button type="button" class="expo-filter-pill" id="fltRoadmap" onclick="setMapFilter('recommended')">
-                            <span class="legend-swatch mr-1" style="background: var(--recommended-color); width: 8px; height: 8px; border-radius: 50%; display: inline-block;"></span> My Roadmap (<span id="cntRecommended">0</span>)
-                        </button>
                         <button type="button" class="expo-filter-pill" id="fltSponsors" onclick="setMapFilter('sponsor')">
                             <span class="legend-swatch mr-1" style="background: var(--sponsor-color); border: 1px solid var(--sponsor-stroke); width: 8px; height: 8px; border-radius: 50%; display: inline-block;"></span> Sponsors (15)
                         </button>

@@ -899,8 +899,8 @@
                         <p class="text-secondary mb-4" style="font-size: 1.15rem;">
                             حي العليا، الخبر، المنطقة الشرقية، المملكة العربية السعودية
                         </p>
-                        <a href="https://maps.google.com/?q=Grand+Hyatt+Alkhobar" target="_blank" class="btn btn-outline-info rounded-pill px-4 py-2">
-                            <i class="bi bi-geo-alt ml-1"></i> فتح في خرائط جوجل Google Maps
+                        <a href="https://www.hyatt.com/ar-AE/hotel/saudi-arabia/grand-hyatt-al-khobar/dmmgh" target="_blank" class="btn btn-outline-info rounded-pill px-4 py-2">
+                            <i class="bi bi-box-arrow-up-right ml-1"></i> زيارة موقع الفندق
                         </a>
                     </div>
                 </div>

@@ -152,6 +152,10 @@
             <footer class="sairh-footer">
                 <div class="container">
                     <div class="sairh-footer-inner">
+                        <div class="sairh-footer-organiser" style="flex:0 0 100%;width:100%;text-align:center;padding:6px 0 26px;">
+                            <div style="font-size:0.8rem;font-weight:700;letter-spacing:0.28em;color:#8ea3c0;text-transform:uppercase;margin-bottom:12px;">الجهة المنظمة</div>
+                            <a href="https://www.iau.edu.sa" target="_blank" rel="noopener noreferrer" title="جامعة الإمام عبدالرحمن بن فيصل"><img src="<%= ResolveUrl("~/Content/images/iau-logo.png") %>" alt="جامعة الإمام عبدالرحمن بن فيصل" style="width:220px;max-width:70%;height:auto;"></a>
+                        </div>
                         <div class="sairh-footer-social">
                             <a href="mailto:Rad-AI@iau.edu.sa" title="البريد الإلكتروني" class="sairh-footer-link">
                                 <i class="bi bi-envelope"></i>
@@ -171,7 +175,7 @@
                             </a>
                         </div>
                         <div class="sairh-footer-copy">
-                            &copy; <%=DateTime.Now.Year.ToString() %> القمة السعودية للذكاء الاصطناعي في الأشعة والابتكار الصحي
+                            &copy; 2027 القمة السعودية للذكاء الاصطناعي في الأشعة والابتكار الصحي
                         </div>
                     </div>
                 </div>

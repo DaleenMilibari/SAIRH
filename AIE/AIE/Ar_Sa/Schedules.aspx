@@ -231,9 +231,6 @@
                         <button type="button" class="expo-filter-pill active" id="fltAll" onclick="setMapFilter('all')">
                             <i class="bi bi-grid-fill ml-1"></i> الكل (<span id="cntAll">45</span>)
                         </button>
-                        <button type="button" class="expo-filter-pill" id="fltRoadmap" onclick="setMapFilter('recommended')">
-                            <span class="legend-swatch ml-1" style="background: var(--recommended-color); width: 8px; height: 8px; border-radius: 50%; display: inline-block;"></span> مساري المخصص (<span id="cntRecommended">0</span>)
-                        </button>
                         <button type="button" class="expo-filter-pill" id="fltSponsors" onclick="setMapFilter('sponsor')">
                             <span class="legend-swatch ml-1" style="background: var(--sponsor-color); border: 1px solid var(--sponsor-stroke); width: 8px; height: 8px; border-radius: 50%; display: inline-block;"></span> الرعاة (15)
                         </button>
