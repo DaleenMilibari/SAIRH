@@ -36,6 +36,13 @@
                                 <div class="contact-channel-val"><a href="mailto:Rad-AI@iau.edu.sa">Rad-AI@iau.edu.sa</a></div>
                             </div>
                         </div>
+                        <div class="contact-channel-item">
+                            <div class="contact-channel-icon"><i class="bi bi-telephone"></i></div>
+                            <div>
+                                <div class="contact-channel-label">الهاتف</div>
+                                <div class="contact-channel-val"><a href="tel:0569791093" dir="ltr">0569791093</a></div>
+                            </div>
+                        </div>
 
                         <div class="contact-channel-item">
                             <div class="contact-channel-icon"><i class="bi bi-twitter-x"></i></div>
