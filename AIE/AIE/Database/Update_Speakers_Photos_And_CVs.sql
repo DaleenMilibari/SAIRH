@@ -215,6 +215,7 @@ INSERT INTO [dbo].[Speakers] (
     N'national', N'Saudi Arabia', N'المملكة العربية السعودية', N'/Content/images/speakers/Abeer-Alalmaie-Photo.png', N'/Content/docs/speakers/Abeer-Alalmaie-CV.pdf',
     N'🇸🇦', N'AA', 7, 1
 );
+-- Not a speaker of the summit (taken off the website's list on 2026-10-22): kept so the ids stay, hidden by IsActive = 0.
 INSERT INTO [dbo].[Speakers] (
     [FullNameEn], [FullNameAr], [JobTitleEn], [JobTitleAr],
     [OrganizationEn], [OrganizationAr], [Sector], [SectorNameEn], [SectorNameAr],
@@ -224,7 +225,7 @@ INSERT INTO [dbo].[Speakers] (
     N'Dr. Clare Rainey', N'د. كلير ريني', N'Lecturer in Medical Imaging and Radiation Therapy', N'محاضر في التصوير الطبي والعلاج الإشعاعي',
     N'University College Cork, Ireland', N'كلية جامعة كورك - أيرلندا', N'international', N'International Faculty', N'هيئة تدريس دولية',
     N'international', N'Ireland', N'أيرلندا', N'/Content/images/speakers/Clare-Rainey-Photo.jpg.png', N'/Content/docs/speakers/Clare-Rainey-CV.pdf',
-    N'🇮🇪', N'CR', 8, 1
+    N'🇮🇪', N'CR', 8, 0
 );
 INSERT INTO [dbo].[Speakers] (
     [FullNameEn], [FullNameAr], [JobTitleEn], [JobTitleAr],
@@ -314,6 +315,7 @@ INSERT INTO [dbo].[Speakers] (
     N'national', N'Saudi Arabia', N'المملكة العربية السعودية', N'/Content/images/speakers/Abdulaziz-Almulhim-Photo.png', N'/Content/docs/speakers/Abdulaziz-AlMulhim-CV.pdf',
     N'🇸🇦', N'AA', 16, 1
 );
+-- Not a speaker of the summit (taken off the website's list on 2026-10-22): kept so the ids stay, hidden by IsActive = 0.
 INSERT INTO [dbo].[Speakers] (
     [FullNameEn], [FullNameAr], [JobTitleEn], [JobTitleAr],
     [OrganizationEn], [OrganizationAr], [Sector], [SectorNameEn], [SectorNameAr],
@@ -323,7 +325,7 @@ INSERT INTO [dbo].[Speakers] (
     N'Dr. Sonyia McFadden', N'د. سونيا ماكفادين', N'Senior Lecturer (Diagnostic Imaging)', N'محاضر أول (التصوير التشخيصي)',
     N'Ulster University, UK', N'جامعة أولستر - المملكة المتحدة', N'international', N'International Faculty', N'هيئة تدريس دولية',
     N'international', N'United Kingdom', N'المملكة المتحدة', N'/Content/images/speakers/Sonyia-McFadden-Photo.jpg', N'/Content/docs/speakers/Sonyia-McFadden-CV.pdf',
-    N'🇬🇧', N'SM', 17, 1
+    N'🇬🇧', N'SM', 17, 0
 );
 INSERT INTO [dbo].[Speakers] (
     [FullNameEn], [FullNameAr], [JobTitleEn], [JobTitleAr],
@@ -446,6 +448,7 @@ INSERT INTO [dbo].[Speakers] (
     N'international', N'Ireland', N'أيرلندا', N'/Content/images/speakers/Mark-McEntee-Photo.jpeg', N'/Content/docs/speakers/Mark-McEntee-CV.pdf',
     N'🇮🇪', N'MM', 28, 1
 );
+-- Not a speaker of the summit (taken off the website's list on 2026-10-22): kept so the ids stay, hidden by IsActive = 0.
 INSERT INTO [dbo].[Speakers] (
     [FullNameEn], [FullNameAr], [JobTitleEn], [JobTitleAr],
     [OrganizationEn], [OrganizationAr], [Sector], [SectorNameEn], [SectorNameAr],
@@ -455,8 +458,9 @@ INSERT INTO [dbo].[Speakers] (
     N'Dr. Laura McLaughlin', N'د. لورا ماكلوغلين', N'Lecturer in Diagnostic Radiography and Imaging', N'محاضر في التصوير الإشعاعي التشخيصي',
     N'Ulster University, UK', N'جامعة أولستر - المملكة المتحدة', N'international', N'International Faculty', N'هيئة تدريس دولية',
     N'international', N'United Kingdom', N'المملكة المتحدة', N'/Content/images/speakers/Laura-McLaughlin-Photo.jpg', N'/Content/docs/speakers/Laura-McLaughlin-CV.pdf',
-    N'🇬🇧', N'LM', 29, 1
+    N'🇬🇧', N'LM', 29, 0
 );
+-- Not a speaker of the summit (taken off the website's list on 2026-10-22): kept so the ids stay, hidden by IsActive = 0.
 INSERT INTO [dbo].[Speakers] (
     [FullNameEn], [FullNameAr], [JobTitleEn], [JobTitleAr],
     [OrganizationEn], [OrganizationAr], [Sector], [SectorNameEn], [SectorNameAr],
@@ -466,7 +470,7 @@ INSERT INTO [dbo].[Speakers] (
     N'Dr. Andrew England', N'د. أندرو إنغلاند', N'Senior Lecturer in Medical Imaging / Radiation Therapy', N'محاضر أول في التصوير الطبي والعلاج الإشعاعي',
     N'University College Cork, Ireland', N'كلية جامعة كورك - أيرلندا', N'international', N'International Faculty', N'هيئة تدريس دولية',
     N'international', N'Ireland', N'أيرلندا', N'/Content/images/speakers/Speaker-Photo.png', N'/Content/docs/speakers/Andrew-England-CV.pdf',
-    N'🇮🇪', N'AE', 30, 1
+    N'🇮🇪', N'AE', 30, 0
 );
 
 GO
@@ -565,7 +569,7 @@ INSERT INTO [dbo].[Sessions] (
     N'Hall 1', N'القاعة الأولى', 1,
     N'02:10 PM', N'02:40 PM',
     '2026-12-13 13:35:00', '2026-12-13 14:05:00', N'Speaker', N'متحدث',
-    8, 1
+    8, 0
 );
 INSERT INTO [dbo].[Sessions] (
     [SpeakerID], [TitleEn], [TitleAr], [Track], [TrackNameEn], [TrackNameAr],
@@ -673,7 +677,7 @@ INSERT INTO [dbo].[Sessions] (
     N'Hall 2', N'القاعة الثانية', 1,
     N'01:00 PM', N'01:25 PM',
     '2026-12-13 12:30:00', '2026-12-13 13:00:00', N'Speaker', N'متحدث',
-    17, 1
+    17, 0
 );
 INSERT INTO [dbo].[Sessions] (
     [SpeakerID], [TitleEn], [TitleAr], [Track], [TrackNameEn], [TrackNameAr],
@@ -817,7 +821,7 @@ INSERT INTO [dbo].[Sessions] (
     N'Hall 3', N'القاعة الثالثة', 1,
     N'01:00 PM', N'01:30 PM',
     '2026-12-13 13:00:00', '2026-12-13 13:30:00', N'Speaker', N'متحدث',
-    29, 1
+    29, 0
 );
 INSERT INTO [dbo].[Sessions] (
     [SpeakerID], [TitleEn], [TitleAr], [Track], [TrackNameEn], [TrackNameAr],
@@ -829,7 +833,7 @@ INSERT INTO [dbo].[Sessions] (
     N'Hall 3', N'القاعة الثالثة', 1,
     N'01:35 PM', N'02:05 PM',
     '2026-12-13 13:35:00', '2026-12-13 14:05:00', N'Speaker', N'متحدث',
-    30, 1
+    30, 0
 );
 GO
 
