@@ -413,6 +413,10 @@ namespace AIE
             if (rawList == null) return list;
 
             foreach (var item in rawList)
+                foreach (var key in item.Keys.ToList())
+                    if (item[key] is string) item[key] = HttpUtility.HtmlDecode((string)item[key]);
+
+            foreach (var item in rawList)
             {
                 int id = item.ContainsKey("SpeakerID") ? Convert.ToInt32(item["SpeakerID"]) : 0;
                 int sorting = item.ContainsKey("Sorting") ? Convert.ToInt32(item["Sorting"]) : id;
@@ -632,7 +636,8 @@ namespace AIE
             {
                 if (cols.Contains(col) && r[col] != DBNull.Value)
                 {
-                    string val = r[col].ToString().Trim();
+                    // the database holds some values as HTML ("&mdash;", "&amp;"); pages encode on output, so decode here
+                    string val = HttpUtility.HtmlDecode(r[col].ToString()).Trim();
                     if (!string.IsNullOrEmpty(val)) return val;
                 }
             }

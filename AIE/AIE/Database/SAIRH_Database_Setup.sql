@@ -319,7 +319,7 @@ INSERT INTO [dbo].[Speakers] (
     [Flag], [Initials], [Sorting], [IsActive]
 ) VALUES (
     N'Dr. Fahad Almsned', N'د. فهد المسند', N'Director of Research Operations', N'مدير العمليات البحثية',
-    N'King Fahad Specialist Hospital - Dammam', N'مستشفى الملك فهد التخصصي - الدمام', N'clinical', N'Hospitals &amp; Healthcare', N'رعاية صحية ومستشفيات',
+    N'King Fahad Specialist Hospital - Dammam', N'مستشفى الملك فهد التخصصي - الدمام', N'clinical', N'Hospitals & Healthcare', N'رعاية صحية ومستشفيات',
     N'national', N'Saudi Arabia', N'المملكة العربية السعودية', N'/Content/images/speakers/Fahad-Almsned-Photo.jpeg', N'/Content/docs/speakers/Fahad-Almsned-CV.pdf',
     N'🇸🇦', N'FA', 1, 1
 );
@@ -330,7 +330,7 @@ INSERT INTO [dbo].[Speakers] (
     [Flag], [Initials], [Sorting], [IsActive]
 ) VALUES (
     N'Dr. Eman Alshehri', N'د. إيمان الشهري', N'Assistant Professor, Computer Department', N'أستاذ مساعد، قسم الحاسب الآلي',
-    N'Imam Abdulrahman Bin Faisal University', N'جامعة الإمام عبدالرحمن بن فيصل', N'academic', N'Academic &amp; Universities', N'أكاديمي وجامعي',
+    N'Imam Abdulrahman Bin Faisal University', N'جامعة الإمام عبدالرحمن بن فيصل', N'academic', N'Academic & Universities', N'أكاديمي وجامعي',
     N'national', N'Saudi Arabia', N'المملكة العربية السعودية', N'/Content/images/speakers/Speaker-Photo.png', N'/Content/docs/speakers/Eman-Alshehri-CV.pdf',
     N'🇸🇦', N'EA', 2, 1
 );
@@ -341,7 +341,7 @@ INSERT INTO [dbo].[Speakers] (
     [Flag], [Initials], [Sorting], [IsActive]
 ) VALUES (
     N'Ms. Fadwa AlBawardi, MSc', N'أ. فدوى البواردي', N'Founder and CEO', N'المؤسس والرئيس التنفيذي',
-    N'FSAB Consulting', N'إف إس إيه بي للاستشارات', N'industry', N'Industry &amp; Consulting', N'استشارات وتقنية',
+    N'FSAB Consulting', N'إف إس إيه بي للاستشارات', N'industry', N'Industry & Consulting', N'استشارات وتقنية',
     N'national', N'Saudi Arabia', N'المملكة العربية السعودية', N'/Content/images/speakers/Fadwa-AlBawardi-Photo.jpg', N'/Content/docs/speakers/Fadwa-AlBawardi-CV.pdf',
     N'🇸🇦', N'FB', 3, 1
 );
@@ -352,7 +352,7 @@ INSERT INTO [dbo].[Speakers] (
     [Flag], [Initials], [Sorting], [IsActive]
 ) VALUES (
     N'Dr. Aseel Aldawood', N'د. أسيل الداوود', N'KSA Leader, EMEA AI Center of Excellence', N'قائد المملكة لمركز التميز للذكاء الاصطناعي في أوروبا والشرق الأوسط وأفريقيا',
-    N'EMEA AI Center of Excellence', N'مركز التميز للذكاء الاصطناعي (EMEA)', N'industry', N'Industry &amp; AI Leadership', N'قطاع التقنية والذكاء الاصطناعي',
+    N'EMEA AI Center of Excellence', N'مركز التميز للذكاء الاصطناعي (EMEA)', N'industry', N'Industry & AI Leadership', N'قطاع التقنية والذكاء الاصطناعي',
     N'national', N'Saudi Arabia', N'المملكة العربية السعودية', N'/Content/images/speakers/Speaker-Photo.png', N'/Content/docs/speakers/Aseel-Addawood-CV.pdf',
     N'🇸🇦', N'AA', 4, 1
 );
@@ -363,7 +363,7 @@ INSERT INTO [dbo].[Speakers] (
     [Flag], [Initials], [Sorting], [IsActive]
 ) VALUES (
     N'Dr. Mostafa Youldash', N'د. مصطفى يلدش', N'Assistant Professor, Department Chairperson (Computer Engineering)', N'أستاذ مساعد، رئيس قسم هندسة الحاسب الآلي',
-    N'Imam Abdulrahman Bin Faisal University, Dammam', N'جامعة الإمام عبدالرحمن بن فيصل - الدمام', N'academic', N'Academic &amp; Universities', N'أكاديمي وجامعي',
+    N'Imam Abdulrahman Bin Faisal University, Dammam', N'جامعة الإمام عبدالرحمن بن فيصل - الدمام', N'academic', N'Academic & Universities', N'أكاديمي وجامعي',
     N'national', N'Saudi Arabia', N'المملكة العربية السعودية', N'/Content/images/speakers/Speaker-Photo.png', N'/Content/docs/speakers/Mustafa-Yoldash-CV.pdf',
     N'🇸🇦', N'MY', 5, 1
 );
@@ -385,10 +385,11 @@ INSERT INTO [dbo].[Speakers] (
     [Flag], [Initials], [Sorting], [IsActive]
 ) VALUES (
     N'Dr. Abeer Alalmaie', N'د. عبير الألمعي', N'Advisor to the President of King Khalid University for IP Commercialization', N'مستشار رئيس جامعة الملك خالد لتسويق الملكية الفكرية',
-    N'King Khalid University', N'جامعة الملك خالد', N'academic', N'Academic &amp; Innovation', N'أكاديمي وابتكار',
+    N'King Khalid University', N'جامعة الملك خالد', N'academic', N'Academic & Innovation', N'أكاديمي وابتكار',
     N'national', N'Saudi Arabia', N'المملكة العربية السعودية', N'/Content/images/speakers/Abeer-Alalmaie-Photo.png', N'/Content/docs/speakers/Abeer-Alalmaie-CV.pdf',
     N'🇸🇦', N'AA', 7, 1
 );
+-- Not a speaker of the summit (taken off the website's list on 2026-10-22): kept so the ids stay, hidden by IsActive = 0.
 INSERT INTO [dbo].[Speakers] (
     [FullNameEn], [FullNameAr], [JobTitleEn], [JobTitleAr],
     [OrganizationEn], [OrganizationAr], [Sector], [SectorNameEn], [SectorNameAr],
@@ -398,7 +399,7 @@ INSERT INTO [dbo].[Speakers] (
     N'Dr. Clare Rainey', N'د. كلير ريني', N'Lecturer in Medical Imaging and Radiation Therapy', N'محاضر في التصوير الطبي والعلاج الإشعاعي',
     N'University College Cork, Ireland', N'كلية جامعة كورك - أيرلندا', N'international', N'International Faculty', N'هيئة تدريس دولية',
     N'international', N'Ireland', N'أيرلندا', N'/Content/images/speakers/Clare-Rainey-Photo.jpg.png', N'/Content/docs/speakers/Clare-Rainey-CV.pdf',
-    N'🇮🇪', N'CR', 8, 1
+    N'🇮🇪', N'CR', 8, 0
 );
 INSERT INTO [dbo].[Speakers] (
     [FullNameEn], [FullNameAr], [JobTitleEn], [JobTitleAr],
@@ -429,7 +430,7 @@ INSERT INTO [dbo].[Speakers] (
     [Flag], [Initials], [Sorting], [IsActive]
 ) VALUES (
     N'Dr. Amna Kashgari', N'د. آمنة كاشقري', N'Head of Radiology AI Transformation, Medical Imaging Department', N'رئيسة التحول الرقمي للذكاء الاصطناعي في الأشعة، قسم التصوير الطبي',
-    N'King Abdulaziz Medical City (MNGHA)', N'مدينة الملك عبدالعزيز الطبية - الحرس الوطني', N'clinical', N'Hospitals &amp; Healthcare', N'رعاية صحية ومستشفيات',
+    N'King Abdulaziz Medical City (MNGHA)', N'مدينة الملك عبدالعزيز الطبية - الحرس الوطني', N'clinical', N'Hospitals & Healthcare', N'رعاية صحية ومستشفيات',
     N'national', N'Saudi Arabia', N'المملكة العربية السعودية', N'/Content/images/speakers/Amna-Kashgari-Photo.jpg', N'/Content/docs/speakers/Amna-Kashgari-CV.pdf',
     N'🇸🇦', N'AK', 11, 1
 );
@@ -451,7 +452,7 @@ INSERT INTO [dbo].[Speakers] (
     [Flag], [Initials], [Sorting], [IsActive]
 ) VALUES (
     N'Dr. Mohammed Asiri', N'د. محمد عسيري', N'Assistant Professor', N'أستاذ مساعد',
-    N'Taif University', N'جامعة الطائف', N'academic', N'Academic &amp; Universities', N'أكاديمي وجامعي',
+    N'Taif University', N'جامعة الطائف', N'academic', N'Academic & Universities', N'أكاديمي وجامعي',
     N'national', N'Saudi Arabia', N'المملكة العربية السعودية', N'/Content/images/speakers/Mohammed-Asiri-Photo.jpeg', N'/Content/docs/speakers/Mohammed-Asiri-CV.pdf',
     N'🇸🇦', N'MA', 13, 1
 );
@@ -462,7 +463,7 @@ INSERT INTO [dbo].[Speakers] (
     [Flag], [Initials], [Sorting], [IsActive]
 ) VALUES (
     N'Dr. Yasser Hadi', N'د. ياسر هادي', N'Senior CT Technologist', N'أخصائي أول أشعة مقطعية',
-    N'King Abdullah Medical City (KAMC)', N'مدينة الملك عبدالله الطبية', N'clinical', N'Hospitals &amp; Healthcare', N'رعاية صحية ومستشفيات',
+    N'King Abdullah Medical City (KAMC)', N'مدينة الملك عبدالله الطبية', N'clinical', N'Hospitals & Healthcare', N'رعاية صحية ومستشفيات',
     N'national', N'Saudi Arabia', N'المملكة العربية السعودية', N'/Content/images/speakers/Yasser-Hadi-Photo.JPG', N'/Content/docs/speakers/Yasser-Hadi.pdf',
     N'🇸🇦', N'YH', 14, 1
 );
@@ -473,7 +474,7 @@ INSERT INTO [dbo].[Speakers] (
     [Flag], [Initials], [Sorting], [IsActive]
 ) VALUES (
     N'Dr. Abdulkarem Alqahtani', N'د. عبدالكريم القحطاني', N'Lecturer in Medical Ultrasound', N'محاضر في الموجات فوق الصوتية الطبية',
-    N'Taibah University', N'جامعة طيبة', N'academic', N'Academic &amp; Universities', N'أكاديمي وجامعي',
+    N'Taibah University', N'جامعة طيبة', N'academic', N'Academic & Universities', N'أكاديمي وجامعي',
     N'national', N'Saudi Arabia', N'المملكة العربية السعودية', N'/Content/images/speakers/Abdulkareem-Alqahtani-Photo.jpeg', N'/Content/docs/speakers/Abdulkareem-Alqahtani-CV.pdf',
     N'🇸🇦', N'AA', 15, 1
 );
@@ -484,10 +485,11 @@ INSERT INTO [dbo].[Speakers] (
     [Flag], [Initials], [Sorting], [IsActive]
 ) VALUES (
     N'Dr. Abdulaziz Almulhim', N'د. عبدالعزيز الملحم', N'Vascular and Interventional Radiology Consultant', N'استشاري الأشعة التداخلية والقسطرة الوعائية',
-    N'Eastern Province &ndash; Alahsa Health Cluster', N'تجمع الأحساء الصحي &ndash; المنطقة الشرقية', N'clinical', N'Hospitals &amp; Healthcare', N'رعاية صحية ومستشفيات',
+    N'Eastern Province – Alahsa Health Cluster', N'تجمع الأحساء الصحي – المنطقة الشرقية', N'clinical', N'Hospitals & Healthcare', N'رعاية صحية ومستشفيات',
     N'national', N'Saudi Arabia', N'المملكة العربية السعودية', N'/Content/images/speakers/Abdulaziz-Almulhim-Photo.png', N'/Content/docs/speakers/Abdulaziz-AlMulhim-CV.pdf',
     N'🇸🇦', N'AA', 16, 1
 );
+-- Not a speaker of the summit (taken off the website's list on 2026-10-22): kept so the ids stay, hidden by IsActive = 0.
 INSERT INTO [dbo].[Speakers] (
     [FullNameEn], [FullNameAr], [JobTitleEn], [JobTitleAr],
     [OrganizationEn], [OrganizationAr], [Sector], [SectorNameEn], [SectorNameAr],
@@ -497,7 +499,7 @@ INSERT INTO [dbo].[Speakers] (
     N'Dr. Sonyia McFadden', N'د. سونيا ماكفادين', N'Senior Lecturer (Diagnostic Imaging)', N'محاضر أول (التصوير التشخيصي)',
     N'Ulster University, UK', N'جامعة أولستر - المملكة المتحدة', N'international', N'International Faculty', N'هيئة تدريس دولية',
     N'international', N'United Kingdom', N'المملكة المتحدة', N'/Content/images/speakers/Sonyia-McFadden-Photo.jpg', N'/Content/docs/speakers/Sonyia-McFadden-CV.pdf',
-    N'🇬🇧', N'SM', 17, 1
+    N'🇬🇧', N'SM', 17, 0
 );
 INSERT INTO [dbo].[Speakers] (
     [FullNameEn], [FullNameAr], [JobTitleEn], [JobTitleAr],
@@ -506,7 +508,7 @@ INSERT INTO [dbo].[Speakers] (
     [Flag], [Initials], [Sorting], [IsActive]
 ) VALUES (
     N'Dr. Raid Alshinibr', N'د. رائد الشنيبر', N'Head of Radiology', N'رئيس قسم الأشعة',
-    N'Care Medical Group - AlSalam Hospital', N'مستشفى السلام - مجموعة رعاية الطبية', N'clinical', N'Hospitals &amp; Healthcare', N'رعاية صحية ومستشفيات',
+    N'Care Medical Group - AlSalam Hospital', N'مستشفى السلام - مجموعة رعاية الطبية', N'clinical', N'Hospitals & Healthcare', N'رعاية صحية ومستشفيات',
     N'national', N'Saudi Arabia', N'المملكة العربية السعودية', N'/Content/images/speakers/Raid-Alshinibr-Photo.png', N'/Content/docs/speakers/Raid-Alshinibr-CV.pdf',
     N'🇸🇦', N'RA', 18, 1
 );
@@ -539,7 +541,7 @@ INSERT INTO [dbo].[Speakers] (
     [Flag], [Initials], [Sorting], [IsActive]
 ) VALUES (
     N'Dr. Abdulaziz M. Al-Sharydah', N'د. عبدالعزيز محمد الشريدة', N'Associate Professor - Chairman of Radiology Department', N'أستاذ مشارك - رئيس قسم الأشعة',
-    N'Imam Abdulrahman Bin Faisal University', N'جامعة الإمام عبدالرحمن بن فيصل', N'academic', N'Academic &amp; Hospitals', N'أكاديمي ورعاية صحية',
+    N'Imam Abdulrahman Bin Faisal University', N'جامعة الإمام عبدالرحمن بن فيصل', N'academic', N'Academic & Hospitals', N'أكاديمي ورعاية صحية',
     N'national', N'Saudi Arabia', N'المملكة العربية السعودية', N'/Content/images/speakers/Speaker-Photo.png', NULL,
     N'🇸🇦', N'AA', 21, 1
 );
@@ -550,7 +552,7 @@ INSERT INTO [dbo].[Speakers] (
     [Flag], [Initials], [Sorting], [IsActive]
 ) VALUES (
     N'Dr. Mohammede Alsaadi', N'د. محمد السعدي', N'Associate Professor in Radiology and Medical Imaging', N'أستاذ مشارك في الأشعة والتصوير الطبي',
-    N'Prince Sattam bin Abdulaziz University', N'جامعة الأمير سطام بن عبدالعزيز', N'academic', N'Academic &amp; Universities', N'أكاديمي وجامعي',
+    N'Prince Sattam bin Abdulaziz University', N'جامعة الأمير سطام بن عبدالعزيز', N'academic', N'Academic & Universities', N'أكاديمي وجامعي',
     N'national', N'Saudi Arabia', N'المملكة العربية السعودية', N'/Content/images/speakers/Mohammed-Saadi-Photo.jpeg', N'/Content/docs/speakers/Mohammed-Saadi-CV.pdf',
     N'🇸🇦', N'MA', 22, 1
 );
@@ -572,7 +574,7 @@ INSERT INTO [dbo].[Speakers] (
     [Flag], [Initials], [Sorting], [IsActive]
 ) VALUES (
     N'Dr. Amal Alsalamah', N'د. أمل السلامة', N'Head of Radiological Sciences Program', N'رئيسة برنامج العلوم الإشعاعية',
-    N'Batterjee Medical College', N'كلية بترجي الطبية', N'academic', N'Academic &amp; Innovation', N'أكاديمي وابتكار',
+    N'Batterjee Medical College', N'كلية بترجي الطبية', N'academic', N'Academic & Innovation', N'أكاديمي وابتكار',
     N'national', N'Saudi Arabia', N'المملكة العربية السعودية', N'/Content/images/speakers/Amal-Alsalamah-Photo.jpeg', N'/Content/docs/speakers/Amal-Alsalamah-CV.pdf',
     N'🇸🇦', N'AA', 24, 1
 );
@@ -583,7 +585,7 @@ INSERT INTO [dbo].[Speakers] (
     [Flag], [Initials], [Sorting], [IsActive]
 ) VALUES (
     N'Dr. Rasha Alafaleg', N'د. رشا العفالق', N'Assistant Professor of Dental Education and Basic Oral Medical Science', N'أستاذ مساعد في تعليم طب الأسنان والعلوم الطبية الأساسية للفم',
-    N'University of Qassim', N'جامعة القصيم', N'academic', N'Academic &amp; Universities', N'أكاديمي وجامعي',
+    N'University of Qassim', N'جامعة القصيم', N'academic', N'Academic & Universities', N'أكاديمي وجامعي',
     N'national', N'Saudi Arabia', N'المملكة العربية السعودية', N'/Content/images/speakers/Rasha-Alafaleg-Photo.jpeg', N'/Content/docs/speakers/Rasha-Alafaleg-CV.pdf',
     N'🇸🇦', N'RA', 25, 1
 );
@@ -594,7 +596,7 @@ INSERT INTO [dbo].[Speakers] (
     [Flag], [Initials], [Sorting], [IsActive]
 ) VALUES (
     N'Dr. Ali Alhailiy', N'د. علي الهيلي', N'Head of Radiology and Medical Imaging Department', N'رئيس قسم الأشعة والتصوير الطبي',
-    N'Prince Sattam Bin AbdulAziz University', N'جامعة الأمير سطام بن عبدالعزيز', N'academic', N'Academic &amp; Universities', N'أكاديمي وجامعي',
+    N'Prince Sattam Bin AbdulAziz University', N'جامعة الأمير سطام بن عبدالعزيز', N'academic', N'Academic & Universities', N'أكاديمي وجامعي',
     N'national', N'Saudi Arabia', N'المملكة العربية السعودية', N'/Content/images/speakers/Ali-Alhaili-Photo.jpg', N'/Content/docs/speakers/Ali-Alhailiy-CV.pdf',
     N'🇸🇦', N'AA', 26, 1
 );
@@ -620,6 +622,7 @@ INSERT INTO [dbo].[Speakers] (
     N'international', N'Ireland', N'أيرلندا', N'/Content/images/speakers/Mark-McEntee-Photo.jpeg', N'/Content/docs/speakers/Mark-McEntee-CV.pdf',
     N'🇮🇪', N'MM', 28, 1
 );
+-- Not a speaker of the summit (taken off the website's list on 2026-10-22): kept so the ids stay, hidden by IsActive = 0.
 INSERT INTO [dbo].[Speakers] (
     [FullNameEn], [FullNameAr], [JobTitleEn], [JobTitleAr],
     [OrganizationEn], [OrganizationAr], [Sector], [SectorNameEn], [SectorNameAr],
@@ -629,8 +632,9 @@ INSERT INTO [dbo].[Speakers] (
     N'Dr. Laura McLaughlin', N'د. لورا ماكلوغلين', N'Lecturer in Diagnostic Radiography and Imaging', N'محاضر في التصوير الإشعاعي التشخيصي',
     N'Ulster University, UK', N'جامعة أولستر - المملكة المتحدة', N'international', N'International Faculty', N'هيئة تدريس دولية',
     N'international', N'United Kingdom', N'المملكة المتحدة', N'/Content/images/speakers/Laura-McLaughlin-Photo.jpg', N'/Content/docs/speakers/Laura-McLaughlin-CV.pdf',
-    N'🇬🇧', N'LM', 29, 1
+    N'🇬🇧', N'LM', 29, 0
 );
+-- Not a speaker of the summit (taken off the website's list on 2026-10-22): kept so the ids stay, hidden by IsActive = 0.
 INSERT INTO [dbo].[Speakers] (
     [FullNameEn], [FullNameAr], [JobTitleEn], [JobTitleAr],
     [OrganizationEn], [OrganizationAr], [Sector], [SectorNameEn], [SectorNameAr],
@@ -640,7 +644,7 @@ INSERT INTO [dbo].[Speakers] (
     N'Dr. Andrew England', N'د. أندرو إنغلاند', N'Senior Lecturer in Medical Imaging / Radiation Therapy', N'محاضر أول في التصوير الطبي والعلاج الإشعاعي',
     N'University College Cork, Ireland', N'كلية جامعة كورك - أيرلندا', N'international', N'International Faculty', N'هيئة تدريس دولية',
     N'international', N'Ireland', N'أيرلندا', N'/Content/images/speakers/Speaker-Photo.png', N'/Content/docs/speakers/Andrew-England-CV.pdf',
-    N'🇮🇪', N'AE', 30, 1
+    N'🇮🇪', N'AE', 30, 0
 );
 
 GO
@@ -650,8 +654,8 @@ INSERT INTO [dbo].[Sessions] (
     [RoomEn], [RoomAr], [DayNumber], [StartTime], [EndTime], [StartDateTime], [EndDateTime], [RoleEn], [RoleAr],
     [Sorting], [IsActive]
 ) VALUES (
-    1, N'THE FUTURE OF DATA-DRIVEN MEDICINE IS BEING WRITTEN TODAY &mdash; Moving from ''AI Hype'' to ''Integrated Clinical Reality''', N'مستقبل الطب المبني على البيانات يُكتب اليوم &mdash; الانتقال من ضجيج الذكاء الاصطناعي إلى واقع سريري متكامل',
-    N'track-a', N'Track A &ndash; AI &amp; Digital Technology Transformation', N'المسار أ &ndash; الذكاء الاصطناعي والتحول التقني الرقمي',
+    1, N'THE FUTURE OF DATA-DRIVEN MEDICINE IS BEING WRITTEN TODAY — Moving from ''AI Hype'' to ''Integrated Clinical Reality''', N'مستقبل الطب المبني على البيانات يُكتب اليوم — الانتقال من ضجيج الذكاء الاصطناعي إلى واقع سريري متكامل',
+    N'track-a', N'Track A – AI & Digital Technology Transformation', N'المسار أ – الذكاء الاصطناعي والتحول التقني الرقمي',
     N'Hall 1', N'القاعة الأولى', 1,
     N'09:00 AM', N'09:40 AM',
     '2027-03-29 09:00:00', '2027-03-29 09:40:00', N'Keynote Speaker', N'متحدث رئيسي',
@@ -663,7 +667,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     2, N'Artificial Intelligence in Medical Imaging: From Data-Driven Insights to Clinical Impact', N'الذكاء الاصطناعي في التصوير الطبي: من الرؤى المعتمدة على البيانات إلى التأثير السريري',
-    N'track-a', N'Track A &ndash; AI &amp; Digital Technology Transformation', N'المسار أ &ndash; الذكاء الاصطناعي والتحول التقني الرقمي',
+    N'track-a', N'Track A – AI & Digital Technology Transformation', N'المسار أ – الذكاء الاصطناعي والتحول التقني الرقمي',
     N'Hall 1', N'القاعة الأولى', 1,
     N'09:45 AM', N'10:15 AM',
     '2027-03-29 09:45:00', '2027-03-29 10:15:00', N'Speaker', N'متحدث',
@@ -675,7 +679,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     3, N'AI vs. The Human Eye: Spotting Hidden Fractures', N'الذكاء الاصطناعي في مواجهة العين البشرية: اكتشاف الكسور الخفية',
-    N'track-a', N'Track A &ndash; AI &amp; Digital Technology Transformation', N'المسار أ &ndash; الذكاء الاصطناعي والتحول التقني الرقمي',
+    N'track-a', N'Track A – AI & Digital Technology Transformation', N'المسار أ – الذكاء الاصطناعي والتحول التقني الرقمي',
     N'Hall 1', N'القاعة الأولى', 1,
     N'10:20 AM', N'10:50 AM',
     '2027-03-29 10:20:00', '2027-03-29 10:50:00', N'Speaker', N'متحدث',
@@ -687,7 +691,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     4, N'From AI Pilots to Clinical Impact', N'من المشاريع التجريبية للذكاء الاصطناعي إلى الأثر السريري الملموس',
-    N'track-a', N'Track A &ndash; AI &amp; Digital Technology Transformation', N'المسار أ &ndash; الذكاء الاصطناعي والتحول التقني الرقمي',
+    N'track-a', N'Track A – AI & Digital Technology Transformation', N'المسار أ – الذكاء الاصطناعي والتحول التقني الرقمي',
     N'Hall 1', N'القاعة الأولى', 1,
     N'11:00 AM', N'11:30 AM',
     '2027-03-29 11:00:00', '2027-03-29 11:30:00', N'Speaker', N'متحدث',
@@ -699,7 +703,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     5, N'Transforming Radiology with AI and Agentic AI', N'تحول طب الأشعة بالذكاء الاصطناعي والذكاء الاصطناعي الوكيل',
-    N'track-a', N'Track A &ndash; AI &amp; Digital Technology Transformation', N'المسار أ &ndash; الذكاء الاصطناعي والتحول التقني الرقمي',
+    N'track-a', N'Track A – AI & Digital Technology Transformation', N'المسار أ – الذكاء الاصطناعي والتحول التقني الرقمي',
     N'Hall 1', N'القاعة الأولى', 1,
     N'11:35 AM', N'12:05 PM',
     '2027-03-29 11:35:00', '2027-03-29 12:05:00', N'Speaker', N'متحدث',
@@ -711,7 +715,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     6, N'Practical Use of AI in Dental Panoramic Imaging', N'التطبيقات العملية للذكاء الاصطناعي في التصوير البانورامي للأسنان',
-    N'track-a', N'Track A &ndash; AI &amp; Digital Technology Transformation', N'المسار أ &ndash; الذكاء الاصطناعي والتحول التقني الرقمي',
+    N'track-a', N'Track A – AI & Digital Technology Transformation', N'المسار أ – الذكاء الاصطناعي والتحول التقني الرقمي',
     N'Hall 1', N'القاعة الأولى', 1,
     N'01:00 PM', N'01:30 PM',
     '2027-03-29 12:10:00', '2027-03-29 12:40:00', N'Speaker', N'متحدث',
@@ -723,7 +727,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     7, N'Integrating Neuro-AI for Brain and Behaviour Analysis', N'دمج الذكاء العصبي الاصطناعي لتحليل الدماغ والسلوك',
-    N'track-a', N'Track A &ndash; AI &amp; Digital Technology Transformation', N'المسار أ &ndash; الذكاء الاصطناعي والتحول التقني الرقمي',
+    N'track-a', N'Track A – AI & Digital Technology Transformation', N'المسار أ – الذكاء الاصطناعي والتحول التقني الرقمي',
     N'Hall 1', N'القاعة الأولى', 1,
     N'01:35 PM', N'02:05 PM',
     '2027-03-29 13:00:00', '2027-03-29 13:30:00', N'Speaker', N'متحدث',
@@ -735,11 +739,11 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     8, N'Human-Computer Collaboration and Ethical AI Principles', N'التعاون بين الإنسان والحاسوب ومبادئ الذكاء الاصطناعي الأخلاقي',
-    N'track-a', N'Track A &ndash; AI &amp; Digital Technology Transformation', N'المسار أ &ndash; الذكاء الاصطناعي والتحول التقني الرقمي',
+    N'track-a', N'Track A – AI & Digital Technology Transformation', N'المسار أ – الذكاء الاصطناعي والتحول التقني الرقمي',
     N'Hall 1', N'القاعة الأولى', 1,
     N'02:10 PM', N'02:40 PM',
     '2027-03-29 13:35:00', '2027-03-29 14:05:00', N'Speaker', N'متحدث',
-    8, 1
+    8, 0
 );
 INSERT INTO [dbo].[Sessions] (
     [SpeakerID], [TitleEn], [TitleAr], [Track], [TrackNameEn], [TrackNameAr],
@@ -747,7 +751,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     9, N'Convolutional Neural Networks as a Tool for Oral Cancer Diagnosis', N'الشبكات العصبية الالتفافية كأداة لتشخيص سرطان الفم',
-    N'track-a', N'Track A &ndash; AI &amp; Digital Technology Transformation', N'المسار أ &ndash; الذكاء الاصطناعي والتحول التقني الرقمي',
+    N'track-a', N'Track A – AI & Digital Technology Transformation', N'المسار أ – الذكاء الاصطناعي والتحول التقني الرقمي',
     N'Hall 1', N'القاعة الأولى', 1,
     N'02:45 PM', N'03:15 PM',
     '2027-03-29 14:10:00', '2027-03-29 14:40:00', N'Speaker', N'متحدث',
@@ -759,7 +763,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     10, N'Student Innovations in AI', N'ابتكارات طلابية في الذكاء الاصطناعي',
-    N'track-a', N'Track A &ndash; AI &amp; Digital Technology Transformation', N'المسار أ &ndash; الذكاء الاصطناعي والتحول التقني الرقمي',
+    N'track-a', N'Track A – AI & Digital Technology Transformation', N'المسار أ – الذكاء الاصطناعي والتحول التقني الرقمي',
     N'Hall 1', N'القاعة الأولى', 1,
     N'03:20 PM', N'03:45 PM',
     '2027-03-29 14:45:00', '2027-03-29 15:15:00', N'Student Innovator', N'مبتكر طلابي',
@@ -771,7 +775,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     11, N'Radiology AI Adaptations: From Dependency to Empowerment', N'تبني الذكاء الاصطناعي في الأشعة: من التبعية إلى التمكين',
-    N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
+    N'track-b', N'Track B – Advanced Clinical Radiology', N'المسار ب – الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'09:00 AM', N'09:40 AM',
     '2027-03-29 09:00:00', '2027-03-29 09:30:00', N'Keynote Speaker', N'متحدث رئيسي',
@@ -783,7 +787,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     12, N'Clinical Risk Factors for Fracture Prediction', N'عوامل الخطر السريرية للتنبؤ بالكسور',
-    N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
+    N'track-b', N'Track B – Advanced Clinical Radiology', N'المسار ب – الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'09:45 AM', N'10:15 AM',
     '2027-03-29 09:35:00', '2027-03-29 10:05:00', N'Keynote Speaker', N'متحدث رئيسي',
@@ -795,7 +799,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     13, N'Advanced Ultrasound Applications in Bone Health Assessment', N'تطبيقات الموجات فوق الصوتية المتقدمة في تقييم صحة العظام',
-    N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
+    N'track-b', N'Track B – Advanced Clinical Radiology', N'المسار ب – الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'10:20 AM', N'10:45 AM',
     '2027-03-29 10:10:00', '2027-03-29 10:40:00', N'Speaker', N'متحدث',
@@ -807,7 +811,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     14, N'Positioning in CT: Is Automation Likely to be Helpful?', N'تموضع المريض في الأشعة المقطعية: هل الأتمتة مفيدة سريرياً؟',
-    N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
+    N'track-b', N'Track B – Advanced Clinical Radiology', N'المسار ب – الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'10:50 AM', N'11:15 AM',
     '2027-03-29 10:45:00', '2027-03-29 11:15:00', N'Speaker', N'متحدث',
@@ -819,7 +823,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     15, N'The Future of AI-Driven Ultrasound', N'مستقبل الموجات فوق الصوتية المدعومة بالذكاء الاصطناعي',
-    N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
+    N'track-b', N'Track B – Advanced Clinical Radiology', N'المسار ب – الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'11:20 AM', N'11:45 AM',
     '2027-03-29 11:20:00', '2027-03-29 11:50:00', N'Speaker', N'متحدث',
@@ -831,7 +835,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     16, N'The Smart Angio Suite with AI for Interventional Radiologists', N'جناح القسطرة الذكي المدعوم بالذكاء الاصطناعي للأشعة التداخلية',
-    N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
+    N'track-b', N'Track B – Advanced Clinical Radiology', N'المسار ب – الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'11:50 AM', N'12:15 PM',
     '2027-03-29 11:55:00', '2027-03-29 12:25:00', N'Speaker', N'متحدث',
@@ -843,11 +847,11 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     17, N'AI in the lung cancer pathway: a cross sectional survey and interview study.', N'الذكاء الاصطناعي في مسار سرطان الرئة: دراسة مسحية ومقابلات مستعرضة',
-    N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
+    N'track-b', N'Track B – Advanced Clinical Radiology', N'المسار ب – الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'01:00 PM', N'01:25 PM',
     '2027-03-29 12:30:00', '2027-03-29 13:00:00', N'Speaker', N'متحدث',
-    17, 1
+    17, 0
 );
 INSERT INTO [dbo].[Sessions] (
     [SpeakerID], [TitleEn], [TitleAr], [Track], [TrackNameEn], [TrackNameAr],
@@ -855,7 +859,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     18, N'Beyond Automation: Integrating AI into Clinical Radiology Workflows', N'ما بعد الأتمتة: دمج الذكاء الاصطناعي في مسارات عمل الأشعة السريرية',
-    N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
+    N'track-b', N'Track B – Advanced Clinical Radiology', N'المسار ب – الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'01:30 PM', N'01:55 PM',
     '2027-03-29 13:15:00', '2027-03-29 13:45:00', N'Speaker', N'متحدث',
@@ -867,7 +871,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     19, N'AI Ethics, Bias, and Governance in Radiology AI', N'أخلاقيات الذكاء الاصطناعي والتحيز وحوكمة الذكاء الاصطناعي في الأشعة',
-    N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
+    N'track-b', N'Track B – Advanced Clinical Radiology', N'المسار ب – الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'02:00 PM', N'02:25 PM',
     '2027-03-29 13:50:00', '2027-03-29 14:20:00', N'Speaker', N'متحدث',
@@ -879,7 +883,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     20, N'The Role of FDG PET/CT Imaging in Detecting Air-Borne Diseases', N'دور التصوير المقطعي بالإصدار البوزيتروني FDG PET/CT في الكشف عن الأمراض المنقولة جواً',
-    N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
+    N'track-b', N'Track B – Advanced Clinical Radiology', N'المسار ب – الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'02:30 PM', N'02:55 PM',
     '2027-03-29 14:25:00', '2027-03-29 14:55:00', N'Speaker', N'متحدث',
@@ -891,7 +895,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     21, N'Current State and Future of Artificial Intelligence in Pediatric Interventional Radiology: A Narrative Review', N'واقع ومستقبل الذكاء الاصطناعي في الأشعة التداخلية للأطفال: مراجعة سردية',
-    N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
+    N'track-b', N'Track B – Advanced Clinical Radiology', N'المسار ب – الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'03:00 PM', N'03:25 PM',
     '2027-03-29 15:00:00', '2027-03-29 15:30:00', N'Speaker', N'متحدث',
@@ -903,7 +907,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     22, N'Updates in Emergency Ultrasound', N'مستجدات الموجات فوق الصوتية في حالات الطوارئ',
-    N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
+    N'track-b', N'Track B – Advanced Clinical Radiology', N'المسار ب – الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'03:30 PM', N'03:55 PM',
     '2027-03-29 15:35:00', '2027-03-29 16:05:00', N'Speaker', N'متحدث',
@@ -915,7 +919,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     23, N'Multi-Modal MRI Post-Processing Method for AI-Driven Prediction of Multiple Sclerosis Progression: A Translational Imaging Framework', N'طريقة معالجة الرنين المغناطيسي متعدد الوسائط للتنبؤ بتطور التصلب المتعدد بالذكاء الاصطناعي',
-    N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
+    N'track-b', N'Track B – Advanced Clinical Radiology', N'المسار ب – الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'04:00 PM', N'04:25 PM',
     '2027-03-29 16:10:00', '2027-03-29 16:40:00', N'Speaker', N'متحدث',
@@ -927,7 +931,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     24, N'Evaluation of the Face Validity of a Smart MRI Simulator', N'تقييم الصدق الظاهري لمحاكي الرنين المغناطيسي الذكي',
-    N'track-c', N'Track C &ndash; Health Innovation', N'المسار ج &ndash; الابتكار الصحي',
+    N'track-c', N'Track C – Health Innovation', N'المسار ج – الابتكار الصحي',
     N'Hall 3', N'القاعة الثالثة', 1,
     N'09:00 AM', N'09:40 AM',
     '2027-03-29 09:00:00', '2027-03-29 09:40:00', N'Keynote Speaker', N'متحدث رئيسي',
@@ -939,7 +943,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     25, N'The Role of AI in Dental Imaging in Education', N'دور الذكاء الاصطناعي في تصوير الأسنان التعليمي',
-    N'track-c', N'Track C &ndash; Health Innovation', N'المسار ج &ndash; الابتكار الصحي',
+    N'track-c', N'Track C – Health Innovation', N'المسار ج – الابتكار الصحي',
     N'Hall 3', N'القاعة الثالثة', 1,
     N'09:45 AM', N'10:15 AM',
     '2027-03-29 09:45:00', '2027-03-29 10:15:00', N'Speaker', N'متحدث',
@@ -951,7 +955,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     26, N'Functional and Radiomic Biomarkers in Virtual Colonoscopy', N'المؤشرات الحيوية الوظيفية والراديومية في تنظير القولون الافتراضي',
-    N'track-c', N'Track C &ndash; Health Innovation', N'المسار ج &ndash; الابتكار الصحي',
+    N'track-c', N'Track C – Health Innovation', N'المسار ج – الابتكار الصحي',
     N'Hall 3', N'القاعة الثالثة', 1,
     N'10:20 AM', N'10:50 AM',
     '2027-03-29 10:20:00', '2027-03-29 10:50:00', N'Speaker', N'متحدث',
@@ -963,7 +967,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     27, N'Barriers and Opportunities in Scaling Innovation in Saudi Arabia', N'عوائق وفرص توسيع نطاق الابتكار في المملكة العربية السعودية',
-    N'track-c', N'Track C &ndash; Health Innovation', N'المسار ج &ndash; الابتكار الصحي',
+    N'track-c', N'Track C – Health Innovation', N'المسار ج – الابتكار الصحي',
     N'Hall 3', N'القاعة الثالثة', 1,
     N'11:00 AM', N'11:30 AM',
     '2027-03-29 11:00:00', '2027-03-29 11:30:00', N'Speaker', N'متحدث',
@@ -975,7 +979,7 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     28, N'AI and the Future Challenges for Medical Imaging Education', N'الذكاء الاصطناعي والتحديات المستقبلية لتعليم التصوير الطبي',
-    N'track-c', N'Track C &ndash; Health Innovation', N'المسار ج &ndash; الابتكار الصحي',
+    N'track-c', N'Track C – Health Innovation', N'المسار ج – الابتكار الصحي',
     N'Hall 3', N'القاعة الثالثة', 1,
     N'11:35 AM', N'12:05 PM',
     '2027-03-29 11:35:00', '2027-03-29 12:05:00', N'Keynote Speaker', N'متحدث رئيسي',
@@ -987,11 +991,11 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     29, N'Research AI and MRI Tools for Image Interpretation', N'أدوات أبحاث الذكاء الاصطناعي والرنين المغناطيسي لتفسير الصور',
-    N'track-c', N'Track C &ndash; Health Innovation', N'المسار ج &ndash; الابتكار الصحي',
+    N'track-c', N'Track C – Health Innovation', N'المسار ج – الابتكار الصحي',
     N'Hall 3', N'القاعة الثالثة', 1,
     N'01:00 PM', N'01:30 PM',
     '2027-03-29 13:00:00', '2027-03-29 13:30:00', N'Speaker', N'متحدث',
-    29, 1
+    29, 0
 );
 INSERT INTO [dbo].[Sessions] (
     [SpeakerID], [TitleEn], [TitleAr], [Track], [TrackNameEn], [TrackNameAr],
@@ -999,11 +1003,11 @@ INSERT INTO [dbo].[Sessions] (
     [Sorting], [IsActive]
 ) VALUES (
     30, N'Grant Writing, Publishing & Research Innovation', N'كتابة المنح والنشر والابتكار البحثي',
-    N'track-c', N'Track C &ndash; Health Innovation', N'المسار ج &ndash; الابتكار الصحي',
+    N'track-c', N'Track C – Health Innovation', N'المسار ج – الابتكار الصحي',
     N'Hall 3', N'القاعة الثالثة', 1,
     N'01:35 PM', N'02:05 PM',
     '2027-03-29 13:35:00', '2027-03-29 14:05:00', N'Speaker', N'متحدث',
-    30, 1
+    30, 0
 );
 GO
 

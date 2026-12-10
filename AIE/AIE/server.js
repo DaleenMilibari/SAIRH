@@ -172,9 +172,18 @@ function computeInitials(name) {
 
 // One dataset row per SESSION comes from the DB / speakers.json. A speaker with several
 // lectures must appear once, with all of their lectures, so group rows by speaker.
+// some values are stored as HTML ("&mdash;", "&amp;"); pages escape on output, so decode here
+function decodeRow(row) {
+  const names = { amp: '&', mdash: '\u2014', ndash: '\u2013' };
+  return Object.keys(row).reduce((out, k) => {
+    out[k] = typeof row[k] === 'string' ? row[k].replace(/&(amp|mdash|ndash);/g, (m, n) => names[n]) : row[k];
+    return out;
+  }, {});
+}
+
 function groupSpeakerSessions(list) {
   const groups = new Map();
-  (list || []).forEach(row => {
+  (list || []).map(decodeRow).forEach(row => {
     const key = (row.SpeakerID !== undefined && row.SpeakerID !== null && row.SpeakerID !== '')
       ? 'id:' + row.SpeakerID
       : 'nm:' + String(row.FullNameEn || row.Name || '').trim().toLowerCase();
