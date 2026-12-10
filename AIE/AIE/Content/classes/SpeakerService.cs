@@ -1,5 +1,6 @@
 using Newtonsoft.Json;
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -85,7 +86,7 @@ namespace AIE
                     if (dbSpeakers != null && dbSpeakers.Count > 0)
                     {
                         loadedFromDb = true;
-                        return dbSpeakers;
+                        return OnePerSpeaker(dbSpeakers);
                     }
                     else
                     {
@@ -111,13 +112,54 @@ namespace AIE
             // 2. Resilient fallback: load from cached JSON to guarantee page does not crash
             try
             {
-                return GetFallbackSpeakers(isArabic);
+                return OnePerSpeaker(GetFallbackSpeakers(isArabic));
             }
             catch (Exception fbEx)
             {
                 System.Diagnostics.Trace.TraceError("[SpeakerService] Fallback loading error: " + fbEx);
                 return new List<SpeakerViewModel>();
             }
+        }
+
+        /// <summary>
+        /// The view and the cached JSON have one row per session, so a speaker with two sessions came back as two rows and
+        /// the page drew two cards for one person. This keeps one row per speaker (the first session, by day and time)
+        /// and lists every session title on it, so a person is shown once and the app and the website show the same list.
+        /// </summary>
+        public static List<SpeakerViewModel> OnePerSpeaker(List<SpeakerViewModel> rows)
+        {
+            if (rows == null) return null;
+            var result = new List<SpeakerViewModel>();
+            var byId = new Dictionary<int, List<SpeakerViewModel>>();
+            foreach (var row in rows)
+            {
+                if (row.SpeakerId <= 0) { result.Add(row); continue; }
+                List<SpeakerViewModel> same;
+                if (!byId.TryGetValue(row.SpeakerId, out same))
+                {
+                    same = new List<SpeakerViewModel>();
+                    byId[row.SpeakerId] = same;
+                    result.Add(row); // keeps the order the rows came in
+                }
+                same.Add(row);
+            }
+            for (int i = 0; i < result.Count; i++)
+            {
+                List<SpeakerViewModel> same;
+                if (result[i].SpeakerId <= 0 || !byId.TryGetValue(result[i].SpeakerId, out same) || same.Count < 2) continue;
+                var ordered = same.OrderBy(r => r.DayNumber).ThenBy(r => SessionMinutes(r.StartTime)).ToList();
+                var first = ordered[0];
+                first.LectureTitle = string.Join("  •  ", ordered.Select(r => r.LectureTitle).Where(t => !string.IsNullOrWhiteSpace(t)).Distinct());
+                result[i] = first;
+            }
+            return result;
+        }
+
+        private static int SessionMinutes(string time)
+        {
+            DateTime t;
+            return DateTime.TryParse(time, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out t)
+                ? t.Hour * 60 + t.Minute : int.MaxValue;
         }
 
         /// <summary>
