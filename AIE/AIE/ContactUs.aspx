@@ -38,6 +38,14 @@
                         </div>
 
                         <div class="contact-channel-item">
+                            <div class="contact-channel-icon"><i class="bi bi-telephone"></i></div>
+                            <div>
+                                <div class="contact-channel-label">Phone</div>
+                                <div class="contact-channel-val"><a href="tel:0569791093">0569791093</a></div>
+                            </div>
+                        </div>
+
+                        <div class="contact-channel-item">
                             <div class="contact-channel-icon"><i class="bi bi-twitter-x"></i></div>
                             <div>
                                 <div class="contact-channel-label">X (Twitter) Official Handle</div>
