@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-SAIRH 2026 - Database & Speakers Diagnostic Script
+SAIRH 2027 - Database & Speakers Diagnostic Script
 Tests connection string configuration, network reachability, and verifies
 dynamic data retrieval and fallback mechanisms.
 """
@@ -18,7 +18,7 @@ SPEAKERS_JSON = os.path.join(BASE_DIR, 'AIE', 'AIE', 'Content', 'data', 'speaker
 
 def print_banner():
     print("=" * 66)
-    print("   SAIRH 2026 - Database Connection & Speakers Diagnostic Tool   ")
+    print("   SAIRH 2027 - Database Connection & Speakers Diagnostic Tool   ")
     print("=" * 66)
 
 

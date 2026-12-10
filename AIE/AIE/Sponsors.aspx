@@ -1,4 +1,4 @@
-<%@ Page Title="Summit Partners - SAIRH 2026" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="Sponsors.aspx.cs" Inherits="AIE.Sponsors" %>
+<%@ Page Title="Summit Partners - SAIRH 2027" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="Sponsors.aspx.cs" Inherits="AIE.Sponsors" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
@@ -39,6 +39,7 @@
                             <li>Nuclear and Radiological Regulatory Commission (NRRC)</li>
                         </ul>
                         <div class="logo-cards-grid">
+                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/ruaa-logo.png") %>" alt="RUAA"><span class="logo-label">RUAA</span></div>
                             <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partners77.png") %>" alt="RDIA"><span class="logo-label">RDIA</span></div>
                             <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partners1.jpeg") %>" alt="DGA"><span class="logo-label">DGA</span></div>
                             <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partners6.jpeg") %>" alt="Aramco Digital"><span class="logo-label">Aramco Digital</span></div>

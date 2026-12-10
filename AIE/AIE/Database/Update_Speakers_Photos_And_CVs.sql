@@ -1,5 +1,5 @@
 -- ============================================================================
--- SAIRH 2026 - Official Normalized Database Setup: Speakers & Sessions
+-- SAIRH 2027 - Official Normalized Database Setup: Speakers & Sessions
 -- Database: SAIRH
 -- noinspection SqlResolve
 -- noinspection SqlInsertValues
@@ -74,8 +74,8 @@ CREATE TABLE [dbo].[Sessions] (
     [DayNumber]         INT NOT NULL DEFAULT 1,                 -- اليوم (اليوم الأول، إلخ)
     [StartTime]         VARCHAR(20) NULL DEFAULT '09:00 AM',    -- وقت البدء (مثال: 09:00 AM)
     [EndTime]           VARCHAR(20) NULL DEFAULT '09:40 AM',    -- وقت الانتهاء (مثال: 09:40 AM)
-    [StartDateTime]     DATETIME NULL DEFAULT '2026-12-13 09:00:00', -- تاريخ ووقت البدء الفعلي
-    [EndDateTime]       DATETIME NULL DEFAULT '2026-12-13 09:40:00', -- تاريخ ووقت الانتهاء الفعلي
+    [StartDateTime]     DATETIME NULL DEFAULT '2027-03-29 09:00:00', -- تاريخ ووقت البدء الفعلي
+    [EndDateTime]       DATETIME NULL DEFAULT '2027-03-29 09:40:00', -- تاريخ ووقت الانتهاء الفعلي
     [RoleEn]            NVARCHAR(100) NOT NULL DEFAULT 'Speaker',-- الدور (Keynote Speaker, Speaker, ...)
     [RoleAr]            NVARCHAR(100) NOT NULL DEFAULT N'متحدث',  -- الدور بالعربية (متحدث رئيسي، متحدث، ...)
     [DescriptionEn]     NVARCHAR(MAX) NULL,
@@ -480,7 +480,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-a', N'Track A &ndash; AI &amp; Digital Technology Transformation', N'المسار أ &ndash; الذكاء الاصطناعي والتحول التقني الرقمي',
     N'Hall 1', N'القاعة الأولى', 1,
     N'09:00 AM', N'09:40 AM',
-    '2026-12-13 09:00:00', '2026-12-13 09:40:00', N'Keynote Speaker', N'متحدث رئيسي',
+    '2027-03-29 09:00:00', '2027-03-29 09:40:00', N'Keynote Speaker', N'متحدث رئيسي',
     1, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -492,7 +492,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-a', N'Track A &ndash; AI &amp; Digital Technology Transformation', N'المسار أ &ndash; الذكاء الاصطناعي والتحول التقني الرقمي',
     N'Hall 1', N'القاعة الأولى', 1,
     N'09:45 AM', N'10:15 AM',
-    '2026-12-13 09:45:00', '2026-12-13 10:15:00', N'Speaker', N'متحدث',
+    '2027-03-29 09:45:00', '2027-03-29 10:15:00', N'Speaker', N'متحدث',
     2, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -504,7 +504,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-a', N'Track A &ndash; AI &amp; Digital Technology Transformation', N'المسار أ &ndash; الذكاء الاصطناعي والتحول التقني الرقمي',
     N'Hall 1', N'القاعة الأولى', 1,
     N'10:20 AM', N'10:50 AM',
-    '2026-12-13 10:20:00', '2026-12-13 10:50:00', N'Speaker', N'متحدث',
+    '2027-03-29 10:20:00', '2027-03-29 10:50:00', N'Speaker', N'متحدث',
     3, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -516,7 +516,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-a', N'Track A &ndash; AI &amp; Digital Technology Transformation', N'المسار أ &ndash; الذكاء الاصطناعي والتحول التقني الرقمي',
     N'Hall 1', N'القاعة الأولى', 1,
     N'11:00 AM', N'11:30 AM',
-    '2026-12-13 11:00:00', '2026-12-13 11:30:00', N'Speaker', N'متحدث',
+    '2027-03-29 11:00:00', '2027-03-29 11:30:00', N'Speaker', N'متحدث',
     4, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -528,7 +528,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-a', N'Track A &ndash; AI &amp; Digital Technology Transformation', N'المسار أ &ndash; الذكاء الاصطناعي والتحول التقني الرقمي',
     N'Hall 1', N'القاعة الأولى', 1,
     N'11:35 AM', N'12:05 PM',
-    '2026-12-13 11:35:00', '2026-12-13 12:05:00', N'Speaker', N'متحدث',
+    '2027-03-29 11:35:00', '2027-03-29 12:05:00', N'Speaker', N'متحدث',
     5, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -540,7 +540,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-a', N'Track A &ndash; AI &amp; Digital Technology Transformation', N'المسار أ &ndash; الذكاء الاصطناعي والتحول التقني الرقمي',
     N'Hall 1', N'القاعة الأولى', 1,
     N'01:00 PM', N'01:30 PM',
-    '2026-12-13 12:10:00', '2026-12-13 12:40:00', N'Speaker', N'متحدث',
+    '2027-03-29 12:10:00', '2027-03-29 12:40:00', N'Speaker', N'متحدث',
     6, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -552,7 +552,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-a', N'Track A &ndash; AI &amp; Digital Technology Transformation', N'المسار أ &ndash; الذكاء الاصطناعي والتحول التقني الرقمي',
     N'Hall 1', N'القاعة الأولى', 1,
     N'01:35 PM', N'02:05 PM',
-    '2026-12-13 13:00:00', '2026-12-13 13:30:00', N'Speaker', N'متحدث',
+    '2027-03-29 13:00:00', '2027-03-29 13:30:00', N'Speaker', N'متحدث',
     7, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -564,7 +564,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-a', N'Track A &ndash; AI &amp; Digital Technology Transformation', N'المسار أ &ndash; الذكاء الاصطناعي والتحول التقني الرقمي',
     N'Hall 1', N'القاعة الأولى', 1,
     N'02:10 PM', N'02:40 PM',
-    '2026-12-13 13:35:00', '2026-12-13 14:05:00', N'Speaker', N'متحدث',
+    '2027-03-29 13:35:00', '2027-03-29 14:05:00', N'Speaker', N'متحدث',
     8, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -576,7 +576,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-a', N'Track A &ndash; AI &amp; Digital Technology Transformation', N'المسار أ &ndash; الذكاء الاصطناعي والتحول التقني الرقمي',
     N'Hall 1', N'القاعة الأولى', 1,
     N'02:45 PM', N'03:15 PM',
-    '2026-12-13 14:10:00', '2026-12-13 14:40:00', N'Speaker', N'متحدث',
+    '2027-03-29 14:10:00', '2027-03-29 14:40:00', N'Speaker', N'متحدث',
     9, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -588,7 +588,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-a', N'Track A &ndash; AI &amp; Digital Technology Transformation', N'المسار أ &ndash; الذكاء الاصطناعي والتحول التقني الرقمي',
     N'Hall 1', N'القاعة الأولى', 1,
     N'03:20 PM', N'03:45 PM',
-    '2026-12-13 14:45:00', '2026-12-13 15:15:00', N'Student Innovator', N'مبتكر طلابي',
+    '2027-03-29 14:45:00', '2027-03-29 15:15:00', N'Student Innovator', N'مبتكر طلابي',
     10, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -600,7 +600,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'09:00 AM', N'09:40 AM',
-    '2026-12-13 09:00:00', '2026-12-13 09:30:00', N'Keynote Speaker', N'متحدث رئيسي',
+    '2027-03-29 09:00:00', '2027-03-29 09:30:00', N'Keynote Speaker', N'متحدث رئيسي',
     11, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -612,7 +612,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'09:45 AM', N'10:15 AM',
-    '2026-12-13 09:35:00', '2026-12-13 10:05:00', N'Keynote Speaker', N'متحدث رئيسي',
+    '2027-03-29 09:35:00', '2027-03-29 10:05:00', N'Keynote Speaker', N'متحدث رئيسي',
     12, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -624,7 +624,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'10:20 AM', N'10:45 AM',
-    '2026-12-13 10:10:00', '2026-12-13 10:40:00', N'Speaker', N'متحدث',
+    '2027-03-29 10:10:00', '2027-03-29 10:40:00', N'Speaker', N'متحدث',
     13, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -636,7 +636,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'10:50 AM', N'11:15 AM',
-    '2026-12-13 10:45:00', '2026-12-13 11:15:00', N'Speaker', N'متحدث',
+    '2027-03-29 10:45:00', '2027-03-29 11:15:00', N'Speaker', N'متحدث',
     14, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -648,7 +648,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'11:20 AM', N'11:45 AM',
-    '2026-12-13 11:20:00', '2026-12-13 11:50:00', N'Speaker', N'متحدث',
+    '2027-03-29 11:20:00', '2027-03-29 11:50:00', N'Speaker', N'متحدث',
     15, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -660,7 +660,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'11:50 AM', N'12:15 PM',
-    '2026-12-13 11:55:00', '2026-12-13 12:25:00', N'Speaker', N'متحدث',
+    '2027-03-29 11:55:00', '2027-03-29 12:25:00', N'Speaker', N'متحدث',
     16, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -672,7 +672,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'01:00 PM', N'01:25 PM',
-    '2026-12-13 12:30:00', '2026-12-13 13:00:00', N'Speaker', N'متحدث',
+    '2027-03-29 12:30:00', '2027-03-29 13:00:00', N'Speaker', N'متحدث',
     17, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -684,7 +684,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'01:30 PM', N'01:55 PM',
-    '2026-12-13 13:15:00', '2026-12-13 13:45:00', N'Speaker', N'متحدث',
+    '2027-03-29 13:15:00', '2027-03-29 13:45:00', N'Speaker', N'متحدث',
     18, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -696,7 +696,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'02:00 PM', N'02:25 PM',
-    '2026-12-13 13:50:00', '2026-12-13 14:20:00', N'Speaker', N'متحدث',
+    '2027-03-29 13:50:00', '2027-03-29 14:20:00', N'Speaker', N'متحدث',
     19, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -708,7 +708,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'02:30 PM', N'02:55 PM',
-    '2026-12-13 14:25:00', '2026-12-13 14:55:00', N'Speaker', N'متحدث',
+    '2027-03-29 14:25:00', '2027-03-29 14:55:00', N'Speaker', N'متحدث',
     20, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -720,7 +720,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'03:00 PM', N'03:25 PM',
-    '2026-12-13 15:00:00', '2026-12-13 15:30:00', N'Speaker', N'متحدث',
+    '2027-03-29 15:00:00', '2027-03-29 15:30:00', N'Speaker', N'متحدث',
     21, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -732,7 +732,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'03:30 PM', N'03:55 PM',
-    '2026-12-13 15:35:00', '2026-12-13 16:05:00', N'Speaker', N'متحدث',
+    '2027-03-29 15:35:00', '2027-03-29 16:05:00', N'Speaker', N'متحدث',
     22, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -744,7 +744,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-b', N'Track B &ndash; Advanced Clinical Radiology', N'المسار ب &ndash; الأشعة السريرية المتقدمة',
     N'Hall 2', N'القاعة الثانية', 1,
     N'04:00 PM', N'04:25 PM',
-    '2026-12-13 16:10:00', '2026-12-13 16:40:00', N'Speaker', N'متحدث',
+    '2027-03-29 16:10:00', '2027-03-29 16:40:00', N'Speaker', N'متحدث',
     23, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -756,7 +756,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-c', N'Track C &ndash; Health Innovation', N'المسار ج &ndash; الابتكار الصحي',
     N'Hall 3', N'القاعة الثالثة', 1,
     N'09:00 AM', N'09:40 AM',
-    '2026-12-13 09:00:00', '2026-12-13 09:40:00', N'Keynote Speaker', N'متحدث رئيسي',
+    '2027-03-29 09:00:00', '2027-03-29 09:40:00', N'Keynote Speaker', N'متحدث رئيسي',
     24, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -768,7 +768,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-c', N'Track C &ndash; Health Innovation', N'المسار ج &ndash; الابتكار الصحي',
     N'Hall 3', N'القاعة الثالثة', 1,
     N'09:45 AM', N'10:15 AM',
-    '2026-12-13 09:45:00', '2026-12-13 10:15:00', N'Speaker', N'متحدث',
+    '2027-03-29 09:45:00', '2027-03-29 10:15:00', N'Speaker', N'متحدث',
     25, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -780,7 +780,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-c', N'Track C &ndash; Health Innovation', N'المسار ج &ndash; الابتكار الصحي',
     N'Hall 3', N'القاعة الثالثة', 1,
     N'10:20 AM', N'10:50 AM',
-    '2026-12-13 10:20:00', '2026-12-13 10:50:00', N'Speaker', N'متحدث',
+    '2027-03-29 10:20:00', '2027-03-29 10:50:00', N'Speaker', N'متحدث',
     26, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -792,7 +792,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-c', N'Track C &ndash; Health Innovation', N'المسار ج &ndash; الابتكار الصحي',
     N'Hall 3', N'القاعة الثالثة', 1,
     N'11:00 AM', N'11:30 AM',
-    '2026-12-13 11:00:00', '2026-12-13 11:30:00', N'Speaker', N'متحدث',
+    '2027-03-29 11:00:00', '2027-03-29 11:30:00', N'Speaker', N'متحدث',
     27, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -804,7 +804,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-c', N'Track C &ndash; Health Innovation', N'المسار ج &ndash; الابتكار الصحي',
     N'Hall 3', N'القاعة الثالثة', 1,
     N'11:35 AM', N'12:05 PM',
-    '2026-12-13 11:35:00', '2026-12-13 12:05:00', N'Keynote Speaker', N'متحدث رئيسي',
+    '2027-03-29 11:35:00', '2027-03-29 12:05:00', N'Keynote Speaker', N'متحدث رئيسي',
     28, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -816,7 +816,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-c', N'Track C &ndash; Health Innovation', N'المسار ج &ndash; الابتكار الصحي',
     N'Hall 3', N'القاعة الثالثة', 1,
     N'01:00 PM', N'01:30 PM',
-    '2026-12-13 13:00:00', '2026-12-13 13:30:00', N'Speaker', N'متحدث',
+    '2027-03-29 13:00:00', '2027-03-29 13:30:00', N'Speaker', N'متحدث',
     29, 1
 );
 INSERT INTO [dbo].[Sessions] (
@@ -828,7 +828,7 @@ INSERT INTO [dbo].[Sessions] (
     N'track-c', N'Track C &ndash; Health Innovation', N'المسار ج &ndash; الابتكار الصحي',
     N'Hall 3', N'القاعة الثالثة', 1,
     N'01:35 PM', N'02:05 PM',
-    '2026-12-13 13:35:00', '2026-12-13 14:05:00', N'Speaker', N'متحدث',
+    '2027-03-29 13:35:00', '2027-03-29 14:05:00', N'Speaker', N'متحدث',
     30, 1
 );
 GO

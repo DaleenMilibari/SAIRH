@@ -1,5 +1,5 @@
 /**
- * SAIRH 2026 Summit - AI Assistant Interactive Chat Widget
+ * SAIRH 2027 Summit - AI Assistant Interactive Chat Widget
  * Handles bilingual FAQ navigation, Gemini free-form AI chat, and FAB transitions.
  */
 
@@ -9,13 +9,13 @@
     const UI_TEXT = {
         en: {
             title: 'SAIRH AI Assistant',
-            status: 'Online • 2026 Summit Guide',
+            status: 'Online • 2027 Summit Guide',
             placeholder: 'Ask about sessions, venue, registration...',
             send: 'Send',
             toggle: 'العربية',
             fabText: 'Ask AI Assistant',
-            banner: 'Official AI Summit Guide for SAIRH 2026',
-            welcome: 'Welcome to SAIRH 2026! I am your AI summit assistant. Choose a topic below or type any question.',
+            banner: 'Official AI Summit Guide for SAIRH 2027',
+            welcome: 'Welcome to SAIRH 2027! I am your AI summit assistant. Choose a topic below or type any question.',
             categoriesTitle: 'Suggested Topics',
             pickQuestion: 'Please select a question:',
             back: '← Back to categories',
@@ -27,13 +27,13 @@
         },
         ar: {
             title: 'مساعد SAIRH الذكي',
-            status: 'متصل • دليل القمة 2026',
+            status: 'متصل • دليل القمة 2027',
             placeholder: 'اسأل عن الجلسات، المقر، التسجيل...',
             send: 'إرسال',
             toggle: 'English',
             fabText: 'اسأل المساعد الذكي',
-            banner: 'الدليل الذكي الرسمي لقمة SAIRH 2026',
-            welcome: 'مرحباً بك في قمة SAIRH 2026! أنا مساعدك الذكي للقمة. اختر موضوعاً من الأسفل أو اكتب سؤالك مباشرة.',
+            banner: 'الدليل الذكي الرسمي لقمة SAIRH 2027',
+            welcome: 'مرحباً بك في قمة SAIRH 2027! أنا مساعدك الذكي للقمة. اختر موضوعاً من الأسفل أو اكتب سؤالك مباشرة.',
             categoriesTitle: 'الموضوعات المقترحة',
             pickQuestion: 'الرجاء اختيار أحد الأسئلة:',
             back: 'العودة إلى الفئات →',

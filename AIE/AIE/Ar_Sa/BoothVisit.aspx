@@ -109,9 +109,6 @@
                     <a href="Schedules" class="btn btn-primary rounded-pill py-3 font-weight-bold">
                         <i class="bi bi-map ml-1"></i> متابعة الاستكشاف على خريطة المعرض
                     </a>
-                    <a href="Profile" class="btn btn-outline-light rounded-pill py-2 small font-weight-semibold">
-                        <i class="bi bi-person-badge ml-1"></i> ملفي الشخصي وخارطة الطريق
-                    </a>
                 </div>
             </div>
 

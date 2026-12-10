@@ -1,5 +1,5 @@
 /*
- * SAIRH 2026 - Sign in / Register / Profile form enhancements.
+ * SAIRH 2027 - Sign in / Register / Profile form enhancements.
  * Progressive enhancement only: every form still works without JavaScript,
  * and all validation is repeated on the server.
  */

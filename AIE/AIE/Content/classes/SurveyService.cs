@@ -13,7 +13,7 @@ namespace AIE
 {
     /// <summary>
     /// Core Service uniting Survey recommendations, Exhibition Floor SiteMap state,
-    /// NFC scans, and database persistence for SAIRH 2026.
+    /// NFC scans, and database persistence for SAIRH 2027.
     /// Supports live SQL Server operations with graceful memory/JSON fallback.
     /// </summary>
     public static class SurveyService

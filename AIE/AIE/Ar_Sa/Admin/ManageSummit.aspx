@@ -70,11 +70,11 @@
                         </div>
                         <div class="admin-form-group">
                             <label>تاريخ البدء</label>
-                            <input type="date" id="txtStartDate" class="admin-form-input" value="2026-12-12" />
+                            <input type="date" id="txtStartDate" class="admin-form-input" value="2027-03-28" />
                         </div>
                         <div class="admin-form-group">
                             <label>تاريخ الانتهاء</label>
-                            <input type="date" id="txtEndDate" class="admin-form-input" value="2026-12-13" />
+                            <input type="date" id="txtEndDate" class="admin-form-input" value="2027-03-29" />
                         </div>
                         <div class="admin-form-group">
                             <label>مقر الانعقاد (بالعربية)</label>

@@ -1,4 +1,4 @@
-<%@ Page Title="Contact Us - SAIRH 2026" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="ContactUs.aspx.cs" Inherits="AIE.ContactUs" %>
+<%@ Page Title="Contact Us - SAIRH 2027" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="ContactUs.aspx.cs" Inherits="AIE.ContactUs" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
@@ -33,7 +33,7 @@
                             <div class="contact-channel-icon"><i class="bi bi-envelope"></i></div>
                             <div>
                                 <div class="contact-channel-label">Official Inquiries Email</div>
-                                <div class="contact-channel-val"><a href="mailto:iie@iau.edu.sa">iie@iau.edu.sa</a></div>
+                                <div class="contact-channel-val"><a href="mailto:Rad-AI@iau.edu.sa">Rad-AI@iau.edu.sa</a></div>
                             </div>
                         </div>
 
@@ -57,7 +57,7 @@
                             <div class="contact-channel-icon"><i class="bi bi-phone"></i></div>
                             <div>
                                 <div class="contact-channel-label">Official Apps</div>
-                                <div class="contact-channel-val">SRAS-IAU (iOS &amp; Android)</div>
+                                <div class="contact-channel-val">SAIRH-IAU (iOS &amp; Android)</div>
                             </div>
                         </div>
                     </div>

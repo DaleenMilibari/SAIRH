@@ -159,7 +159,7 @@ namespace SairhChatbot.Services
         private async Task<string> BuildSystemPromptAsync()
         {
             var sb = new StringBuilder();
-            sb.AppendLine("You are the AI assistant for SAIRH (the Saudi 1st AI Summit in Radiology & Health Innovation, 2026).");
+            sb.AppendLine("You are the AI assistant for SAIRH (the Saudi 1st AI Summit in Radiology & Health Innovation, 2027).");
             sb.AppendLine("Answer concisely and professionally. Use ONLY the summit information below.");
             sb.AppendLine("If the answer is not covered by it, say you do not have that information and suggest contacting the summit organizers. Do not invent dates, names, prices or links.");
             sb.AppendLine("Always reply in the same language as the user's question (Arabic or English).");

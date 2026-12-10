@@ -17,7 +17,7 @@
         <div class="container">
             <div id="heroSummitCarousel" class="carousel slide carousel-fade hero-carousel" data-ride="carousel" data-interval="6000" data-pause="hover">
                 <div class="carousel-inner">
-                    <!-- Slide 1: Main Summit Overview (Existing Hero with Typed 2026 Effect) -->
+                    <!-- Slide 1: Main Summit Overview (Existing Hero with Typed 2027 Effect) -->
                     <div class="carousel-item active" data-slide-index="0">
                         <div class="row align-items-center">
                             <div class="col-lg-8 col-xl-8 hero-text-col text-left">
@@ -28,7 +28,7 @@
 
                                     <div class="hero-typed-wrap">
                                         <div class="typed-strings">
-                                            <p>2026</p>
+                                            <p>2027</p>
                                         </div>
                                         <div class="typed display-4 font-weight-bold text-info"></div>
                                     </div>
@@ -41,7 +41,7 @@
                                         </div>
                                         <div class="hero-meta-item">
                                             <i class="bi bi-calendar3"></i>
-                                            <span>12 – 13 December 2026</span>
+                                            <span>28 – 29 March 2027</span>
                                         </div>
                                         <div class="hero-meta-item">
                                             <i class="bi bi-stack"></i>
@@ -63,7 +63,7 @@
                         </div>
                     </div>
 
-                    <!-- Slide 2: Summit Inauguration Live Countdown Timer (12 December, 09:00 AM AST) -->
+                    <!-- Slide 2: Summit Inauguration Live Countdown Timer (28 March, 09:00 AM AST) -->
                     <div class="carousel-item" data-slide-index="1">
                         <div class="row align-items-center">
                             <div class="col-lg-8 col-xl-8 hero-text-col text-left">
@@ -172,8 +172,8 @@
                 <div class="sairh-slider">
                     <!-- Session 1 -->
                     <article class="sairh-session-slide active"
-                             data-start="2026-10-01T07:00:00"
-                             data-end="2026-10-01T07:45:00"
+                             data-start="2027-03-28T07:00:00"
+                             data-end="2027-03-28T07:45:00"
                              data-language="en">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
@@ -240,8 +240,8 @@
 
                     <!-- Session 2 -->
                     <article class="sairh-session-slide"
-                             data-start="2026-10-01T08:00:00"
-                             data-end="2026-10-01T08:45:00"
+                             data-start="2027-03-28T08:00:00"
+                             data-end="2027-03-28T08:45:00"
                              data-language="en">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
@@ -308,8 +308,8 @@
 
                     <!-- Session 3 -->
                     <article class="sairh-session-slide"
-                             data-start="2026-10-01T09:00:00"
-                             data-end="2026-10-01T09:50:00"
+                             data-start="2027-03-28T09:00:00"
+                             data-end="2027-03-28T09:50:00"
                              data-language="en">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
@@ -376,8 +376,8 @@
 
                     <!-- Session 4 -->
                     <article class="sairh-session-slide"
-                             data-start="2026-10-01T10:15:00"
-                             data-end="2026-10-01T11:00:00"
+                             data-start="2027-03-28T10:15:00"
+                             data-end="2027-03-28T11:00:00"
                              data-language="en">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
@@ -444,8 +444,8 @@
 
                     <!-- Session 5 -->
                     <article class="sairh-session-slide"
-                             data-start="2026-10-01T11:30:00"
-                             data-end="2026-10-01T12:15:00"
+                             data-start="2027-03-28T11:30:00"
+                             data-end="2027-03-28T12:15:00"
                              data-language="en">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
@@ -512,8 +512,8 @@
 
                     <!-- Session 6 -->
                     <article class="sairh-session-slide"
-                             data-start="2026-10-01T13:00:00"
-                             data-end="2026-10-01T13:50:00"
+                             data-start="2027-03-28T13:00:00"
+                             data-end="2027-03-28T13:50:00"
                              data-language="en">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
@@ -580,8 +580,8 @@
 
                     <!-- Session 7 -->
                     <article class="sairh-session-slide"
-                             data-start="2026-10-01T14:15:00"
-                             data-end="2026-10-01T15:00:00"
+                             data-start="2027-03-28T14:15:00"
+                             data-end="2027-03-28T15:00:00"
                              data-language="en">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
@@ -648,8 +648,8 @@
 
                     <!-- Session 8 -->
                     <article class="sairh-session-slide"
-                             data-start="2026-10-01T16:00:00"
-                             data-end="2026-10-01T16:45:00"
+                             data-start="2027-03-28T16:00:00"
+                             data-end="2027-03-28T16:45:00"
                              data-language="en">
                         <aside class="sairh-speaker-card">
                             <div class="sairh-speaker-avatar-wrap">
@@ -818,12 +818,12 @@
         </div>
     </section>
 
-    <!-- QR Code for Participation in the SRAS -->
+    <!-- QR Code for Participation in the SAIRH -->
     <section id="qr-section" aria-label="QR Code Participation" class="py-5">
         <div class="container">
             <div class="text-center mb-4">
                 <h2 class="text-white font-weight-bold display-5 mb-3">
-                    QR code for participation in the SRAS
+                    QR code for participation in the SAIRH
                 </h2>
                 <div style="width: 80px; height: 3px; background: linear-gradient(90deg, #38bdf8, #2563eb); margin: 0 auto; border-radius: 2px;"></div>
             </div>
@@ -858,9 +858,9 @@
                                 <rect x="75" y="75" width="15" height="15" fill="#040816" />
                             </svg>
                         </div>
-                        <h4 class="text-white font-weight-bold mb-2">Scan to Participate &amp; Download SRAS App</h4>
+                        <h4 class="text-white font-weight-bold mb-2">Scan to Participate &amp; Download SAIRH App</h4>
                         <p class="text-secondary mb-4 mx-auto" style="max-width: 540px; font-size: 1.05rem; line-height: 1.6;">
-                            Download the official SRAS app for instant delegate badge verification, live program schedule notifications, and interactive participation.
+                            Download the official SAIRH app for instant delegate badge verification, live program schedule notifications, and interactive participation.
                         </p>
                         <div class="d-flex justify-content-center gap-3 flex-wrap">
                             <a href="https://apps.apple.com/us/app/annual-innovation-event/id6475714056" target="_blank" class="btn btn-outline-info rounded-pill px-4 py-2">
@@ -896,8 +896,8 @@
                         <p class="text-secondary mb-4" style="font-size: 1.1rem;">
                             Al Olaya, Alkhobar, Eastern Province, Kingdom of Saudi Arabia
                         </p>
-                        <a href="https://maps.google.com/?q=Grand+Hyatt+Alkhobar" target="_blank" class="btn btn-outline-info rounded-pill px-4 py-2">
-                            <i class="bi bi-geo-alt mr-1"></i> View on Google Maps
+                        <a href="https://www.hyatt.com/en-US/hotel/saudi-arabia/grand-hyatt-al-khobar/dmmgh" target="_blank" class="btn btn-outline-info rounded-pill px-4 py-2">
+                            <i class="bi bi-box-arrow-up-right mr-1"></i> Visit Hotel Website
                         </a>
                     </div>
                 </div>

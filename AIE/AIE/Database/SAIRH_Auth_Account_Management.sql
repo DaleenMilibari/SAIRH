@@ -1,5 +1,5 @@
 -- ============================================================================
--- SAIRH 2026 - Saudi 1st AI Summit in Radiology and Health Innovation
+-- SAIRH 2027 - Saudi 1st AI Summit in Radiology and Health Innovation
 -- Comprehensive Enterprise Authentication & Account Management Database Script
 -- Engine: Microsoft SQL Server 2019 / 2022 / Azure SQL
 --
@@ -23,7 +23,7 @@ SET QUOTED_IDENTIFIER ON;
 GO
 
 PRINT N'============================================================================';
-PRINT N'Starting SAIRH 2026 Authentication & Account Management Schema Initialization';
+PRINT N'Starting SAIRH 2027 Authentication & Account Management Schema Initialization';
 PRINT N'============================================================================';
 GO
 
@@ -1273,6 +1273,6 @@ UNION ALL
 SELECT 'LoginAudit Entries', COUNT(*) FROM [dbo].[LoginAudit];
 
 PRINT N'============================================================================';
-PRINT N'SAIRH 2026 Authentication & Account Management Setup Completed Successfully!';
+PRINT N'SAIRH 2027 Authentication & Account Management Setup Completed Successfully!';
 PRINT N'============================================================================';
 GO

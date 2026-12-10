@@ -1,4 +1,4 @@
-<%@ Page Title="Conference Track Overview - SAIRH 2026" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="Publication.aspx.cs" Inherits="AIE.Publication" %>
+<%@ Page Title="Conference Track Overview - SAIRH 2027" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="Publication.aspx.cs" Inherits="AIE.Publication" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>

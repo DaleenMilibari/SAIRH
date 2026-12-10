@@ -33,7 +33,7 @@
                             <div class="contact-channel-icon"><i class="bi bi-envelope"></i></div>
                             <div>
                                 <div class="contact-channel-label">البريد الإلكتروني الرسمي</div>
-                                <div class="contact-channel-val"><a href="mailto:iie@iau.edu.sa">iie@iau.edu.sa</a></div>
+                                <div class="contact-channel-val"><a href="mailto:Rad-AI@iau.edu.sa">Rad-AI@iau.edu.sa</a></div>
                             </div>
                         </div>
 
@@ -57,7 +57,7 @@
                             <div class="contact-channel-icon"><i class="bi bi-phone"></i></div>
                             <div>
                                 <div class="contact-channel-label">تطبيقات القمة الرسمية</div>
-                                <div class="contact-channel-val">SRAS-IAU (آبل وجوجل)</div>
+                                <div class="contact-channel-val">SAIRH-IAU (آبل وجوجل)</div>
                             </div>
                         </div>
                     </div>

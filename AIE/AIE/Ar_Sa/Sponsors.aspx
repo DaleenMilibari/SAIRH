@@ -39,6 +39,7 @@
                             <li>هيئة الرقابة النووية والإشعاعية (NRRC)</li>
                         </ul>
                         <div class="logo-cards-grid">
+                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/ruaa-logo.png") %>" alt="RUAA"><span class="logo-label">رعى</span></div>
                             <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partners77.png") %>" alt="RDIA"><span class="logo-label">هيئة البحث والابتكار RDIA</span></div>
                             <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partners1.jpeg") %>" alt="DGA"><span class="logo-label">هيئة الحكومة الرقمية DGA</span></div>
                             <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partners6.jpeg") %>" alt="Aramco Digital"><span class="logo-label">أرامكو الرقمية</span></div>

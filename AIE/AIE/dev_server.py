@@ -1369,7 +1369,7 @@ class SairhRequestHandler(SimpleHTTPRequestHandler):
             self.wfile.write(res_data)
             return
         system_prompt = (
-            "You are the AI assistant for SAIRH (the Saudi 1st AI Summit in Radiology & Health Innovation, 2026).\n"
+            "You are the AI assistant for SAIRH (the Saudi 1st AI Summit in Radiology & Health Innovation, 2027).\n"
             "Answer concisely and professionally. Use ONLY the summit information below.\n"
             "If the answer is not covered by it, say you do not have that information and suggest contacting the summit organizers. Do not invent dates, names, prices or links.\n"
             "Always reply in the same language as the user's question (Arabic or English).\n\nSUMMIT INFORMATION:\n"
@@ -1438,9 +1438,35 @@ class SairhRequestHandler(SimpleHTTPRequestHandler):
             except Exception:
                 pass
 
+    def _auth_removed(self, path):
+        """Login / registration / account pages and the auth API were removed from the site."""
+        p = path.lower()
+        if p.endswith('.aspx'):
+            p = p[:-5]
+        p = p.strip('/')
+        is_ar = p.startswith('ar_sa/')
+        slug = p[6:] if is_ar else p
+        if slug in ('login', 'register', 'profile', 'forgotpassword', 'resetpassword'):
+            self.send_response(302)
+            self.send_header('Location', '/Ar_Sa/' if is_ar else '/')
+            self.send_header('Content-Length', '0')
+            self.end_headers()
+            return True
+        if p.startswith('api/auth/'):
+            body = b'{"success": false, "message": "Not found"}'
+            self.send_response(404)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return True
+        return False
+
     def _handle_post(self):
         parsed = urlparse(self.path)
         path = parsed.path.strip('/')
+        if self._auth_removed(path):
+            return
 
         # Handle Chatbot ask API
         if path.lower() == 'api/chat/ask':
@@ -2128,6 +2154,8 @@ class SairhRequestHandler(SimpleHTTPRequestHandler):
     def _handle_get(self):
         parsed = urlparse(self.path)
         path = parsed.path.strip('/')
+        if self._auth_removed(path):
+            return
 
         # Handle Chatbot FAQ API
         if path.lower() == 'api/chat/faqs':

@@ -1,4 +1,4 @@
-<%@ Page Title="Personalized Summit Survey - SAIRH 2026" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="Survey.aspx.cs" Inherits="AIE.Survey" %>
+<%@ Page Title="Personalized Summit Survey - SAIRH 2027" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="Survey.aspx.cs" Inherits="AIE.Survey" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>
@@ -207,7 +207,7 @@
             </h1>
             <div style="width: 80px; height: 3px; background: linear-gradient(90deg, #38bdf8, #2563eb); margin: 0 auto; border-radius: 2px;"></div>
             <p class="text-secondary mx-auto mt-4" style="max-width: 760px; font-size: 1.15rem; line-height: 1.7;">
-                Tell us what interests you and we will recommend the sponsor booths and research displays that best match your SAIRH 2026 experience.
+                Tell us what interests you and we will recommend the sponsor booths and research displays that best match your SAIRH 2027 experience.
             </p>
         </div>
     </section>
@@ -221,7 +221,7 @@
             </div>
             <div>
                 <h4 class="text-white font-weight-bold mb-1">
-                    Welcome to SAIRH 2026, <asp:Literal ID="LitUserName" runat="server">Attendee</asp:Literal>!
+                    Welcome to SAIRH 2027, <asp:Literal ID="LitUserName" runat="server">Attendee</asp:Literal>!
                 </h4>
                 <p class="text-light mb-0 small" style="opacity: 0.9;">
                     Your account has been registered! Please take this 1-minute survey to discover booths matching your interests and generate your personalized, color-coded Exhibition Floor map.
@@ -235,7 +235,7 @@
         <div class="survey-glass-card">
             <div class="survey-num">01</div>
             <div>
-                <h2 class="survey-q-title">What are you most interested in exploring at SAIRH 2026?</h2>
+                <h2 class="survey-q-title">What are you most interested in exploring at SAIRH 2027?</h2>
                 <p class="survey-q-subtitle">Select all that apply.</p>
                 
                 <div class="options-grid">

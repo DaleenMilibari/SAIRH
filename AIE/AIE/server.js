@@ -170,7 +170,51 @@ function computeInitials(name) {
   return 'SP';
 }
 
+// One dataset row per SESSION comes from the DB / speakers.json. A speaker with several
+// lectures must appear once, with all of their lectures, so group rows by speaker.
+function groupSpeakerSessions(list) {
+  const groups = new Map();
+  (list || []).forEach(row => {
+    const key = (row.SpeakerID !== undefined && row.SpeakerID !== null && row.SpeakerID !== '')
+      ? 'id:' + row.SpeakerID
+      : 'nm:' + String(row.FullNameEn || row.Name || '').trim().toLowerCase();
+    const sess = {
+      SessionID: row.SessionID,
+      LectureTitleEn: row.LectureTitleEn, LectureTitleAr: row.LectureTitleAr, LectureTitle: row.LectureTitle,
+      Track: row.Track, TrackNameEn: row.TrackNameEn, TrackNameAr: row.TrackNameAr, TrackName: row.TrackName,
+      RoomEn: row.RoomEn, RoomAr: row.RoomAr, DayNumber: row.DayNumber,
+      StartTime: row.StartTime, EndTime: row.EndTime, StartDateTime: row.StartDateTime,
+      SessionRoleEn: row.SessionRoleEn, SessionRoleAr: row.SessionRoleAr
+    };
+    const hasLecture = !!(sess.LectureTitleEn || sess.LectureTitleAr || sess.LectureTitle);
+    let g = groups.get(key);
+    if (!g) {
+      g = Object.assign({}, row, { Sessions: [] });
+      groups.set(key, g);
+    }
+    const dup = g.Sessions.some(x =>
+      (x.SessionID !== undefined && x.SessionID !== null && x.SessionID === sess.SessionID) ||
+      ((x.LectureTitleEn || '') === (sess.LectureTitleEn || '') && (x.LectureTitleAr || '') === (sess.LectureTitleAr || '') && (x.StartDateTime || '') === (sess.StartDateTime || '')));
+    if (hasLecture && !dup) g.Sessions.push(sess);
+  });
+  return Array.from(groups.values()).map(g => {
+    g.Sessions.sort((a, b) => String(a.StartDateTime || a.DayNumber || '').localeCompare(String(b.StartDateTime || b.DayNumber || '')) ||
+                              String(a.StartTime || '').localeCompare(String(b.StartTime || '')));
+    return g;
+  });
+}
+
+// Sessions of a (grouped) speaker; falls back to the row itself when it carries no Sessions list.
+function speakerSessionsOf(sp) {
+  return (Array.isArray(sp.Sessions) && sp.Sessions.length) ? sp.Sessions : [sp];
+}
+
 async function getLiveSpeakersDataset() {
+  const ds = await getLiveSpeakersDatasetRaw();
+  return Object.assign({}, ds, { speakers: groupSpeakerSessions(ds.speakers) });
+}
+
+async function getLiveSpeakersDatasetRaw() {
   const pool = await getDbPool();
   if (pool && sql) {
     try {
@@ -448,8 +492,8 @@ const BOOTH_VISITS_LOG = [];
 let SUMMIT_SETTINGS = {
   titleEn: "Saudi AI in Radiology & Healthcare Summit 2026",
   titleAr: "ملتقى الذكاء الاصطناعي في الأشعة والرعاية الصحية 2026",
-  startDate: "2026-12-12",
-  endDate: "2026-12-13",
+  startDate: "2027-03-28",
+  endDate: "2027-03-29",
   venueEn: "Crowne Plaza RDC Hotel & Convention, Riyadh",
   venueAr: "فندق كراون بلازا آر دي سي ومركز المؤتمرات، الرياض"
 };
@@ -1437,24 +1481,43 @@ async function parseAspx(aspxPath, relativeUrl, options = {}) {
       const sIcon = sectorIcons[sector] || 'bi bi-hospital';
 
       const lecLabel = isArPage ? 'عنوان المحاضرة' : 'Lecture Presentation';
+      const lecLabelMulti = isArPage ? 'المحاضرات' : 'Lecture Presentations';
+
+      // All sessions of this speaker (one card per speaker, every lecture listed on it)
+      const sessList = speakerSessionsOf(s).map(x => ({
+        lecture: isArPage && x.LectureTitleAr ? x.LectureTitleAr : (x.LectureTitleEn || x.LectureTitle || ''),
+        track: (x.Track || s.Track || 'track-a').toLowerCase().trim(),
+        trackName: isArPage && x.TrackNameAr ? x.TrackNameAr : (x.TrackNameEn || x.TrackName || ''),
+        room: isArPage ? (x.RoomAr || x.RoomEn || '') : (x.RoomEn || x.RoomAr || ''),
+        day: String(x.DayNumber || 1),
+        time: (x.StartTime && x.EndTime) ? `${x.StartTime} - ${x.EndTime}` : (x.StartTime || ''),
+        role: isArPage ? (x.SessionRoleAr || 'متحدث') : (x.SessionRoleEn || 'Speaker')
+      }));
+      const lectures = sessList.map(x => x.lecture).filter(Boolean);
+      const allTracks = Array.from(new Set(sessList.map(x => x.track)));
+      const trackBadgeOf = t => isArPage ? (t === 'track-a' ? 'المسار أ' : t === 'track-b' ? 'المسار ب' : 'المسار ج') : (t === 'track-a' ? 'Track A' : t === 'track-b' ? 'Track B' : 'Track C');
+      const trackTagsHtml = allTracks.map(t => `<span class="speaker-track-tag tag-${t}" onclick="filterToTrack('${t}')" style="cursor:pointer;"><i class="${trackIcons[t] || 'bi bi-cpu'}"></i> ${trackBadgeOf(t)}</span>`).join('');
+      const trackNameAll = escapeHtml(Array.from(new Set(sessList.map(x => x.trackName).filter(Boolean))).join(' | '));
       const quickBtn = isArPage ? 'نظرة سريعة' : 'Quick Overview';
 
-      const lecHtml = lecture ? `<div class="speaker-lecture-card">
-          <div class="speaker-lecture-label"><i class="bi bi-mic-fill"></i> ${lecLabel}</div>
-          <p class="speaker-lecture-title">${lecture}</p>
+      const lecHtml = lectures.length ? `<div class="speaker-lecture-card">
+          <div class="speaker-lecture-label"><i class="bi bi-mic-fill"></i> ${lectures.length > 1 ? lecLabelMulti : lecLabel}</div>
+          ${lectures.map((t, i) => `<p class="speaker-lecture-title"${i ? ' style="margin-top:10px;"' : ''}>${escapeHtml(t)}</p>`).join('')}
       </div>` : '';
 
       return `<article class="speaker-card ${track}"
                data-photo="${photo}"
                data-cv="${cv}"
                data-track="${track}"
+               data-tracks="${allTracks.join(' ')}"
+               data-sessions="${escapeHtml(JSON.stringify(sessList))}"
                data-sector="${sector}"
                data-region="${region}"
                data-name="${name}"
                data-role="${role}"
                data-org="${org}"
-               data-lecture="${lecture}"
-               data-track-name="${trackName}"
+               data-lecture="${escapeHtml(lectures.join(' | '))}"
+               data-track-name="${trackNameAll || trackName}"
                data-sector-name="${sectorName}"
                data-region-name="${regionName}"
                data-flag="${flag}"
@@ -1464,9 +1527,7 @@ async function parseAspx(aspxPath, relativeUrl, options = {}) {
                data-day="${day}"
                data-session-role="${sessionRole}">
           <div class="speaker-card-header">
-              <span class="speaker-track-tag tag-${track}" onclick="filterToTrack('${track}')" style="cursor:pointer;">
-                  <i class="${tIcon}"></i> ${tBadge}
-              </span>
+              <span style="display:inline-flex;gap:6px;flex-wrap:wrap;">${trackTagsHtml}</span>
               <span class="speaker-sector-tag">
                   <i class="${sIcon}"></i> ${sBadge}
               </span>
@@ -1495,9 +1556,9 @@ async function parseAspx(aspxPath, relativeUrl, options = {}) {
 
     // Update tab counts and total counts in HTML
     const totalCnt = spList.length;
-    const trackACnt = spList.filter(s => (s.Track || '').toLowerCase().trim() === 'track-a').length;
-    const trackBCnt = spList.filter(s => (s.Track || '').toLowerCase().trim() === 'track-b').length;
-    const trackCCnt = spList.filter(s => (s.Track || '').toLowerCase().trim() === 'track-c').length;
+    const trackACnt = spList.filter(s => speakerSessionsOf(s).some(x => (x.Track || s.Track || '').toLowerCase().trim() === 'track-a')).length;
+    const trackBCnt = spList.filter(s => speakerSessionsOf(s).some(x => (x.Track || s.Track || '').toLowerCase().trim() === 'track-b')).length;
+    const trackCCnt = spList.filter(s => speakerSessionsOf(s).some(x => (x.Track || s.Track || '').toLowerCase().trim() === 'track-c')).length;
 
     rendered = rendered.replace(/(data-track="all"[^>]*>[\s\S]*?<span class="tab-count">)[^<]*(<\/span>)/gi, `$1${totalCnt}$2`);
     rendered = rendered.replace(/(data-track="track-a"[^>]*>[\s\S]*?<span class="tab-count">)[^<]*(<\/span>)/gi, `$1${trackACnt}$2`);
@@ -2116,6 +2177,21 @@ async function handleRequest(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
 
+  // Login / registration / account pages and the auth API have been removed from the site.
+  {
+    const lp = pathname.toLowerCase().replace(/\.aspx$/, '').replace(/\/+$/, '');
+    const isArPath = lp.startsWith('ar_sa/');
+    const slug = isArPath ? lp.slice(6) : lp;
+    if (['login', 'register', 'profile', 'forgotpassword', 'resetpassword'].includes(slug)) {
+      res.writeHead(302, { 'Location': isArPath ? '/Ar_Sa/' : '/' });
+      return res.end();
+    }
+    if (lp.startsWith('api/auth/')) {
+      res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+      return res.end(JSON.stringify({ success: false, message: 'Not found' }));
+    }
+  }
+
   // Handle Logout
   if (parsed.query.logout) {
     res.writeHead(302, {
@@ -2198,7 +2274,16 @@ async function handleRequest(req, res) {
         sessionRole,
         photo,
         cvPdfPath: cv,
-        sorting: s.Sorting
+        sorting: s.Sorting,
+        sessions: speakerSessionsOf(s).map(x => ({
+          lectureTitle: isAr && x.LectureTitleAr ? x.LectureTitleAr : (x.LectureTitleEn || x.LectureTitle || ''),
+          track: (x.Track || s.Track || 'track-a').toLowerCase().trim(),
+          trackName: isAr && x.TrackNameAr ? x.TrackNameAr : (x.TrackNameEn || x.TrackName || ''),
+          room: isAr ? (x.RoomAr || x.RoomEn || '') : (x.RoomEn || x.RoomAr || ''),
+          day: x.DayNumber || 1,
+          time: (x.StartTime && x.EndTime) ? `${x.StartTime} - ${x.EndTime}` : (x.StartTime || ''),
+          sessionRole: isAr ? (x.SessionRoleAr || 'متحدث') : (x.SessionRoleEn || 'Speaker')
+        }))
       };
     });
 
@@ -3105,8 +3190,8 @@ async function handlePostRequest(req, res, pathname, post, currentUser) {
     }
 
     const successMsg = isArabic
-      ? 'تم إرسال رسالتك بنجاح! شكراً لتواصلك مع فريق SAIRH 2026.'
-      : 'Your message has been submitted successfully! Thank you for contacting SAIRH 2026.';
+      ? 'تم إرسال رسالتك بنجاح! شكراً لتواصلك مع فريق SAIRH 2027.'
+      : 'Your message has been submitted successfully! Thank you for contacting SAIRH 2027.';
 
     if (isAjax) {
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
