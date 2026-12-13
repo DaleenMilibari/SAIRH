@@ -8,6 +8,12 @@
             return;
         }
 
+        // the programme's slides are drawn by agenda.js; start once they are there
+        if (widget.hasAttribute("data-agenda") && !widget.hasAttribute("data-ready")) {
+            widget.addEventListener("sairh:agenda", initDashboard, { once: true });
+            return;
+        }
+
         const slides = Array.from(widget.querySelectorAll(".sairh-session-slide"));
         const dots = Array.from(widget.querySelectorAll(".sairh-slider-dot"));
         const nextButton = widget.querySelector(".sairh-slider-arrow.next");
@@ -102,6 +108,11 @@
             const minutes = Math.floor((totalSeconds % 3600) / 60);
             const seconds = totalSeconds % 60;
 
+            const days = Math.floor(hours / 24);
+            if (days >= 2) {
+                return language === "en" ? `${days} days` : (days <= 10 ? `${days} أيام` : `${days} يوماً`);
+            }
+
             if (language === "en") {
                 if (hours > 0) return `${hours}h ${minutes}m`;
                 if (minutes > 0) return `${minutes}m ${seconds}s`;
@@ -174,6 +185,10 @@
             }
             if (endRaw.includes("<%=")) {
                 endRaw = endRaw.replace(/<%=[^%]*%>/g, "");
+            }
+
+            if (/^\d{4}-\d{2}-\d{2}T/.test(startRaw)) {
+                return { start: new Date(startRaw), end: new Date(endRaw) };
             }
 
             const startMatch = startRaw.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/);

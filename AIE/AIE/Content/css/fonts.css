@@ -1,0 +1,19 @@
+/* One font for the website and the app: Cairo (Google Fonts, OFL, licence beside the file). One variable file for Arabic and
+   English, stored with the site so it needs no request to Google. Loaded last, after every other stylesheet. */
+@font-face { font-family: 'Cairo'; src: url('../fonts/cairo/Cairo-Variable.ttf') format('truetype'); font-weight: 200 1000; font-style: normal; font-display: swap; }
+
+:root {
+  --sairh-font: 'Cairo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --lg-font: var(--sairh-font);
+  --lg-font-ar: var(--sairh-font);
+  --sairh-font-family: var(--sairh-font);
+  --sairh-font-arabic: var(--sairh-font);
+  --chat-font-en: var(--sairh-font);
+  --chat-font-ar: var(--sairh-font);
+}
+
+html body { font-family: var(--sairh-font); font-variation-settings: 'slnt' 0; }
+body h1, body h2, body h3, body h4, body h5, body h6, body button, body input, body select, body textarea { font-family: var(--sairh-font); }
+/* the weights the app reads at */
+html[dir=ltr] body, html:not([dir=rtl]) body { font-weight: 430; }
+html[dir=rtl] body, body[dir=rtl], body [dir=rtl] { font-weight: 508; }

@@ -190,6 +190,9 @@
     <Content Include="Content\css\auth.css" />
     <Content Include="Database\SAIRH_Auth_Account_Management.sql" />
     <Content Include="Content\css\chat.css" />
+    <Content Include="Content\css\fonts.css" />
+    <Content Include="Content\fonts\cairo\Cairo-Variable.ttf" />
+    <Content Include="Content\fonts\cairo\Cairo-OFL.txt" />
     <Content Include="Content\css\magnific-popup.css" />
     <Content Include="Content\css\owl.carousel.css" />
     <Content Include="Content\css\owl.theme.css" />
@@ -1127,6 +1130,9 @@
     <Content Include="Scripts\chat.js" />
     <Content Include="Content\js\chat.js" />
     <Content Include="Content\data\faqs.json" />
+    <Content Include="Content\data\agenda.json" />
+    <Content Include="Content\js\agenda.js" />
+    <Content Include="Content\images\favicon.svg" />
     <Content Include="Content\images\speakers\.DS_Store" />
     <Content Include="Content\images\speakers\Abdulaziz-Almulhim-Photo.png" />
     <Content Include="Content\images\speakers\Abdulkareem-Alqahtani-Photo.jpeg" />

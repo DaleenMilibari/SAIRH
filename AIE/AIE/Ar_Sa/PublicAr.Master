@@ -3,9 +3,9 @@
 <html lang="ar" dir="rtl">
 <head runat="server">
     <meta charset="utf-8" />
-    <title>القمة السعودية للذكاء الاصطناعي في الاشعة والابتكار الصحي</title>
+    <title>القمة السعودية للذكاء الاصطناعي في الأشعة والابتكار الصحي</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <meta content="القمة السعودية الأولى للذكاء الاصطناعي في الأشعة والابتكار الصحي" name="description" />
+    <meta content="القمة السعودية للذكاء الاصطناعي في الأشعة والابتكار الصحي" name="description" />
     <meta content="الذكاء الاصطناعي، الأشعة، الابتكار الصحي، السعودية، 2027" name="keywords" />
     <meta content="SAIRH" name="author" />
 
@@ -22,13 +22,14 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" />
     <link href="<%= ResolveUrl("~/Content/css/style.css") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/live-dashboard.css") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/liquid-glass-theme.css?v=20261005_scroll_all_v7") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/liquid-glass-theme.css?v=20261213d") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/auth.css") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/chat.css?v=20261005_pos") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/images/logo.jpg") %>" rel="icon" />
+    <link href="<%= ResolveUrl("~/Content/images/favicon.svg") %>" rel="icon" type="image/svg+xml" />
 
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
+    <link href="<%= ResolveUrl("~/Content/css/fonts.css") %>" rel="stylesheet" type="text/css" />
 </head>
 
 <body>
@@ -41,7 +42,7 @@
                         <!-- Logo -->
                         <div id="logo">
                             <a href="~/Ar_Sa/Default.aspx" runat="server">
-                                <img alt="SAIRH Logo" class="logo" src="<%= ResolveUrl("~/Content/images/background/SAIRH_logo_ar.svg") %>" />
+                                <img alt="SAIRH Logo" class="logo" src="<%= ResolveUrl("~/Content/images/background/SAIRH_logo_ar.svg?v=2") %>" />
                             </a>
                         </div>
 
@@ -225,9 +226,9 @@
         </script>
 
         <!-- Live Dashboard & Scroll Reveal Scripts -->
-        <script src="<%= ResolveUrl("~/Scripts/dashboard.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Scripts/dashboard.js?v=20261213") %>"></script>
         <script src="<%= ResolveUrl("~/Scripts/scroll-reveal.js?v=20261005_scroll_all_v7") %>"></script>
-        <script src="<%= ResolveUrl("~/Scripts/hero-slider.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Scripts/hero-slider.js?v=20261213") %>"></script>
         <script src="<%= ResolveUrl("~/Content/js/auth.js") %>"></script>
 
         <!-- SAIRH AI Chatbot Interactive Floating Action Button & Window -->

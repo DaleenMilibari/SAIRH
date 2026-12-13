@@ -13,7 +13,7 @@
             <div style="width: 80px; height: 3px; background: linear-gradient(90deg, #38bdf8, #2563eb); margin: 0 auto; border-radius: 2px;"></div>
             
             <p class="text-secondary mx-auto mt-4" style="max-width: 800px; font-size: 1.2rem; line-height: 1.8;">
-                For more information about Saudi First AI Summit in Radiology and Health Innovation, including details on participation, sponsorship opportunities, and general inquiries, please contact us:
+                For more information about the Saudi AI Summit in Radiology and Health Innovation, including details on participation, sponsorship opportunities, and general inquiries, please contact us:
             </p>
         </div>
     </section>

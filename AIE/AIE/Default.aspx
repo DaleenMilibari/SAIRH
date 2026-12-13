@@ -1,4 +1,4 @@
-<%@ Page Title="Saudi First AI Summit in Radiology and Health Innovation" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="AIE.Default" %>
+<%@ Page Title="Saudi AI Summit in Radiology and Health Innovation" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="AIE.Default" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
@@ -23,7 +23,7 @@
                             <div class="col-lg-8 col-xl-8 hero-text-col text-left">
                                 <div class="hero-slide-stage">
                                     <h1 class="hero-slide-title font-weight-bold text-white mb-2">
-                                        Saudi First AI Summit in Radiology and Health Innovation
+                                        Saudi AI Summit in Radiology and Health Innovation
                                     </h1>
 
                                     <div class="hero-typed-wrap">
@@ -63,13 +63,13 @@
                         </div>
                     </div>
 
-                    <!-- Slide 2: Summit Inauguration Live Countdown Timer (28 March, 09:00 AM AST) -->
+                    <!-- Slide 2: Summit Inauguration Live Countdown Timer (28 March, 08:00 AST) -->
                     <div class="carousel-item" data-slide-index="1">
                         <div class="row align-items-center">
                             <div class="col-lg-8 col-xl-8 hero-text-col text-left">
                                 <div class="hero-slide-stage">
                                     <h2 class="hero-slide-title font-weight-bold text-white mb-2">
-                                        Countdown to the Next Era in Radiology AI
+                                        The Summit Opens In
                                     </h2>
 
                                     <!-- Live Liquid-Glass Countdown Display -->
@@ -148,7 +148,7 @@
             </div>
 
             <!-- Complete Live Dashboard Widget (Exact Replica of Mini-Project) -->
-            <div class="sairh-live-widget" lang="en" dir="ltr">
+            <div class="sairh-live-widget" data-agenda="hub" lang="en" dir="ltr">
                 <div class="sairh-background-pattern" aria-hidden="true">
                     <span class="sairh-orb sairh-orb-one"></span>
                     <span class="sairh-orb sairh-orb-two"></span>
@@ -162,558 +162,15 @@
                             <i class="bi bi-circle-fill text-danger"></i> LIVE SUMMIT SCHEDULE
                         </span>
                         <span class="sairh-track-tag">
-                            <i class="bi bi-calendar2-check"></i> Day 1 &bull; 8 Sessions
+                            <i class="bi bi-calendar2-check"></i> 28–29 March 2027
                         </span>
                     </div>
                     <div class="sairh-current-time" data-locale="en-US"></div>
                 </div>
 
                 <!-- Slider with all 8 Sessions from sessions.json -->
-                <div class="sairh-slider">
-                    <!-- Session 1 -->
-                    <article class="sairh-session-slide active"
-                             data-start="2027-03-28T07:00:00"
-                             data-end="2027-03-28T07:45:00"
-                             data-language="en">
-                        <aside class="sairh-speaker-card">
-                            <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
-                                     alt="Dr. Ahmed Al-Qahtani"
-                                     class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='Content/images/logo.jpg';" />
-                                <span class="sairh-speaker-badge">Speaker</span>
-                            </div>
-                            <h3 class="sairh-speaker-name">Dr. Ahmed Al-Qahtani</h3>
-                            <p class="sairh-speaker-role">Consultant Radiologist</p>
-                            <p class="sairh-speaker-org">
-                                <i class="bi bi-bank sairh-organization-icon"></i>
-                                <span>Imam Abdulrahman Bin Faisal University</span>
-                            </p>
-                        </aside>
-
-                        <div class="sairh-session-main">
-                            <div class="sairh-slide-header">
-                                <span class="sairh-track-tag">
-                                    <i class="bi bi-boxes"></i> Diagnostic AI Track
-                                </span>
-                                <div class="sairh-status live">
-                                    <span class="sairh-status-dot"></span>
-                                    <span class="sairh-status-text">Live Now</span>
-                                </div>
-                            </div>
-
-                            <h2 class="sairh-session-title">Artificial Intelligence in Diagnostic Radiology</h2>
-
-                            <div class="sairh-session-meta-grid">
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-geo-alt"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">Location</span>
-                                        <strong class="sairh-meta-value">Main Hall</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-clock"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">Schedule</span>
-                                        <strong class="sairh-meta-value sairh-session-time" dir="ltr">07:00 AM &ndash; 07:45 AM</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card sairh-meta-card-highlight">
-                                    <div class="sairh-meta-icon"><i class="bi bi-hourglass-split"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label sairh-countdown-label">Time Remaining</span>
-                                        <strong class="sairh-meta-value sairh-countdown" aria-live="polite">Live Session</strong>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="sairh-progress-wrap">
-                                <div class="sairh-progress-track" aria-hidden="true">
-                                    <div class="sairh-progress-fill" style="width: 75%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Session 2 -->
-                    <article class="sairh-session-slide"
-                             data-start="2027-03-28T08:00:00"
-                             data-end="2027-03-28T08:45:00"
-                             data-language="en">
-                        <aside class="sairh-speaker-card">
-                            <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
-                                     alt="Dr. Sara Mohammed"
-                                     class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='Content/images/logo.jpg';" />
-                                <span class="sairh-speaker-badge">Speaker</span>
-                            </div>
-                            <h3 class="sairh-speaker-name">Dr. Sara Mohammed</h3>
-                            <p class="sairh-speaker-role">Assistant Professor of Artificial Intelligence</p>
-                            <p class="sairh-speaker-org">
-                                <i class="bi bi-bank sairh-organization-icon"></i>
-                                <span>King Fahd University Hospital</span>
-                            </p>
-                        </aside>
-
-                        <div class="sairh-session-main">
-                            <div class="sairh-slide-header">
-                                <span class="sairh-track-tag">
-                                    <i class="bi bi-boxes"></i> Deep Learning Track
-                                </span>
-                                <div class="sairh-status upcoming">
-                                    <span class="sairh-status-dot"></span>
-                                    <span class="sairh-status-text">Next Session</span>
-                                </div>
-                            </div>
-
-                            <h2 class="sairh-session-title">Deep Learning Applications in Medical Imaging</h2>
-
-                            <div class="sairh-session-meta-grid">
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-geo-alt"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">Location</span>
-                                        <strong class="sairh-meta-value">Hall B</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-clock"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">Schedule</span>
-                                        <strong class="sairh-meta-value sairh-session-time" dir="ltr">08:00 AM &ndash; 08:45 AM</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card sairh-meta-card-highlight">
-                                    <div class="sairh-meta-icon"><i class="bi bi-hourglass-split"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label sairh-countdown-label">Starts In</span>
-                                        <strong class="sairh-meta-value sairh-countdown" aria-live="polite">Upcoming</strong>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="sairh-progress-wrap">
-                                <div class="sairh-progress-track" aria-hidden="true">
-                                    <div class="sairh-progress-fill" style="width: 0%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Session 3 -->
-                    <article class="sairh-session-slide"
-                             data-start="2027-03-28T09:00:00"
-                             data-end="2027-03-28T09:50:00"
-                             data-language="en">
-                        <aside class="sairh-speaker-card">
-                            <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
-                                     alt="Dr. Reem Al-Harbi"
-                                     class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='Content/images/logo.jpg';" />
-                                <span class="sairh-speaker-badge">Speaker</span>
-                            </div>
-                            <h3 class="sairh-speaker-name">Dr. Reem Al-Harbi</h3>
-                            <p class="sairh-speaker-role">Consultant Diagnostic Radiologist</p>
-                            <p class="sairh-speaker-org">
-                                <i class="bi bi-bank sairh-organization-icon"></i>
-                                <span>King Fahd Specialist Hospital</span>
-                            </p>
-                        </aside>
-
-                        <div class="sairh-session-main">
-                            <div class="sairh-slide-header">
-                                <span class="sairh-track-tag">
-                                    <i class="bi bi-boxes"></i> Clinical AI Track
-                                </span>
-                                <div class="sairh-status upcoming">
-                                    <span class="sairh-status-dot"></span>
-                                    <span class="sairh-status-text">Upcoming</span>
-                                </div>
-                            </div>
-
-                            <h2 class="sairh-session-title">Generative AI in Radiology Reporting</h2>
-
-                            <div class="sairh-session-meta-grid">
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-geo-alt"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">Location</span>
-                                        <strong class="sairh-meta-value">Hall C</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-clock"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">Schedule</span>
-                                        <strong class="sairh-meta-value sairh-session-time" dir="ltr">09:00 AM &ndash; 09:50 AM</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card sairh-meta-card-highlight">
-                                    <div class="sairh-meta-icon"><i class="bi bi-hourglass-split"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label sairh-countdown-label">Starts In</span>
-                                        <strong class="sairh-meta-value sairh-countdown" aria-live="polite">Upcoming</strong>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="sairh-progress-wrap">
-                                <div class="sairh-progress-track" aria-hidden="true">
-                                    <div class="sairh-progress-fill" style="width: 0%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Session 4 -->
-                    <article class="sairh-session-slide"
-                             data-start="2027-03-28T10:15:00"
-                             data-end="2027-03-28T11:00:00"
-                             data-language="en">
-                        <aside class="sairh-speaker-card">
-                            <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
-                                     alt="Dr. Fahad Al-Zahrani"
-                                     class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='Content/images/logo.jpg';" />
-                                <span class="sairh-speaker-badge">Speaker</span>
-                            </div>
-                            <h3 class="sairh-speaker-name">Dr. Fahad Al-Zahrani</h3>
-                            <p class="sairh-speaker-role">Medical Image Processing Researcher</p>
-                            <p class="sairh-speaker-org">
-                                <i class="bi bi-bank sairh-organization-icon"></i>
-                                <span>King Abdulaziz City for Science &amp; Technology</span>
-                            </p>
-                        </aside>
-
-                        <div class="sairh-session-main">
-                            <div class="sairh-slide-header">
-                                <span class="sairh-track-tag">
-                                    <i class="bi bi-boxes"></i> Imaging Technology Track
-                                </span>
-                                <div class="sairh-status upcoming">
-                                    <span class="sairh-status-dot"></span>
-                                    <span class="sairh-status-text">Upcoming</span>
-                                </div>
-                            </div>
-
-                            <h2 class="sairh-session-title">AI-Based Enhancement of Radiology Images</h2>
-
-                            <div class="sairh-session-meta-grid">
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-geo-alt"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">Location</span>
-                                        <strong class="sairh-meta-value">Hall D</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-clock"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">Schedule</span>
-                                        <strong class="sairh-meta-value sairh-session-time" dir="ltr">10:15 AM &ndash; 11:00 AM</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card sairh-meta-card-highlight">
-                                    <div class="sairh-meta-icon"><i class="bi bi-hourglass-split"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label sairh-countdown-label">Starts In</span>
-                                        <strong class="sairh-meta-value sairh-countdown" aria-live="polite">Upcoming</strong>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="sairh-progress-wrap">
-                                <div class="sairh-progress-track" aria-hidden="true">
-                                    <div class="sairh-progress-fill" style="width: 0%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Session 5 -->
-                    <article class="sairh-session-slide"
-                             data-start="2027-03-28T11:30:00"
-                             data-end="2027-03-28T12:15:00"
-                             data-language="en">
-                        <aside class="sairh-speaker-card">
-                            <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
-                                     alt="Dr. Noura Al-Dosari"
-                                     class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='Content/images/logo.jpg';" />
-                                <span class="sairh-speaker-badge">Speaker</span>
-                            </div>
-                            <h3 class="sairh-speaker-name">Dr. Noura Al-Dosari</h3>
-                            <p class="sairh-speaker-role">AI Ethics Researcher</p>
-                            <p class="sairh-speaker-org">
-                                <i class="bi bi-bank sairh-organization-icon"></i>
-                                <span>King Saud University</span>
-                            </p>
-                        </aside>
-
-                        <div class="sairh-session-main">
-                            <div class="sairh-slide-header">
-                                <span class="sairh-track-tag">
-                                    <i class="bi bi-boxes"></i> Healthcare Ethics Track
-                                </span>
-                                <div class="sairh-status upcoming">
-                                    <span class="sairh-status-dot"></span>
-                                    <span class="sairh-status-text">Upcoming</span>
-                                </div>
-                            </div>
-
-                            <h2 class="sairh-session-title">Responsible Artificial Intelligence in Healthcare</h2>
-
-                            <div class="sairh-session-meta-grid">
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-geo-alt"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">Location</span>
-                                        <strong class="sairh-meta-value">Workshop Hall</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-clock"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">Schedule</span>
-                                        <strong class="sairh-meta-value sairh-session-time" dir="ltr">11:30 AM &ndash; 12:15 PM</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card sairh-meta-card-highlight">
-                                    <div class="sairh-meta-icon"><i class="bi bi-hourglass-split"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label sairh-countdown-label">Starts In</span>
-                                        <strong class="sairh-meta-value sairh-countdown" aria-live="polite">Upcoming</strong>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="sairh-progress-wrap">
-                                <div class="sairh-progress-track" aria-hidden="true">
-                                    <div class="sairh-progress-fill" style="width: 0%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Session 6 -->
-                    <article class="sairh-session-slide"
-                             data-start="2027-03-28T13:00:00"
-                             data-end="2027-03-28T13:50:00"
-                             data-language="en">
-                        <aside class="sairh-speaker-card">
-                            <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
-                                     alt="Dr. Layan Al-Ghamdi"
-                                     class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='Content/images/logo.jpg';" />
-                                <span class="sairh-speaker-badge">Speaker</span>
-                            </div>
-                            <h3 class="sairh-speaker-name">Dr. Layan Al-Ghamdi</h3>
-                            <p class="sairh-speaker-role">Oncology Radiology Consultant</p>
-                            <p class="sairh-speaker-org">
-                                <i class="bi bi-bank sairh-organization-icon"></i>
-                                <span>King Fahd Oncology Center</span>
-                            </p>
-                        </aside>
-
-                        <div class="sairh-session-main">
-                            <div class="sairh-slide-header">
-                                <span class="sairh-track-tag">
-                                    <i class="bi bi-boxes"></i> Oncology &amp; AI Track
-                                </span>
-                                <div class="sairh-status upcoming">
-                                    <span class="sairh-status-dot"></span>
-                                    <span class="sairh-status-text">Upcoming</span>
-                                </div>
-                            </div>
-
-                            <h2 class="sairh-session-title">Artificial Intelligence for Early Tumor Detection</h2>
-
-                            <div class="sairh-session-meta-grid">
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-geo-alt"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">Location</span>
-                                        <strong class="sairh-meta-value">Main Hall</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-clock"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">Schedule</span>
-                                        <strong class="sairh-meta-value sairh-session-time" dir="ltr">01:00 PM &ndash; 01:50 PM</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card sairh-meta-card-highlight">
-                                    <div class="sairh-meta-icon"><i class="bi bi-hourglass-split"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label sairh-countdown-label">Starts In</span>
-                                        <strong class="sairh-meta-value sairh-countdown" aria-live="polite">Upcoming</strong>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="sairh-progress-wrap">
-                                <div class="sairh-progress-track" aria-hidden="true">
-                                    <div class="sairh-progress-fill" style="width: 0%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Session 7 -->
-                    <article class="sairh-session-slide"
-                             data-start="2027-03-28T14:15:00"
-                             data-end="2027-03-28T15:00:00"
-                             data-language="en">
-                        <aside class="sairh-speaker-card">
-                            <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
-                                     alt="Dr. Yousef Al-Salem"
-                                     class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='Content/images/logo.jpg';" />
-                                <span class="sairh-speaker-badge">Speaker</span>
-                            </div>
-                            <h3 class="sairh-speaker-name">Dr. Yousef Al-Salem</h3>
-                            <p class="sairh-speaker-role">Professor of Health Informatics</p>
-                            <p class="sairh-speaker-org">
-                                <i class="bi bi-bank sairh-organization-icon"></i>
-                                <span>King Faisal University</span>
-                            </p>
-                        </aside>
-
-                        <div class="sairh-session-main">
-                            <div class="sairh-slide-header">
-                                <span class="sairh-track-tag">
-                                    <i class="bi bi-boxes"></i> Health Informatics Track
-                                </span>
-                                <div class="sairh-status upcoming">
-                                    <span class="sairh-status-dot"></span>
-                                    <span class="sairh-status-text">Upcoming</span>
-                                </div>
-                            </div>
-
-                            <h2 class="sairh-session-title">Multimodal Data for Clinical Decision Support</h2>
-
-                            <div class="sairh-session-meta-grid">
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-geo-alt"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">Location</span>
-                                        <strong class="sairh-meta-value">Conference Hall</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-clock"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">Schedule</span>
-                                        <strong class="sairh-meta-value sairh-session-time" dir="ltr">02:15 PM &ndash; 03:00 PM</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card sairh-meta-card-highlight">
-                                    <div class="sairh-meta-icon"><i class="bi bi-hourglass-split"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label sairh-countdown-label">Starts In</span>
-                                        <strong class="sairh-meta-value sairh-countdown" aria-live="polite">Upcoming</strong>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="sairh-progress-wrap">
-                                <div class="sairh-progress-track" aria-hidden="true">
-                                    <div class="sairh-progress-fill" style="width: 0%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Session 8 -->
-                    <article class="sairh-session-slide"
-                             data-start="2027-03-28T16:00:00"
-                             data-end="2027-03-28T16:45:00"
-                             data-language="en">
-                        <aside class="sairh-speaker-card">
-                            <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
-                                     alt="Eng. Khalid Al-Otaibi"
-                                     class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='Content/images/logo.jpg';" />
-                                <span class="sairh-speaker-badge">Speaker</span>
-                            </div>
-                            <h3 class="sairh-speaker-name">Eng. Khalid Al-Otaibi</h3>
-                            <p class="sairh-speaker-role">Health Innovation Specialist</p>
-                            <p class="sairh-speaker-org">
-                                <i class="bi bi-bank sairh-organization-icon"></i>
-                                <span>Health Innovation Center</span>
-                            </p>
-                        </aside>
-
-                        <div class="sairh-session-main">
-                            <div class="sairh-slide-header">
-                                <span class="sairh-track-tag">
-                                    <i class="bi bi-boxes"></i> Health Innovation Track
-                                </span>
-                                <div class="sairh-status upcoming">
-                                    <span class="sairh-status-dot"></span>
-                                    <span class="sairh-status-text">Upcoming</span>
-                                </div>
-                            </div>
-
-                            <h2 class="sairh-session-title">The Future of AI-Powered Health Innovation</h2>
-
-                            <div class="sairh-session-meta-grid">
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-geo-alt"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">Location</span>
-                                        <strong class="sairh-meta-value">Innovation Hall</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-clock"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">Schedule</span>
-                                        <strong class="sairh-meta-value sairh-session-time" dir="ltr">04:00 PM &ndash; 04:45 PM</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card sairh-meta-card-highlight">
-                                    <div class="sairh-meta-icon"><i class="bi bi-hourglass-split"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label sairh-countdown-label">Starts In</span>
-                                        <strong class="sairh-meta-value sairh-countdown" aria-live="polite">Upcoming</strong>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="sairh-progress-wrap">
-                                <div class="sairh-progress-track" aria-hidden="true">
-                                    <div class="sairh-progress-fill" style="width: 0%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-                </div>
+                <!-- One slide per block, filled from Content/data/agenda.json -->
+                <div class="sairh-slider"></div>
 
                 <!-- Slider Controls: Unified Centered Previous/Next Arrows & 8 Dots -->
                 <div class="sairh-slider-controls">
@@ -723,16 +180,7 @@
                         <i class="bi bi-chevron-left" aria-hidden="true"></i>
                     </button>
 
-                    <div class="sairh-slider-dots" role="tablist" aria-label="Session indicators">
-                        <button type="button" class="sairh-slider-dot active" data-index="0" aria-label="Show session 1"></button>
-                        <button type="button" class="sairh-slider-dot" data-index="1" aria-label="Show session 2"></button>
-                        <button type="button" class="sairh-slider-dot" data-index="2" aria-label="Show session 3"></button>
-                        <button type="button" class="sairh-slider-dot" data-index="3" aria-label="Show session 4"></button>
-                        <button type="button" class="sairh-slider-dot" data-index="4" aria-label="Show session 5"></button>
-                        <button type="button" class="sairh-slider-dot" data-index="5" aria-label="Show session 6"></button>
-                        <button type="button" class="sairh-slider-dot" data-index="6" aria-label="Show session 7"></button>
-                        <button type="button" class="sairh-slider-dot" data-index="7" aria-label="Show session 8"></button>
-                    </div>
+                    <div class="sairh-slider-dots" role="tablist" aria-label="Session indicators"></div>
 
                     <button type="button"
                             class="sairh-slider-arrow next"
@@ -904,4 +352,5 @@
             </div>
         </div>
     </section>
+    <script src="<%= ResolveUrl("~/Content/js/agenda.js?v=20261213") %>"></script>
 </asp:Content>

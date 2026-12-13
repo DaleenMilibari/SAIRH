@@ -6,12 +6,11 @@
 /* ==========================================================================
    1. Font Import & CSS Variables
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
 
 :root {
   /* Unified Modern Typography */
-  --lg-font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --lg-font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --lg-font: 'Cairo', system-ui, sans-serif;
+  --lg-font-ar: 'Cairo', system-ui, sans-serif;
   
   /* Core Dark Palette */
   --lg-bg: #040816;
@@ -713,7 +712,7 @@ html[dir="rtl"] .landing-hero-section .hero-badge {
 }
 
 .hero-countdown-num {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif !important;
+  font-family: 'Cairo', system-ui, sans-serif !important;
   font-size: 2.6rem !important;
   font-weight: 800 !important;
   line-height: 1 !important;
@@ -1184,7 +1183,7 @@ header.header-dark.smaller,
   width: auto !important;
   max-width: 240px !important;
   object-fit: contain !important;
-  filter: brightness(0) invert(1) drop-shadow(0 0 12px rgba(56, 189, 248, 0.5)) !important;
+  filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.5)) !important;
   transition: var(--lg-transition) !important;
   display: block !important;
   vertical-align: middle !important;
@@ -1192,7 +1191,7 @@ header.header-dark.smaller,
 }
 
 #logo a:hover img, .menu-logo-box a:hover img, .sairh-logo-box a:hover img {
-  filter: brightness(0) invert(1) drop-shadow(0 0 18px rgba(56, 189, 248, 0.75)) !important;
+  filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.75)) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -6152,4 +6151,38 @@ body[dir="rtl"] #back-to-top.hide {
   background-color: #000000 !important;
   filter: alpha(opacity=60) !important;
   opacity: 0.6 !important;
+}
+
+/* The programme drawn from agenda.json: halls and what happens inside a block */
+.agenda-row { align-items: flex-start !important; }
+.agenda-row .session-title-text .bi { margin-inline-end: 8px; }
+.agenda-inner { display: grid; gap: 8px; margin-top: 12px; }
+.agenda-hall { border: 1px solid var(--lg-glass-border); border-radius: 12px; }
+.agenda-hall[hidden] { display: none; }
+.agenda-hall-row { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px; cursor: default; list-style: none; color: #fff; }
+.agenda-hall > summary { cursor: pointer; }
+.agenda-hall > summary::-webkit-details-marker { display: none; }
+.agenda-hall-row .track-badge { flex: none; }
+.agenda-hall-name { flex: 1; font-weight: 600; }
+.agenda-hall-row small { flex: none; color: var(--lg-cyan); }
+.agenda-hall > summary::after { content: "+"; color: var(--lg-cyan); font-size: 1.3rem; }
+.agenda-hall[open] > summary::after { content: "−"; }
+.agenda-hall ul { list-style: none; margin: 0; padding: 0 14px; }
+.agenda-hall li { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--lg-glass-border); color: #e2e8f0; }
+.agenda-hall li small { color: var(--lg-cyan); }
+.agenda-note { margin: 0; color: #94a3b8; font-size: .9rem; }
+.agenda-more summary { cursor: pointer; color: var(--lg-cyan); font-weight: 700; min-height: 32px; }
+.agenda-more b { display: block; margin-top: 8px; color: #fff; }
+.agenda-more ul { margin: 6px 0 0; padding-inline-start: 20px; color: #cbd5e1; }
+.track-deck-card .track-deck-title { display: block; width: 100%; }
+.agenda-kind { display: grid; place-items: center; font-size: 2.6rem; color: var(--lg-cyan); }
+.agenda-names { color: #94a3b8; margin-bottom: 14px; }
+.agenda-row .session-main-col { min-width: 0; }
+.agenda-hall li span { overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .agenda-row { flex-direction: column; }
+  .agenda-row .session-main-col { align-self: stretch; width: 100%; }
+  .agenda-hall-row { flex-wrap: wrap; gap: 8px; }
+  .sairh-live-widget[data-agenda] .sairh-speaker-card { min-height: 0 !important; padding: 14px !important; }
+  .sairh-live-widget[data-agenda] .agenda-kind { width: auto; height: auto; font-size: 1.8rem; margin: 0 auto 6px; }
 }

@@ -12,8 +12,8 @@
   --chat-blue: #2563eb;
   --chat-text: #f8fafc;
   --chat-text-muted: #94a3b8;
-  --chat-font-en: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --chat-font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --chat-font-en: 'Cairo', system-ui, sans-serif;
+  --chat-font-ar: 'Cairo', system-ui, sans-serif;
 }
 
 /* ==========================================================================

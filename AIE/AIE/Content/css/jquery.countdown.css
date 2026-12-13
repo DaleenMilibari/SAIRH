@@ -10,9 +10,9 @@
 .countdown-show6 .countdown-section{width:16.25%;}
 .countdown-show7 .countdown-section{width:14%;}
 .countdown-section{display:block;float:left;font-size:13px;text-align:center;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:1px;}
-.countdown-amount{font-family:"Roboto";font-size:42px;color:#fff;}
+.countdown-amount{font-family:'Cairo', system-ui, sans-serif;font-size:42px;color:#fff;}
 .countdown-s1 .countdown-amount{font-weight:500;}
-.countdown-period{font-family:"Roboto";display:block;width:70px;margin:0 auto;margin-top:5px;}
+.countdown-period{font-family:'Cairo', system-ui, sans-serif;display:block;width:70px;margin:0 auto;margin-top:5px;}
 .countdown-descr{display:block;width:100%;}
 @media only screen and (max-width:767px){.countdown-amount{font-size:10vw;}
 }

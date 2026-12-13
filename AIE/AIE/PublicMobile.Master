@@ -37,6 +37,7 @@
 
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
+    <link href="<%= ResolveUrl("~/Content/css/fonts.css") %>" rel="stylesheet" type="text/css" />
 </head>
 
 <body>

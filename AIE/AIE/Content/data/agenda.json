@@ -1,0 +1,411 @@
+{
+  "source": "Summit summary (ملخص القمة), pages 5-10",
+  "timeZone": "+03:00",
+  "tracks": [
+    {
+      "id": "A",
+      "hall": 1,
+      "name": {
+        "en": "Digital Track",
+        "ar": "المسار الرقمي"
+      },
+      "short": {
+        "en": "Digital",
+        "ar": "الرقمي"
+      },
+      "icon": "cpu",
+      "topics": [
+        {
+          "en": "AI and digital transformation",
+          "ar": "الذكاء الاصطناعي والتحول الرقمي"
+        },
+        {
+          "en": "AI in medical imaging",
+          "ar": "الذكاء الاصطناعي في التصوير الطبي"
+        },
+        {
+          "en": "AI in healthcare",
+          "ar": "الذكاء الاصطناعي في الرعاية الصحية"
+        },
+        {
+          "en": "Health data and advanced analytics",
+          "ar": "البيانات الصحية والتحليلات المتقدمة"
+        },
+        {
+          "en": "Cybersecurity and data governance",
+          "ar": "الأمن السيبراني وحوكمة البيانات"
+        },
+        {
+          "en": "Generative AI applications",
+          "ar": "تطبيقات الذكاء الاصطناعي التوليدي"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "hall": 2,
+      "name": {
+        "en": "Advanced Clinical Radiology",
+        "ar": "الأشعة السريرية المتقدمة"
+      },
+      "short": {
+        "en": "Clinical radiology",
+        "ar": "الأشعة السريرية"
+      },
+      "icon": "activity",
+      "topics": [
+        {
+          "en": "Advanced MRI",
+          "ar": "الرنين المغناطيسي المتقدم"
+        },
+        {
+          "en": "CT",
+          "ar": "التصوير المقطعي"
+        },
+        {
+          "en": "AI in clinical radiology",
+          "ar": "الذكاء الاصطناعي في الأشعة السريرية"
+        },
+        {
+          "en": "Interventional radiology",
+          "ar": "الأشعة التداخلية"
+        },
+        {
+          "en": "Neuroimaging",
+          "ar": "التصوير العصبي"
+        },
+        {
+          "en": "Nuclear medicine",
+          "ar": "الطب النووي"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "hall": 3,
+      "name": {
+        "en": "Health Innovation Track",
+        "ar": "مسار الابتكار الصحي"
+      },
+      "short": {
+        "en": "Health innovation",
+        "ar": "الابتكار الصحي"
+      },
+      "icon": "lightbulb",
+      "topics": [
+        {
+          "en": "Health innovation",
+          "ar": "الابتكار الصحي"
+        },
+        {
+          "en": "Health entrepreneurship",
+          "ar": "ريادة الأعمال الصحية"
+        },
+        {
+          "en": "Startups",
+          "ar": "الشركات الناشئة"
+        },
+        {
+          "en": "AI-supported medical education",
+          "ar": "التعليم الطبي المدعوم بالذكاء الاصطناعي"
+        },
+        {
+          "en": "Research and scientific publishing",
+          "ar": "الأبحاث والنشر العلمي"
+        },
+        {
+          "en": "Emerging health innovations and technologies",
+          "ar": "الابتكارات والتقنيات الصحية الناشئة"
+        }
+      ]
+    }
+  ],
+  "days": [
+    {
+      "day": 1,
+      "date": "2027-03-28",
+      "name": {
+        "en": "Scientific and Innovation Day",
+        "ar": "اليوم العلمي والابتكاري"
+      },
+      "blocks": [
+        {
+          "start": "08:00",
+          "end": "09:00",
+          "kind": "registration",
+          "title": {
+            "en": "Registration and welcome",
+            "ar": "التسجيل واستقبال المشاركين"
+          }
+        },
+        {
+          "start": "09:00",
+          "end": "12:30",
+          "kind": "tracks",
+          "title": {
+            "en": "Specialised scientific sessions",
+            "ar": "الجلسات العلمية المتخصصة"
+          }
+        },
+        {
+          "start": "12:30",
+          "end": "13:30",
+          "kind": "break",
+          "title": {
+            "en": "Lunch and break",
+            "ar": "استراحة وغداء"
+          }
+        },
+        {
+          "start": "13:30",
+          "end": "16:30",
+          "kind": "tracks",
+          "title": {
+            "en": "Scientific sessions continue",
+            "ar": "استكمال الجلسات العلمية"
+          }
+        },
+        {
+          "start": "16:30",
+          "end": "17:00",
+          "kind": "networking",
+          "title": {
+            "en": "Innovation & Networking Session",
+            "ar": "جلسة تواصل وشبكات مهنية"
+          }
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2027-03-29",
+      "name": {
+        "en": "Official Opening Day",
+        "ar": "يوم الافتتاح الرسمي"
+      },
+      "blocks": [
+        {
+          "start": "08:30",
+          "end": "09:20",
+          "kind": "tour",
+          "title": {
+            "en": "Tour by the ceremony’s patron, HRH Prince Saud bin Naif bin Abdulaziz, Governor of the Eastern Province, and distinguished guests",
+            "ar": "جولة راعي الحفل صاحب السمو الملكي الأمير سعود بن نايف بن عبدالعزيز أمير المنطقة الشرقية وكبار الضيوف"
+          },
+          "groups": [
+            {
+              "items": [
+                {
+                  "en": "Opening of the accompanying exhibition",
+                  "ar": "افتتاح المعرض المصاحب"
+                },
+                {
+                  "en": "The achievements of the Radiology Department",
+                  "ar": "الاطلاع على إنجازات قسم الأشعة"
+                },
+                {
+                  "en": "Health projects and innovations",
+                  "ar": "عرض المشاريع والابتكارات الصحية"
+                },
+                {
+                  "en": "Models of AI applications",
+                  "ar": "نماذج تطبيقات الذكاء الاصطناعي"
+                },
+                {
+                  "en": "Participating startups",
+                  "ar": "مشاركة الشركات الناشئة"
+                },
+                {
+                  "en": "Visit to the partners’ and sponsors’ booths",
+                  "ar": "زيارة أجنحة الشركاء والرعاة"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "09:30",
+          "end": "10:45",
+          "kind": "ceremony",
+          "title": {
+            "en": "Official ceremony",
+            "ar": "الحفل الرسمي"
+          },
+          "groups": [
+            {
+              "title": {
+                "en": "Programme",
+                "ar": "البرنامج"
+              },
+              "items": [
+                {
+                  "en": "National anthem",
+                  "ar": "النشيد الوطني"
+                },
+                {
+                  "en": "Recitation from the Holy Quran",
+                  "ar": "تلاوة من القرآن الكريم"
+                },
+                {
+                  "en": "The summit film",
+                  "ar": "الفيلم التعريفي بالقمة"
+                },
+                {
+                  "en": "Address by the Vice President of the Summit, Vice President of the University for Scientific Research and Innovation",
+                  "ar": "كلمة سعادة نائب رئيس القمة / نائب رئيس الجامعة للبحث العلمي والابتكار"
+                },
+                {
+                  "en": "Address by the Chair of the Summit’s Supervisory Board, Dean of the College of Medicine",
+                  "ar": "كلمة سعادة رئيس المجلس الإشرافي للقمة / عميد كلية الطب"
+                },
+                {
+                  "en": "Address by the Summit Director, Chair of the Radiology Department",
+                  "ar": "كلمة سعادة مدير القمة، رئيس قسم الأشعة"
+                },
+                {
+                  "en": "Address by the President of the University and President of the Summit",
+                  "ar": "كلمة رئيس الجامعة ورئيس القمة"
+                },
+                {
+                  "en": "Address by the patron, HRH Prince Saud bin Naif bin Abdulaziz, Governor of the Eastern Province",
+                  "ar": "كلمة راعي الحفل صاحب السمو الملكي الأمير سعود بن نايف بن عبدالعزيز أمير المنطقة الشرقية"
+                }
+              ]
+            },
+            {
+              "title": {
+                "en": "Launch of initiatives and innovations",
+                "ar": "تدشين المبادرات والابتكارات"
+              },
+              "items": [
+                {
+                  "en": "Artificial intelligence projects",
+                  "ar": "مشاريع الذكاء الاصطناعي"
+                },
+                {
+                  "en": "Health innovations",
+                  "ar": "الابتكارات الصحية"
+                },
+                {
+                  "en": "Digital platforms",
+                  "ar": "المنصات الرقمية"
+                },
+                {
+                  "en": "Strategic partnerships",
+                  "ar": "الشراكات الاستراتيجية"
+                }
+              ]
+            },
+            {
+              "title": {
+                "en": "Honouring",
+                "ar": "تكريم"
+              },
+              "items": [
+                {
+                  "en": "Strategic partners",
+                  "ar": "الشركاء الاستراتيجيين"
+                },
+                {
+                  "en": "Speakers",
+                  "ar": "المتحدثين"
+                },
+                {
+                  "en": "Sponsors",
+                  "ar": "الرعاة"
+                },
+                {
+                  "en": "Supporting bodies",
+                  "ar": "الجهات الداعمة"
+                },
+                {
+                  "en": "Contributors to the summit’s success",
+                  "ar": "المساهمين في إنجاح القمة"
+                }
+              ]
+            },
+            {
+              "items": [
+                {
+                  "en": "Group photo",
+                  "ar": "الصورة الجماعية"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "start": "10:45",
+          "end": "11:15",
+          "kind": "break",
+          "title": {
+            "en": "Break",
+            "ar": "استراحة"
+          }
+        },
+        {
+          "start": "11:15",
+          "end": "13:00",
+          "kind": "tracks",
+          "title": {
+            "en": "Sessions of the three tracks continue",
+            "ar": "استكمال الجلسات العلمية للمسارات الثلاثة"
+          }
+        },
+        {
+          "start": "13:00",
+          "end": "14:00",
+          "kind": "break",
+          "title": {
+            "en": "Lunch",
+            "ar": "الغداء"
+          }
+        },
+        {
+          "start": "14:00",
+          "end": "16:00",
+          "kind": "closing",
+          "title": {
+            "en": "Closing sessions",
+            "ar": "الجلسات الختامية"
+          }
+        },
+        {
+          "start": "16:00",
+          "end": "16:30",
+          "kind": "ceremony",
+          "title": {
+            "en": "Closing ceremony",
+            "ar": "الحفل الختامي"
+          },
+          "groups": [
+            {
+              "items": [
+                {
+                  "en": "Announcement of the recommendations",
+                  "ar": "إعلان التوصيات"
+                },
+                {
+                  "en": "Best scientific research",
+                  "ar": "أفضل بحث علمي"
+                },
+                {
+                  "en": "Best innovation",
+                  "ar": "أفضل ابتكار"
+                },
+                {
+                  "en": "Best student project",
+                  "ar": "أفضل مشروع طلابي"
+                },
+                {
+                  "en": "Honouring the speakers",
+                  "ar": "تكريم المتحدثين"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

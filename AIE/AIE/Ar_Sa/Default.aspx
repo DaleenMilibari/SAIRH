@@ -1,4 +1,4 @@
-<%@ Page Title="القمة السعودية للذكاء الاصطناعي في الاشعة والابتكار الصحي" Language="C#" MasterPageFile="~/Ar_Sa/PublicAr.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="AIE.Ar_Sa.Default" %>
+<%@ Page Title="القمة السعودية للذكاء الاصطناعي في الأشعة والابتكار الصحي" Language="C#" MasterPageFile="~/Ar_Sa/PublicAr.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="AIE.Ar_Sa.Default" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
@@ -22,7 +22,7 @@
                             <div class="col-lg-8 col-xl-8 hero-text-col text-right">
                                 <div class="hero-slide-stage">
                                     <h1 class="hero-slide-title font-weight-bold text-white mb-2">
-                                        القمة السعودية للذكاء الاصطناعي في الاشعة والابتكار الصحي
+                                        القمة السعودية للذكاء الاصطناعي في الأشعة والابتكار الصحي
                                     </h1>
 
                                     <div class="hero-typed-wrap">
@@ -62,13 +62,13 @@
                         </div>
                     </div>
 
-                    <!-- Slide 2: Summit Inauguration Live Countdown Timer (28 March, 09:00 AM AST) -->
+                    <!-- Slide 2: Summit Inauguration Live Countdown Timer (28 March, 08:00 AST) -->
                     <div class="carousel-item" data-slide-index="1">
                         <div class="row align-items-center justify-content-start">
                             <div class="col-lg-8 col-xl-8 hero-text-col text-right">
                                 <div class="hero-slide-stage">
                                     <h2 class="hero-slide-title font-weight-bold text-white mb-2">
-                                        العد التنازلي لانطلاق عصر جديد في ذكاء الأشعة
+                                        تُفتتح القمة بعد
                                     </h2>
 
                                     <!-- Live Liquid-Glass Countdown Display -->
@@ -151,7 +151,7 @@
             </div>
 
             <!-- Complete Live Dashboard Widget (Exact Replica of Mini-Project in Arabic) -->
-            <div class="sairh-live-widget" lang="ar" dir="rtl">
+            <div class="sairh-live-widget" data-agenda="hub" data-lang="ar" lang="ar" dir="rtl">
                 <div class="sairh-background-pattern" aria-hidden="true">
                     <span class="sairh-orb sairh-orb-one"></span>
                     <span class="sairh-orb sairh-orb-two"></span>
@@ -165,558 +165,15 @@
                             <i class="bi bi-circle-fill text-danger"></i> جدول القمة الحي
                         </span>
                         <span class="sairh-track-tag">
-                            <i class="bi bi-calendar2-check"></i> اليوم الأول &bull; 8 جلسات علمية
+                            <i class="bi bi-calendar2-check"></i> 28–29 مارس 2027
                         </span>
                     </div>
                     <div class="sairh-current-time" data-locale="ar-SA"></div>
                 </div>
 
                 <!-- Slider with all 8 Sessions from sessions.json in Arabic -->
-                <div class="sairh-slider">
-                    <!-- الجلسة 1 -->
-                    <article class="sairh-session-slide active"
-                             data-start="2027-03-28T07:00:00"
-                             data-end="2027-03-28T07:45:00"
-                             data-language="ar">
-                        <aside class="sairh-speaker-card">
-                            <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
-                                     alt="د. أحمد القحطاني"
-                                     class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='../Content/images/logo.jpg';" />
-                                <span class="sairh-speaker-badge">متحدث</span>
-                            </div>
-                            <h3 class="sairh-speaker-name">د. أحمد القحطاني</h3>
-                            <p class="sairh-speaker-role">استشاري أشعة</p>
-                            <p class="sairh-speaker-org">
-                                <i class="bi bi-bank sairh-organization-icon"></i>
-                                <span>جامعة الإمام عبدالرحمن بن فيصل</span>
-                            </p>
-                        </aside>
-
-                        <div class="sairh-session-main">
-                            <div class="sairh-slide-header">
-                                <span class="sairh-track-tag">
-                                    <i class="bi bi-boxes"></i> مسار الأشعة التشخيصية
-                                </span>
-                                <div class="sairh-status live">
-                                    <span class="sairh-status-dot"></span>
-                                    <span class="sairh-status-text">يعرض الآن</span>
-                                </div>
-                            </div>
-
-                            <h2 class="sairh-session-title">الذكاء الاصطناعي في الأشعة التشخيصية</h2>
-
-                            <div class="sairh-session-meta-grid">
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-geo-alt"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">القاعة</span>
-                                        <strong class="sairh-meta-value">القاعة الرئيسية</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-clock"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">الوقت</span>
-                                        <strong class="sairh-meta-value sairh-session-time" dir="ltr">07:00 AM &ndash; 07:45 AM</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card sairh-meta-card-highlight">
-                                    <div class="sairh-meta-icon"><i class="bi bi-hourglass-split"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label sairh-countdown-label">متبقي على نهاية الجلسة</span>
-                                        <strong class="sairh-meta-value sairh-countdown" aria-live="polite">جلسة حية</strong>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="sairh-progress-wrap">
-                                <div class="sairh-progress-track" aria-hidden="true">
-                                    <div class="sairh-progress-fill" style="width: 75%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- الجلسة 2 -->
-                    <article class="sairh-session-slide"
-                             data-start="2027-03-28T08:00:00"
-                             data-end="2027-03-28T08:45:00"
-                             data-language="ar">
-                        <aside class="sairh-speaker-card">
-                            <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
-                                     alt="د. سارة محمد"
-                                     class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='../Content/images/logo.jpg';" />
-                                <span class="sairh-speaker-badge">متحدث</span>
-                            </div>
-                            <h3 class="sairh-speaker-name">د. سارة محمد</h3>
-                            <p class="sairh-speaker-role">أستاذ مساعد في الذكاء الاصطناعي</p>
-                            <p class="sairh-speaker-org">
-                                <i class="bi bi-bank sairh-organization-icon"></i>
-                                <span>مستشفى الملك فهد الجامعي</span>
-                            </p>
-                        </aside>
-
-                        <div class="sairh-session-main">
-                            <div class="sairh-slide-header">
-                                <span class="sairh-track-tag">
-                                    <i class="bi bi-boxes"></i> مسار التعلم العميق
-                                </span>
-                                <div class="sairh-status upcoming">
-                                    <span class="sairh-status-dot"></span>
-                                    <span class="sairh-status-text">الجلسة القادمة</span>
-                                </div>
-                            </div>
-
-                            <h2 class="sairh-session-title">تطبيقات التعلم العميق في التصوير الطبي</h2>
-
-                            <div class="sairh-session-meta-grid">
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-geo-alt"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">القاعة</span>
-                                        <strong class="sairh-meta-value">القاعة ب</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-clock"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">الوقت</span>
-                                        <strong class="sairh-meta-value sairh-session-time" dir="ltr">08:00 AM &ndash; 08:45 AM</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card sairh-meta-card-highlight">
-                                    <div class="sairh-meta-icon"><i class="bi bi-hourglass-split"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label sairh-countdown-label">تبدأ الجلسة بعد</span>
-                                        <strong class="sairh-meta-value sairh-countdown" aria-live="polite">قريبًا</strong>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="sairh-progress-wrap">
-                                <div class="sairh-progress-track" aria-hidden="true">
-                                    <div class="sairh-progress-fill" style="width: 0%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- الجلسة 3 -->
-                    <article class="sairh-session-slide"
-                             data-start="2027-03-28T09:00:00"
-                             data-end="2027-03-28T09:50:00"
-                             data-language="ar">
-                        <aside class="sairh-speaker-card">
-                            <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
-                                     alt="د. ريم الحربي"
-                                     class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='../Content/images/logo.jpg';" />
-                                <span class="sairh-speaker-badge">متحدث</span>
-                            </div>
-                            <h3 class="sairh-speaker-name">د. ريم الحربي</h3>
-                            <p class="sairh-speaker-role">استشارية أشعة تشخيصية</p>
-                            <p class="sairh-speaker-org">
-                                <i class="bi bi-bank sairh-organization-icon"></i>
-                                <span>مستشفى الملك فهد التخصصي</span>
-                            </p>
-                        </aside>
-
-                        <div class="sairh-session-main">
-                            <div class="sairh-slide-header">
-                                <span class="sairh-track-tag">
-                                    <i class="bi bi-boxes"></i> مسار التطبيقات السريرية
-                                </span>
-                                <div class="sairh-status upcoming">
-                                    <span class="sairh-status-dot"></span>
-                                    <span class="sairh-status-text">الجلسة القادمة</span>
-                                </div>
-                            </div>
-
-                            <h2 class="sairh-session-title">الذكاء الاصطناعي التوليدي في تقارير الأشعة</h2>
-
-                            <div class="sairh-session-meta-grid">
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-geo-alt"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">القاعة</span>
-                                        <strong class="sairh-meta-value">القاعة ج</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-clock"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">الوقت</span>
-                                        <strong class="sairh-meta-value sairh-session-time" dir="ltr">09:00 AM &ndash; 09:50 AM</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card sairh-meta-card-highlight">
-                                    <div class="sairh-meta-icon"><i class="bi bi-hourglass-split"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label sairh-countdown-label">تبدأ الجلسة بعد</span>
-                                        <strong class="sairh-meta-value sairh-countdown" aria-live="polite">قريبًا</strong>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="sairh-progress-wrap">
-                                <div class="sairh-progress-track" aria-hidden="true">
-                                    <div class="sairh-progress-fill" style="width: 0%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- الجلسة 4 -->
-                    <article class="sairh-session-slide"
-                             data-start="2027-03-28T10:15:00"
-                             data-end="2027-03-28T11:00:00"
-                             data-language="ar">
-                        <aside class="sairh-speaker-card">
-                            <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
-                                     alt="د. فهد الزهراني"
-                                     class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='../Content/images/logo.jpg';" />
-                                <span class="sairh-speaker-badge">متحدث</span>
-                            </div>
-                            <h3 class="sairh-speaker-name">د. فهد الزهراني</h3>
-                            <p class="sairh-speaker-role">باحث في معالجة الصور الطبية</p>
-                            <p class="sairh-speaker-org">
-                                <i class="bi bi-bank sairh-organization-icon"></i>
-                                <span>مدينة الملك عبدالعزيز للعلوم والتقنية</span>
-                            </p>
-                        </aside>
-
-                        <div class="sairh-session-main">
-                            <div class="sairh-slide-header">
-                                <span class="sairh-track-tag">
-                                    <i class="bi bi-boxes"></i> مسار تقنيات التصوير الطبي
-                                </span>
-                                <div class="sairh-status upcoming">
-                                    <span class="sairh-status-dot"></span>
-                                    <span class="sairh-status-text">الجلسة القادمة</span>
-                                </div>
-                            </div>
-
-                            <h2 class="sairh-session-title">تحسين جودة صور الأشعة باستخدام الذكاء الاصطناعي</h2>
-
-                            <div class="sairh-session-meta-grid">
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-geo-alt"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">القاعة</span>
-                                        <strong class="sairh-meta-value">القاعة د</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-clock"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">الوقت</span>
-                                        <strong class="sairh-meta-value sairh-session-time" dir="ltr">10:15 AM &ndash; 11:00 AM</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card sairh-meta-card-highlight">
-                                    <div class="sairh-meta-icon"><i class="bi bi-hourglass-split"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label sairh-countdown-label">تبدأ الجلسة بعد</span>
-                                        <strong class="sairh-meta-value sairh-countdown" aria-live="polite">قريبًا</strong>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="sairh-progress-wrap">
-                                <div class="sairh-progress-track" aria-hidden="true">
-                                    <div class="sairh-progress-fill" style="width: 0%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- الجلسة 5 -->
-                    <article class="sairh-session-slide"
-                             data-start="2027-03-28T11:30:00"
-                             data-end="2027-03-28T12:15:00"
-                             data-language="ar">
-                        <aside class="sairh-speaker-card">
-                            <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
-                                     alt="د. نورة الدوسري"
-                                     class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='../Content/images/logo.jpg';" />
-                                <span class="sairh-speaker-badge">متحدث</span>
-                            </div>
-                            <h3 class="sairh-speaker-name">د. نورة الدوسري</h3>
-                            <p class="sairh-speaker-role">باحثة في أخلاقيات الذكاء الاصطناعي</p>
-                            <p class="sairh-speaker-org">
-                                <i class="bi bi-bank sairh-organization-icon"></i>
-                                <span>جامعة الملك سعود</span>
-                            </p>
-                        </aside>
-
-                        <div class="sairh-session-main">
-                            <div class="sairh-slide-header">
-                                <span class="sairh-track-tag">
-                                    <i class="bi bi-boxes"></i> مسار أخلاقيات الذكاء الاصطناعي
-                                </span>
-                                <div class="sairh-status upcoming">
-                                    <span class="sairh-status-dot"></span>
-                                    <span class="sairh-status-text">الجلسة القادمة</span>
-                                </div>
-                            </div>
-
-                            <h2 class="sairh-session-title">الذكاء الاصطناعي المسؤول في المجال الصحي</h2>
-
-                            <div class="sairh-session-meta-grid">
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-geo-alt"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">القاعة</span>
-                                        <strong class="sairh-meta-value">قاعة الورش</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-clock"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">الوقت</span>
-                                        <strong class="sairh-meta-value sairh-session-time" dir="ltr">11:30 AM &ndash; 12:15 PM</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card sairh-meta-card-highlight">
-                                    <div class="sairh-meta-icon"><i class="bi bi-hourglass-split"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label sairh-countdown-label">تبدأ الجلسة بعد</span>
-                                        <strong class="sairh-meta-value sairh-countdown" aria-live="polite">قريبًا</strong>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="sairh-progress-wrap">
-                                <div class="sairh-progress-track" aria-hidden="true">
-                                    <div class="sairh-progress-fill" style="width: 0%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- الجلسة 6 -->
-                    <article class="sairh-session-slide"
-                             data-start="2027-03-28T13:00:00"
-                             data-end="2027-03-28T13:50:00"
-                             data-language="ar">
-                        <aside class="sairh-speaker-card">
-                            <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
-                                     alt="د. ليان الغامدي"
-                                     class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='../Content/images/logo.jpg';" />
-                                <span class="sairh-speaker-badge">متحدث</span>
-                            </div>
-                            <h3 class="sairh-speaker-name">د. ليان الغامدي</h3>
-                            <p class="sairh-speaker-role">استشارية أشعة أورام</p>
-                            <p class="sairh-speaker-org">
-                                <i class="bi bi-bank sairh-organization-icon"></i>
-                                <span>مركز الملك فهد للأورام</span>
-                            </p>
-                        </aside>
-
-                        <div class="sairh-session-main">
-                            <div class="sairh-slide-header">
-                                <span class="sairh-track-tag">
-                                    <i class="bi bi-boxes"></i> مسار الأورام والذكاء الاصطناعي
-                                </span>
-                                <div class="sairh-status upcoming">
-                                    <span class="sairh-status-dot"></span>
-                                    <span class="sairh-status-text">الجلسة القادمة</span>
-                                </div>
-                            </div>
-
-                            <h2 class="sairh-session-title">استخدام الذكاء الاصطناعي في الكشف المبكر عن الأورام</h2>
-
-                            <div class="sairh-session-meta-grid">
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-geo-alt"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">القاعة</span>
-                                        <strong class="sairh-meta-value">القاعة الرئيسية</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-clock"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">الوقت</span>
-                                        <strong class="sairh-meta-value sairh-session-time" dir="ltr">01:00 PM &ndash; 01:50 PM</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card sairh-meta-card-highlight">
-                                    <div class="sairh-meta-icon"><i class="bi bi-hourglass-split"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label sairh-countdown-label">تبدأ الجلسة بعد</span>
-                                        <strong class="sairh-meta-value sairh-countdown" aria-live="polite">قريبًا</strong>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="sairh-progress-wrap">
-                                <div class="sairh-progress-track" aria-hidden="true">
-                                    <div class="sairh-progress-fill" style="width: 0%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- الجلسة 7 -->
-                    <article class="sairh-session-slide"
-                             data-start="2027-03-28T14:15:00"
-                             data-end="2027-03-28T15:00:00"
-                             data-language="ar">
-                        <aside class="sairh-speaker-card">
-                            <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
-                                     alt="د. يوسف السالم"
-                                     class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='../Content/images/logo.jpg';" />
-                                <span class="sairh-speaker-badge">متحدث</span>
-                            </div>
-                            <h3 class="sairh-speaker-name">د. يوسف السالم</h3>
-                            <p class="sairh-speaker-role">أستاذ المعلوماتية الصحية</p>
-                            <p class="sairh-speaker-org">
-                                <i class="bi bi-bank sairh-organization-icon"></i>
-                                <span>جامعة الملك فيصل</span>
-                            </p>
-                        </aside>
-
-                        <div class="sairh-session-main">
-                            <div class="sairh-slide-header">
-                                <span class="sairh-track-tag">
-                                    <i class="bi bi-boxes"></i> مسار المعلوماتية الصحية
-                                </span>
-                                <div class="sairh-status upcoming">
-                                    <span class="sairh-status-dot"></span>
-                                    <span class="sairh-status-text">الجلسة القادمة</span>
-                                </div>
-                            </div>
-
-                            <h2 class="sairh-session-title">دور البيانات متعددة الوسائط في دعم القرار الطبي</h2>
-
-                            <div class="sairh-session-meta-grid">
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-geo-alt"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">القاعة</span>
-                                        <strong class="sairh-meta-value">قاعة المؤتمرات</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-clock"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">الوقت</span>
-                                        <strong class="sairh-meta-value sairh-session-time" dir="ltr">02:15 PM &ndash; 03:00 PM</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card sairh-meta-card-highlight">
-                                    <div class="sairh-meta-icon"><i class="bi bi-hourglass-split"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label sairh-countdown-label">تبدأ الجلسة بعد</span>
-                                        <strong class="sairh-meta-value sairh-countdown" aria-live="polite">قريبًا</strong>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="sairh-progress-wrap">
-                                <div class="sairh-progress-track" aria-hidden="true">
-                                    <div class="sairh-progress-fill" style="width: 0%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- الجلسة 8 -->
-                    <article class="sairh-session-slide"
-                             data-start="2027-03-28T16:00:00"
-                             data-end="2027-03-28T16:45:00"
-                             data-language="ar">
-                        <aside class="sairh-speaker-card">
-                            <div class="sairh-speaker-avatar-wrap">
-                                <img src="<%= ResolveUrl("~/Content/images/speakers/default-speaker.png") %>"
-                                     alt="م. خالد العتيبي"
-                                     class="sairh-speaker-avatar"
-                                     onerror="this.onerror=null; this.src='../Content/images/logo.jpg';" />
-                                <span class="sairh-speaker-badge">متحدث</span>
-                            </div>
-                            <h3 class="sairh-speaker-name">م. خالد العتيبي</h3>
-                            <p class="sairh-speaker-role">مختص ابتكار صحي</p>
-                            <p class="sairh-speaker-org">
-                                <i class="bi bi-bank sairh-organization-icon"></i>
-                                <span>مركز الابتكار الصحي</span>
-                            </p>
-                        </aside>
-
-                        <div class="sairh-session-main">
-                            <div class="sairh-slide-header">
-                                <span class="sairh-track-tag">
-                                    <i class="bi bi-boxes"></i> مسار الابتكار الصحي
-                                </span>
-                                <div class="sairh-status upcoming">
-                                    <span class="sairh-status-dot"></span>
-                                    <span class="sairh-status-text">الجلسة القادمة</span>
-                                </div>
-                            </div>
-
-                            <h2 class="sairh-session-title">مستقبل الابتكار الصحي المدعوم بالذكاء الاصطناعي</h2>
-
-                            <div class="sairh-session-meta-grid">
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-geo-alt"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">القاعة</span>
-                                        <strong class="sairh-meta-value">قاعة الابتكار</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card">
-                                    <div class="sairh-meta-icon"><i class="bi bi-clock"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label">الوقت</span>
-                                        <strong class="sairh-meta-value sairh-session-time" dir="ltr">04:00 PM &ndash; 04:45 PM</strong>
-                                    </div>
-                                </div>
-
-                                <div class="sairh-meta-card sairh-meta-card-highlight">
-                                    <div class="sairh-meta-icon"><i class="bi bi-hourglass-split"></i></div>
-                                    <div class="sairh-meta-info">
-                                        <span class="sairh-meta-label sairh-countdown-label">تبدأ الجلسة بعد</span>
-                                        <strong class="sairh-meta-value sairh-countdown" aria-live="polite">قريبًا</strong>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="sairh-progress-wrap">
-                                <div class="sairh-progress-track" aria-hidden="true">
-                                    <div class="sairh-progress-fill" style="width: 0%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-                </div>
+                <!-- One slide per block, filled from Content/data/agenda.json -->
+                <div class="sairh-slider"></div>
 
                 <!-- عناصر التحكم في العرض: أسهم التبديل والنقاط التفاعلية للجلسات -->
                 <div class="sairh-slider-controls">
@@ -726,16 +183,7 @@
                         <i class="bi bi-chevron-right" aria-hidden="true"></i>
                     </button>
 
-                    <div class="sairh-slider-dots" role="tablist" aria-label="مؤشرات الجلسات">
-                        <button type="button" class="sairh-slider-dot active" data-index="0" aria-label="عرض الجلسة رقم 1"></button>
-                        <button type="button" class="sairh-slider-dot" data-index="1" aria-label="عرض الجلسة رقم 2"></button>
-                        <button type="button" class="sairh-slider-dot" data-index="2" aria-label="عرض الجلسة رقم 3"></button>
-                        <button type="button" class="sairh-slider-dot" data-index="3" aria-label="عرض الجلسة رقم 4"></button>
-                        <button type="button" class="sairh-slider-dot" data-index="4" aria-label="عرض الجلسة رقم 5"></button>
-                        <button type="button" class="sairh-slider-dot" data-index="5" aria-label="عرض الجلسة رقم 6"></button>
-                        <button type="button" class="sairh-slider-dot" data-index="6" aria-label="عرض الجلسة رقم 7"></button>
-                        <button type="button" class="sairh-slider-dot" data-index="7" aria-label="عرض الجلسة رقم 8"></button>
-                    </div>
+                    <div class="sairh-slider-dots" role="tablist" aria-label="مؤشرات الجلسات"></div>
 
                     <button type="button"
                             class="sairh-slider-arrow next"
@@ -907,4 +355,5 @@
             </div>
         </div>
     </section>
+    <script src="<%= ResolveUrl("~/Content/js/agenda.js?v=20261213") %>"></script>
 </asp:Content>
