@@ -83,7 +83,7 @@
         const sourceLabel = source === 'faq'
             ? UI_TEXT[currentLang].sourceFaq
             : (source === 'gemini' ? UI_TEXT[currentLang].sourceGemini : 'SAIRH AI');
-        badge.innerHTML = '<i class="bi bi-stars"></i> <span>' + sourceLabel + '</span>';
+        badge.innerHTML = '<i class="bi bi-patch-check-fill"></i> <span>' + sourceLabel + '</span>';
         row.appendChild(badge);
 
         const bubble = document.createElement('div');
@@ -124,7 +124,7 @@
 
         const badge = document.createElement('div');
         badge.className = 'sairh-bot-badge';
-        badge.innerHTML = '<i class="bi bi-stars"></i> <span>' + UI_TEXT[currentLang].typing + '</span>';
+        badge.innerHTML = '<i class="bi bi-clock"></i> <span>' + UI_TEXT[currentLang].typing + '</span>';
         row.appendChild(badge);
 
         const bubble = document.createElement('div');
@@ -456,4 +456,21 @@
     } else {
         initChat();
     }
+})();
+
+
+/* WEB-11 round 2: on a phone the chat button steps aside while the page is read (scrolling down) and returns on scroll up or when
+   scrolling stops (chat.css: .is-away, only at 576 px and narrower). */
+(function () {
+    var wrap = document.getElementById('sairh-chat-fab-container'), last = window.pageYOffset, timer = 0;
+    if (!wrap) return;
+    window.addEventListener('scroll', function () {
+        var y = window.pageYOffset, open = document.getElementById('chat-popup-window');
+        if (open && open.classList.contains('active')) { wrap.classList.remove('is-away'); last = y; return; }
+        if (y > last + 8 && y > 200) wrap.classList.add('is-away');
+        else if (y < last - 8) wrap.classList.remove('is-away');
+        last = y;
+        clearTimeout(timer);
+        timer = setTimeout(function () { wrap.classList.remove('is-away'); }, 900);
+    }, { passive: true });
 })();

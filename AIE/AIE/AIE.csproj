@@ -154,15 +154,12 @@
   <ItemGroup>
     <Content Include="Ar_Sa\Ceremony.aspx" />
     <Content Include="Ar_Sa\ContactUs.aspx" />
-    <Content Include="Ar_Sa\Dashboard.aspx" />
     <Content Include="Ar_Sa\Default.aspx" />
     <Content Include="Ar_Sa\DefaultAr.aspx" />
     <Content Include="Ar_Sa\Speakers.aspx" />
     <Content Include="Ar_Sa\Publication.aspx" />
     <Content Include="Ar_Sa\Schedules.aspx" />
     <Content Include="Ar_Sa\Sponsors.aspx" />
-    <Content Include="Ar_Sa\Survey.aspx" />
-    <Content Include="Ar_Sa\BoothVisit.aspx" />
     <Content Include="Ar_Sa\Admin\ManageSummit.aspx" />
     <Content Include="Ceremony.aspx" />
     <Content Include="ContactUs.aspx" />
@@ -187,7 +184,6 @@
     <Content Include="Content\css\jquery.countdown.css" />
     <Content Include="Content\css\live-dashboard.css" />
     <Content Include="Content\css\liquid-glass-theme.css" />
-    <Content Include="Content\css\auth.css" />
     <Content Include="Database\SAIRH_Auth_Account_Management.sql" />
     <Content Include="Content\css\chat.css" />
     <Content Include="Content\css\magnific-popup.css" />
@@ -937,14 +933,31 @@
     <Content Include="Content\images\background\3.jpg" />
     <Content Include="Content\images\background\background.png" />
     <Content Include="Content\images\background\footer.png" />
-    <Content Include="Content\images\background\hero-ai-bg.png" />
     <Content Include="Content\images\background\SAIRH_logo_transparent.svg" />
     <Content Include="Content\images\background\SAIRH_logo_en.svg" />
     <Content Include="Content\images\background\SAIRH_logo_ar.svg" />
     <Content Include="Content\images\mbs-portrait.jpg" />
     <Content Include="Content\images\year-of-ai-2026-logo.png" />
+    <Content Include="Content\images\hero-glass-poster-light.webp" />
+    <Content Include="Content\images\partners\ruaa.webp" />
+    <Content Include="Content\images\partners\rdia.webp" />
+    <Content Include="Content\images\partners\dga.webp" />
+    <Content Include="Content\images\partners\aramco-digital.webp" />
+    <Content Include="Content\images\partners\moh-seha.webp" />
+    <Content Include="Content\images\partners\nca.webp" />
+    <Content Include="Content\images\partners\saso.webp" />
+    <Content Include="Content\images\partners\sfda.webp" />
+    <Content Include="Content\images\partners\nrrc.webp" />
+    <Content Include="Content\images\partners\dtv.webp" />
+    <Content Include="Content\images\partners\kacst.webp" />
+    <Content Include="Content\images\partners\alsharqi.webp" />
+    <Content Include="Content\images\partners\kfupm.webp" />
+    <Content Include="Content\images\partners\sdaia.webp" />
+    <Content Include="Content\images\partners\quality-of-life.webp" />
+    <Content Include="Content\images\partners\ge.webp" />
+    <Content Include="Content\images\partners\philips.webp" />
+    <Content Include="Content\images\partners\siemens.webp" />
     <Content Include="Content\images\year-of-ai-2026-logo-white.png" />
-    <Content Include="Content\images\Home-Image\hero-ai-bg.png" />
     <Content Include="Content\images\gallery\1.jpg" />
     <Content Include="Content\images\gallery\2.jpg" />
     <Content Include="Content\images\gallery\3.jpg" />
@@ -993,12 +1006,12 @@
     <Content Include="Content\images\video-ss\5.jpg" />
     <Content Include="Content\images\video-ss\6.jpg" />
     <Content Include="Content\js\app.js" />
-    <Content Include="Content\js\auth.js" />
     <Content Include="Content\js\bootstrap.min.js" />
     <Content Include="Content\js\countdown-custom.js" />
     <Content Include="Content\js\designesia_ar.js" />
     <Content Include="Content\js\designesia.js" />
     <Content Include="Content\js\easing.js" />
+    <Content Include="Content\js\compat-stubs.js" />
     <Content Include="Content\js\enquire.min.js" />
     <Content Include="Content\js\html5shiv.js" />
     <Content Include="Content\js\jquery.countdown.js" />
@@ -1030,7 +1043,6 @@
       <DependentUpon>ModelApi.edmx</DependentUpon>
       <LastGenOutput>ModelApi.cs</LastGenOutput>
     </Content>
-    <Content Include="Dashboard.aspx" />
     <Content Include="Default.aspx" />
     <Content Include="Global.asax" />
     <Content Include="Content\fonts\elegant_font\HTML_CSS\fonts\ElegantIcons.eot" />
@@ -1075,11 +1087,8 @@
     <Content Include="Content\fonts\font-awesome\scss\_stacked.scss" />
     <Content Include="Content\fonts\font-awesome\scss\_variables.scss" />
     <Content Include="Speakers.aspx" />
-    <Content Include="Judges_m.aspx" />
-    <Content Include="BoothVisit.aspx" />
     <Content Include="Admin\ManageSummit.aspx" />
     <Content Include="Content\css\admin.css" />
-    <Content Include="Content\css\booth-visit.css" />
     <Content Include="Public.Master" />
     <Content Include="Content\css\font\Amiri-Bold.ttf" />
     <Content Include="Content\css\font\Amiri-BoldSlanted.ttf" />
@@ -1092,10 +1101,7 @@
     <Content Include="Content\images\research" />
     <Content Include="Ar_Sa\PublicAr.Master" />
     <Content Include="Publication.aspx" />
-    <Content Include="Publication_m.aspx" />
-    <Content Include="QrCode.aspx" />
     <Content Include="Schedules.aspx" />
-    <Content Include="Schedules_m.aspx" />
     <Content Include="Sponsors.aspx" />
     <EntityDeploy Include="Content\Models\ModelApi.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
@@ -1111,7 +1117,6 @@
     <Content Include="Content\fonts\font-awesome\fonts\helveticaneuelt-arabic-55-roman.ttf" />
     <Content Include="Content\fonts\font-awesome\fonts\thmanyahsans-Regular.otf" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
-    <Content Include="PublicMobile.Master" />
     <None Include="Scripts\jquery-3.3.1.intellisense.js" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
@@ -1123,68 +1128,99 @@
     <Content Include="Scripts\dashboard.js" />
     <Content Include="Scripts\scroll-reveal.js" />
     <Content Include="Scripts\hero-slider.js" />
+    <Content Include="Content\css\sairh-tokens.css" />
+    <Content Include="Content\css\bootstrap-icons-sairh.css" />
+    <Content Include="Content\fonts\Cairo-SAIRH.woff2" />
+    <Content Include="Content\fonts\bootstrap-icons-sairh.woff2" />
+    <Content Include="Content\css\hero-glass.css" />
+    <Content Include="Content\css\sairh-light.css" />
+    <Content Include="Content\css\pages.css" />
+    <Content Include="Content\css\shell.css" />
+    <Content Include="Content\images\brand\iau-logo-white.svg" />
+    <Content Include="Content\images\brand\iau-logo.svg" />
+    <Content Include="Content\images\brand\sairh-ar-navy.svg" />
+    <Content Include="Content\images\brand\sairh-ar.svg" />
+    <Content Include="Content\images\brand\sairh-bar-ar-navy.svg" />
+    <Content Include="Content\images\brand\sairh-bar-ar.svg" />
+    <Content Include="Content\images\brand\sairh-bar-en-navy.svg" />
+    <Content Include="Content\images\brand\sairh-bar-en.svg" />
+    <Content Include="Content\images\brand\sairh-en-navy.svg" />
+    <Content Include="Content\images\brand\sairh-en.svg" />
+    <Content Include="Content\images\brand\year-of-ai-2026-logo-navy.png" />
+    <Content Include="Content\js\hero-glass.js" />
+    <Content Include="Content\js\instant-nav.js" />
+    <Content Include="Content\css\phone-demo.css" />
+    <Content Include="Content\css\hub.css" />
+    <Content Include="Content\css\home-sections.css" />
+    <Content Include="Content\js\phone-demo.js" />
+    <Content Include="Content\js\hub.js" />
+    <Content Include="Content\js\map-gestures.js" />
+    <Content Include="Content\js\page-tops.js" />
+    <Content Include="Content\js\ribbon.js" />
+    <Content Include="Content\js\program-agenda.js" />
+    <Content Include="Content\js\home-sections.js" />
+    <Content Include="Content\images\phone\app-icon.svg" />
+    <Content Include="Content\images\phone\en-home.webp" />
+    <Content Include="Content\images\phone\en-program.webp" />
+    <Content Include="Content\images\phone\en-pass.webp" />
+    <Content Include="Content\images\phone\en-map.webp" />
+    <Content Include="Content\images\phone\en-passport.webp" />
+    <Content Include="Content\images\phone\en-account.webp" />
+    <Content Include="Content\images\phone\en-assistant.webp" />
+    <Content Include="Content\images\phone\ar-home.webp" />
+    <Content Include="Content\images\phone\ar-program.webp" />
+    <Content Include="Content\images\phone\ar-pass.webp" />
+    <Content Include="Content\images\phone\ar-map.webp" />
+    <Content Include="Content\images\phone\ar-passport.webp" />
+    <Content Include="Content\images\phone\ar-account.webp" />
+    <Content Include="Content\images\phone\ar-assistant.webp" />
+    <Content Include="Content\images\hero-glass-poster.webp" />
+    <Content Include="Content\js\theme-init.js" />
+    <Content Include="Content\images\favicon-192.png" />
+    <Content Include="Content\css\agenda.css" />
+    <Content Include="Content\css\page-tops.css" />
+    <Content Include="Content\js\track-cards.js" />
+    <Content Include="Content\images\brand\sairh-mark.svg" />
+    <Content Include="Content\images\favicon-16.png" />
+    <Content Include="Content\images\favicon-32.png" />
+    <Content Include="Content\images\favicon-180.png" />
     <Content Include="Scripts\speakers.js" />
     <Content Include="Scripts\chat.js" />
     <Content Include="Content\js\chat.js" />
     <Content Include="Content\data\faqs.json" />
+    <Content Include="Content\data\agenda.json" />
     <Content Include="Content\images\speakers\.DS_Store" />
     <Content Include="Content\images\speakers\Abdulaziz-Almulhim-Photo.png" />
     <Content Include="Content\images\speakers\Abdulkareem-Alqahtani-Photo.jpeg" />
-    <Content Include="Content\images\speakers\Abeer-Alalmaie-Photo.png" />
     <Content Include="Content\images\speakers\Ali-Alhaili-Photo.jpg" />
     <Content Include="Content\images\speakers\Amal-Alsalamah-Photo.jpeg" />
     <Content Include="Content\images\speakers\Amna-Kashgari-Photo.jpg" />
-    <Content Include="Content\images\speakers\Clare-Rainey-Photo.jpg.png" />
     <Content Include="Content\images\speakers\Fadwa-AlBawardi-Photo.jpg" />
-    <Content Include="Content\images\speakers\Fahad-Almsned-Photo.jpeg" />
-    <Content Include="Content\images\speakers\Fahad-Alsadan-Photo.jpg" />
-    <Content Include="Content\images\speakers\Hairil-AbdulRazak-Photo.jpg" />
     <Content Include="Content\images\speakers\Hussain-Alarfaj-Photo.jpg" />
-    <Content Include="Content\images\speakers\Karen-Knapp-Photo.jpg" />
-    <Content Include="Content\images\speakers\Laura-McLaughlin-Photo.jpg" />
     <Content Include="Content\images\speakers\Mark-McEntee-Photo.jpeg" />
-    <Content Include="Content\images\speakers\Minyar-Hidr-Photo.jpg" />
     <Content Include="Content\images\speakers\Mohammed-Asiri-Photo.jpeg" />
     <Content Include="Content\images\speakers\Mohammed-Saadi-Photo.jpeg" />
     <Content Include="Content\images\speakers\Oun-Aliedani-Photo.jpg" />
     <Content Include="Content\images\speakers\Qurain-Alqurain-Photo.png" />
-    <Content Include="Content\images\speakers\Raid-Alshinibr-Photo.png" />
     <Content Include="Content\images\speakers\Rasha-Alafaleg-Photo.jpeg" />
-    <Content Include="Content\images\speakers\Rebeca-Queiroz-Photo.JPG" />
-    <Content Include="Content\images\speakers\Sonyia-McFadden-Photo.jpg" />
     <Content Include="Content\images\speakers\Speaker-Photo.png" />
-    <Content Include="Content\images\speakers\Yasser-Hadi-Photo.JPG" />
-    <Content Include="Content\images\speakers\Yazeed-Alsudays-Photo.jpg" />
     <Content Include="Content\docs\speakers\Abdulaziz-AlMulhim-CV.pdf" />
     <Content Include="Content\docs\speakers\Abdulkareem-Alqahtani-CV.pdf" />
-    <Content Include="Content\docs\speakers\Abeer-Alalmaie-CV.pdf" />
     <Content Include="Content\docs\speakers\Ali-Alhailiy-CV.pdf" />
     <Content Include="Content\docs\speakers\Amal-Alsalamah-CV.pdf" />
     <Content Include="Content\docs\speakers\Amna-Kashgari-CV.pdf" />
     <Content Include="Content\docs\speakers\Andrew-England-CV.pdf" />
     <Content Include="Content\docs\speakers\Aseel-Addawood-CV.pdf" />
-    <Content Include="Content\docs\speakers\Clare-Rainey-CV.pdf" />
     <Content Include="Content\docs\speakers\Eman-Alshehri-CV.pdf" />
     <Content Include="Content\docs\speakers\Fadwa-AlBawardi-CV.pdf" />
-    <Content Include="Content\docs\speakers\Fahad-Almsned-CV.pdf" />
-    <Content Include="Content\docs\speakers\Fahad-Alsadan-CV.pdf" />
-    <Content Include="Content\docs\speakers\Hairil-AbdulRazak-CV.pdf" />
     <Content Include="Content\docs\speakers\Hussain-Alarfaj-CV.pdf" />
-    <Content Include="Content\docs\speakers\Karen-Knapp-CV.pdf" />
-    <Content Include="Content\docs\speakers\Laura-McLaughlin-CV.pdf" />
     <Content Include="Content\docs\speakers\Mark-McEntee-CV.pdf" />
-    <Content Include="Content\docs\speakers\Minyar-Hidr-CV.pdf" />
     <Content Include="Content\docs\speakers\Mohammed-Asiri-CV.pdf" />
     <Content Include="Content\docs\speakers\Mohammed-Saadi-CV.pdf" />
     <Content Include="Content\docs\speakers\Mustafa-Yoldash-CV.pdf" />
     <Content Include="Content\docs\speakers\Oun-Aliedani-CV.pdf" />
     <Content Include="Content\docs\speakers\Qurain-Alqurain-CV.pdf" />
-    <Content Include="Content\docs\speakers\Raid-Alshinibr-CV.pdf" />
     <Content Include="Content\docs\speakers\Rasha-Alafaleg-CV.pdf" />
-    <Content Include="Content\docs\speakers\Rebeca-Queiroz-CV.pdf" />
-    <Content Include="Content\docs\speakers\Sonyia-McFadden-CV.pdf" />
-    <Content Include="Content\docs\speakers\Yasser-Hadi.pdf" />
-    <Content Include="Content\docs\speakers\Yazeed-Alsudays-CV.pdf" />
     <Content Include="Scripts\WebForms\DetailsView.js" />
     <Content Include="Scripts\WebForms\Focus.js" />
     <Content Include="Scripts\WebForms\GridView.js" />
@@ -1207,7 +1243,6 @@
     <Content Include="Scripts\WebForms\WebParts.js" />
     <Content Include="Scripts\WebForms\WebUIValidation.js" />
     <Content Include="Site.Master" />
-    <Content Include="Survey.aspx" />
     <Content Include="ViewSwitcher.ascx" />
     <Content Include="Web.config" />
     <Content Include="Bundle.config" />
@@ -1216,6 +1251,7 @@
   <ItemGroup>
     <Compile Include="ApiLoginSecurity.cs" />
     <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\LegacyAppRedirect.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\ChatController.cs" />
@@ -1233,13 +1269,6 @@
     </Compile>
     <Compile Include="Ar_Sa\ContactUs.aspx.designer.cs">
       <DependentUpon>ContactUs.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Ar_Sa\Dashboard.aspx.cs">
-      <DependentUpon>Dashboard.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Ar_Sa\Dashboard.aspx.designer.cs">
-      <DependentUpon>Dashboard.aspx</DependentUpon>
     </Compile>
     <Compile Include="Ar_Sa\Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
@@ -1261,13 +1290,6 @@
     </Compile>
     <Compile Include="Ar_Sa\Speakers.aspx.designer.cs">
       <DependentUpon>Speakers.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Ar_Sa\BoothVisit.aspx.cs">
-      <DependentUpon>BoothVisit.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Ar_Sa\BoothVisit.aspx.designer.cs">
-      <DependentUpon>BoothVisit.aspx</DependentUpon>
     </Compile>
     <Compile Include="Ar_Sa\Admin\ManageSummit.aspx.cs">
       <DependentUpon>ManageSummit.aspx</DependentUpon>
@@ -1297,13 +1319,6 @@
     <Compile Include="Ar_Sa\Sponsors.aspx.designer.cs">
       <DependentUpon>Sponsors.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Ar_Sa\Survey.aspx.cs">
-      <DependentUpon>Survey.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Ar_Sa\Survey.aspx.designer.cs">
-      <DependentUpon>Survey.aspx</DependentUpon>
-    </Compile>
     <Compile Include="BasicAuthenticationAttribute.cs" />
     <Compile Include="Ceremony.aspx.cs">
       <DependentUpon>Ceremony.aspx</DependentUpon>
@@ -1322,7 +1337,6 @@
     <Compile Include="Content\classes\AuthService.cs" />
     <Compile Include="Content\classes\DBFunction.cs" />
     <Compile Include="Content\classes\SpeakerService.cs" />
-    <Compile Include="Content\classes\SurveyService.cs" />
     <Compile Include="Content\Models\APICountDown.cs">
       <DependentUpon>ModelApi.tt</DependentUpon>
     </Compile>
@@ -1354,13 +1368,6 @@
     <Compile Include="Controllers\ContactUsWithAuthController.cs" />
     <Compile Include="Controllers\CountdownController.cs" />
     <Compile Include="Controllers\LoginController.cs" />
-    <Compile Include="Dashboard.aspx.cs">
-      <DependentUpon>Dashboard.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Dashboard.aspx.designer.cs">
-      <DependentUpon>Dashboard.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -1377,20 +1384,6 @@
     </Compile>
     <Compile Include="Speakers.aspx.designer.cs">
       <DependentUpon>Speakers.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Judges_m.aspx.cs">
-      <DependentUpon>Judges_m.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Judges_m.aspx.designer.cs">
-      <DependentUpon>Judges_m.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="BoothVisit.aspx.cs">
-      <DependentUpon>BoothVisit.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="BoothVisit.aspx.designer.cs">
-      <DependentUpon>BoothVisit.aspx</DependentUpon>
     </Compile>
     <Compile Include="Admin\ManageSummit.aspx.cs">
       <DependentUpon>ManageSummit.aspx</DependentUpon>
@@ -1421,40 +1414,12 @@
     <Compile Include="Publication.aspx.designer.cs">
       <DependentUpon>Publication.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Publication_m.aspx.cs">
-      <DependentUpon>Publication_m.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Publication_m.aspx.designer.cs">
-      <DependentUpon>Publication_m.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="PublicMobile.Master.cs">
-      <DependentUpon>PublicMobile.Master</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="PublicMobile.Master.designer.cs">
-      <DependentUpon>PublicMobile.Master</DependentUpon>
-    </Compile>
-    <Compile Include="QrCode.aspx.cs">
-      <DependentUpon>QrCode.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="QrCode.aspx.designer.cs">
-      <DependentUpon>QrCode.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Schedules.aspx.cs">
       <DependentUpon>Schedules.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Schedules.aspx.designer.cs">
       <DependentUpon>Schedules.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Schedules_m.aspx.cs">
-      <DependentUpon>Schedules_m.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Schedules_m.aspx.designer.cs">
-      <DependentUpon>Schedules_m.aspx</DependentUpon>
     </Compile>
     <Compile Include="Site.Master.cs">
       <DependentUpon>Site.Master</DependentUpon>
@@ -1476,13 +1441,6 @@
     </Compile>
     <Compile Include="Sponsors.aspx.designer.cs">
       <DependentUpon>Sponsors.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Survey.aspx.cs">
-      <DependentUpon>Survey.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Survey.aspx.designer.cs">
-      <DependentUpon>Survey.aspx</DependentUpon>
     </Compile>
     <Compile Include="ViewSwitcher.ascx.cs">
       <DependentUpon>ViewSwitcher.ascx</DependentUpon>

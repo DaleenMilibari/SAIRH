@@ -5,144 +5,86 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Header -->
-    <section class="py-5 simpler-main-bg" aria-label="الرعاة">
-        <div class="container text-center pt-4 pb-2">
-            <h1 class="text-white font-weight-bold display-4 mb-3">
-                الرعاة
-            </h1>
-            <div style="width: 80px; height: 3px; background: linear-gradient(90deg, #38bdf8, #2563eb); margin: 0 auto; border-radius: 2px;"></div>
-            
-            <p class="text-secondary mx-auto mt-4" style="max-width: 850px; font-size: 1.2rem; line-height: 1.8;">
-                تقدم رعاية القمة السعودية للذكاء الاصطناعي في الاشعة والابتكار الصحي للمنظمات فرصة فريدة لعرض التزامها بالابتكار والتعليم وتطوير المجتمع. من خلال التوافق مع هذا الحدث، يمكن للرعاة تعزيز رؤيتهم وسمعتهم في المنطقة.
-            </p>
+    <section class="py-5 simpler-main-bg pt-top" aria-label="الرعاة">
+        <div class="container pt-wrap">
+            <div class="pt-text">
+                <span class="pt-label"><i class="bi bi-building" aria-hidden="true"></i> شركاء وطنيون ومن قطاع الصناعة</span>
+                <h1 class="text-white">الرعاة</h1>
+                <p class="text-secondary">تقدم رعاية القمة السعودية للذكاء الاصطناعي في الاشعة والابتكار الصحي للمنظمات فرصة فريدة لعرض التزامها بالابتكار والتعليم وتطوير المجتمع. من خلال التوافق مع هذا الحدث، يمكن للرعاة تعزيز رؤيتهم وسمعتهم في المنطقة.</p>
+            </div>
+            <div class="pt-art pt-orbit" aria-hidden="true"><svg viewBox="0 0 360 210" direction="ltr"><path d="M180 105L62 36M180 105L298 36M180 105H42M180 105H318M180 105L62 174M180 105L298 174"/></svg><span class="pt-hub" style="--i:0"><img src="<%= ResolveUrl("~/Content/images/brand/sairh-mark.svg") %>" alt="" width="56" height="56" /></span><span class="pt-logo p0" style="--i:1"><img src="<%= ResolveUrl("~/Content/images/partners/ruaa.webp") %>" alt="" width="84" height="42" /></span><span class="pt-logo p1" style="--i:2"><img src="<%= ResolveUrl("~/Content/images/partners/sdaia.webp") %>" alt="" width="84" height="42" /></span><span class="pt-logo p2" style="--i:3"><img src="<%= ResolveUrl("~/Content/images/partners/ge.webp") %>" alt="" width="84" height="42" /></span><span class="pt-logo p3" style="--i:4"><img src="<%= ResolveUrl("~/Content/images/partners/aramco-digital.webp") %>" alt="" width="84" height="42" /></span><span class="pt-logo p4" style="--i:5"><img src="<%= ResolveUrl("~/Content/images/partners/philips.webp") %>" alt="" width="84" height="42" /></span><span class="pt-logo p5" style="--i:6"><img src="<%= ResolveUrl("~/Content/images/brand/iau-logo.svg") %>" alt="" width="84" height="42" /></span></div>
         </div>
     </section>
 
     <!-- Partners Blocks -->
     <section class="py-5" aria-label="منظومة الشركاء">
         <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-10">
-                    <!-- 1. السلطات الوطنية -->
-                    <div class="partner-block">
-                        <h2 class="partner-block-title">
-                            <span class="pillar-number mb-0">الفئة 1</span>
-                            السلطات الوطنية والشركاء الحكوميون
-                        </h2>
-                        <ul class="partner-entity-list">
-                            <li>هيئة البحث والتطوير والابتكار (RDIA)</li>
-                            <li>هيئة الحكومة الرقمية (DGA)</li>
-                            <li>مستشفى الصحة الافتراضي (VHH)</li>
-                            <li>الهيئة الوطنية للأمن السيبراني</li>
-                            <li>الهيئة السعودية للمواصفات والمقاييس والجودة (SASO)</li>
-                            <li>الهيئة العامة للغذاء والدواء (SFDA)</li>
-                            <li>هيئة الرقابة النووية والإشعاعية (NRRC)</li>
+            <div class="pw">
+                <div class="pw-row">
+                    <div class="pw-head"><h2>السلطات الوطنية والشركاء الحكوميون</h2><p>9 شركاء</p></div>
+                    <div class="pw-body">
+                        <ul class="pw-logos" style="--n: 3">
+                            <li><img src="<%= ResolveUrl("~/Content/images/partners/ruaa.webp") %>" alt="" width="400" height="200" loading="lazy" /><span>رعى الطبية</span></li>
+                            <li><img src="<%= ResolveUrl("~/Content/images/partners/rdia.webp") %>" alt="" width="400" height="200" loading="lazy" /><span>هيئة البحث والتطوير والابتكار (RDIA)</span></li>
+                            <li><img src="<%= ResolveUrl("~/Content/images/partners/dga.webp") %>" alt="" width="400" height="200" loading="lazy" /><span>هيئة الحكومة الرقمية (DGA)</span></li>
+                            <li><img src="<%= ResolveUrl("~/Content/images/partners/aramco-digital.webp") %>" alt="" width="400" height="200" loading="lazy" /><span>أرامكو الرقمية</span></li>
+                            <li><img src="<%= ResolveUrl("~/Content/images/partners/moh-seha.webp") %>" alt="" width="400" height="200" loading="lazy" /><span>مستشفى الصحة الافتراضي، وزارة الصحة</span></li>
+                            <li><img src="<%= ResolveUrl("~/Content/images/partners/nca.webp") %>" alt="" width="400" height="200" loading="lazy" /><span>الهيئة الوطنية للأمن السيبراني</span></li>
+                            <li><img src="<%= ResolveUrl("~/Content/images/partners/saso.webp") %>" alt="" width="400" height="200" loading="lazy" /><span>الهيئة السعودية للمواصفات والمقاييس والجودة (SASO)</span></li>
+                            <li><img src="<%= ResolveUrl("~/Content/images/partners/sfda.webp") %>" alt="" width="400" height="200" loading="lazy" /><span>الهيئة العامة للغذاء والدواء (SFDA)</span></li>
+                            <li><img src="<%= ResolveUrl("~/Content/images/partners/nrrc.webp") %>" alt="" width="400" height="200" loading="lazy" /><span>هيئة الرقابة النووية والإشعاعية (NRRC)</span></li>
                         </ul>
-                        <div class="logo-cards-grid">
-                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/ruaa-logo.png") %>" alt="RUAA"><span class="logo-label">رعى</span></div>
-                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partners77.png") %>" alt="RDIA"><span class="logo-label">هيئة البحث والابتكار RDIA</span></div>
-                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partners1.jpeg") %>" alt="DGA"><span class="logo-label">هيئة الحكومة الرقمية DGA</span></div>
-                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partners6.jpeg") %>" alt="Aramco Digital"><span class="logo-label">أرامكو الرقمية</span></div>
-                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partner20.jpeg") %>" alt="Ministry of Health"><span class="logo-label">وزارة الصحة MOH</span></div>
-                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partners9.png") %>" alt="Cybersecurity"><span class="logo-label">الأمن السيبراني</span></div>
-                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partners8.png") %>" alt="SASO"><span class="logo-label">المواصفات والمقاييس SASO</span></div>
-                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partners12.jpeg") %>" alt="SFDA"><span class="logo-label">الغذاء والدواء SFDA</span></div>
-                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partners14.jpeg") %>" alt="NRRC"><span class="logo-label">الرقابة النووية NRRC</span></div>
-                        </div>
                     </div>
-
-                    <!-- 2. المنظومة الوطنية -->
-                    <div class="partner-block">
-                        <h2 class="partner-block-title">
-                            <span class="pillar-number mb-0">الفئة 2</span>
-                            المنظومة الوطنية للابتكار والتكنولوجيا
-                        </h2>
-                        <ul class="partner-entity-list">
-                            <li>وادي الظهران للتقنية</li>
-                            <li>مدينة الملك عبدالعزيز للعلوم والتقنية (KACST)</li>
-                            <li>غرفة الشرقية</li>
+                </div>
+                <div class="pw-row">
+                    <div class="pw-head"><h2>المنظومة الوطنية للابتكار والتكنولوجيا</h2><p>3 شركاء</p></div>
+                    <div class="pw-body">
+                        <ul class="pw-logos" style="--n: 3">
+                            <li><img src="<%= ResolveUrl("~/Content/images/partners/dtv.webp") %>" alt="" width="400" height="200" loading="lazy" /><span>وادي الظهران للتقنية</span></li>
+                            <li><img src="<%= ResolveUrl("~/Content/images/partners/kacst.webp") %>" alt="" width="400" height="200" loading="lazy" /><span>مدينة الملك عبدالعزيز للعلوم والتقنية (KACST)</span></li>
+                            <li><img src="<%= ResolveUrl("~/Content/images/partners/alsharqi.webp") %>" alt="" width="400" height="200" loading="lazy" /><span>غرفة الشرقية</span></li>
                         </ul>
-                        <div class="logo-cards-grid">
-                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partners11.png") %>" alt="وادي الظهران"><span class="logo-label">وادي الظهران للتقنية</span></div>
-                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partners13.png") %>" alt="KACST"><span class="logo-label">مدينة الملك عبدالعزيز KACST</span></div>
-                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partners.jpeg") %>" alt="غرفة الشرقية"><span class="logo-label">غرفة الشرقية</span></div>
-                        </div>
                     </div>
-
-                    <!-- 3. المؤسسات الأكاديمية -->
-                    <div class="partner-block">
-                        <h2 class="partner-block-title">
-                            <span class="pillar-number mb-0">الفئة 3</span>
-                            المؤسسات الأكاديمية والبحثية
-                        </h2>
-                        <ul class="partner-entity-list">
-                            <li>جامعة الملك فهد للبترول والمعادن (KFUPM)</li>
-                            <li>المراكز البحثية والكليات الجامعية</li>
-                            <li>كليات علوم الحاسب</li>
-                            <li>كليات الهندسة</li>
-                            <li>كليات العلوم الطبية</li>
-                            <li>كليات الطب</li>
+                </div>
+                <div class="pw-row">
+                    <div class="pw-head"><h2>المؤسسات الأكاديمية والبحثية</h2><p>4 شركاء</p></div>
+                    <div class="pw-body">
+                        <ul class="pw-logos" style="--n: 4">
+                            <li><img src="<%= ResolveUrl("~/Content/images/partners/kfupm.webp") %>" alt="" width="400" height="200" loading="lazy" /><span>جامعة الملك فهد للبترول والمعادن (KFUPM)</span></li>
+                            <li><img src="<%= ResolveUrl("~/Content/images/partners/sdaia.webp") %>" alt="" width="400" height="200" loading="lazy" /><span>الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)</span></li>
+                            <li><img class="wide" src="<%= ResolveUrl("~/Content/images/brand/iau-logo.svg") %>" alt="" width="400" height="200" loading="lazy" /><span>جامعة الإمام عبدالرحمن بن فيصل</span></li>
+                            <li><img src="<%= ResolveUrl("~/Content/images/partners/quality-of-life.webp") %>" alt="" width="400" height="200" loading="lazy" /><span>برنامج جودة الحياة</span></li>
                         </ul>
-                        <div class="logo-cards-grid">
-                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partners5.png") %>" alt="KFUPM"><span class="logo-label">جامعة الملك فهد KFUPM</span></div>
-                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partners10.png") %>" alt="سدايا"><span class="logo-label">سدايا SDAIA</span></div>
-                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/PARTNER21.jpeg") %>" alt="جامعة الإمام عبدالرحمن بن فيصل"><span class="logo-label">جامعة الإمام عبدالرحمن IAU</span></div>
-                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partners4.png") %>" alt="برنامج جودة الحياة"><span class="logo-label">برنامج جودة الحياة</span></div>
-                        </div>
+                        <ul class="pw-also"><li>المراكز البحثية والكليات الجامعية</li><li>كليات علوم الحاسب</li><li>كليات الهندسة</li><li>كليات العلوم الطبية</li><li>كليات الطب</li></ul>
                     </div>
-
-                    <!-- 4. الشركاء في قطاع الصناعة -->
-                    <div class="partner-block">
-                        <h2 class="partner-block-title">
-                            <span class="pillar-number mb-0">الفئة 4</span>
-                            الشركاء في قطاعي الصناعة والتكنولوجيا الطبية
-                        </h2>
-                        <ul class="partner-entity-list">
-                            <li>جي إي للرعاية الصحية (GE Healthcare)</li>
-                            <li>فيليبس للرعاية الصحية (Philips Healthcare)</li>
-                            <li>سيمنز هيلثينيرز (Siemens Healthineers)</li>
-                            <li>شركات الأجهزة الطبية وتقنيات التصوير</li>
-                            <li>مزودو حلول الذكاء الاصطناعي والصحة الرقمية</li>
+                </div>
+                <div class="pw-row">
+                    <div class="pw-head"><h2>الشركاء في قطاعي الصناعة والتكنولوجيا الطبية</h2><p>3 شركاء</p></div>
+                    <div class="pw-body">
+                        <ul class="pw-logos" style="--n: 3">
+                            <li><img src="<%= ResolveUrl("~/Content/images/partners/ge.webp") %>" alt="" width="400" height="200" loading="lazy" /><span>جي إي للرعاية الصحية (GE HealthCare)</span></li>
+                            <li><img src="<%= ResolveUrl("~/Content/images/partners/philips.webp") %>" alt="" width="400" height="200" loading="lazy" /><span>فيليبس للرعاية الصحية (Philips)</span></li>
+                            <li><img src="<%= ResolveUrl("~/Content/images/partners/siemens.webp") %>" alt="" width="400" height="200" loading="lazy" /><span>سيمنز هيلثينيرز (Siemens Healthineers)</span></li>
                         </ul>
-                        <div class="logo-cards-grid">
-                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partner18.png") %>" alt="GE"><span class="logo-label">GE Healthcare</span></div>
-                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/5.-Philips-Healthcare.png") %>" alt="Philips"><span class="logo-label">Philips Healthcare</span></div>
-                            <div class="logo-card-item"><img src="<%= ResolveUrl("~/Content/images/sponser/partner17.png") %>" alt="Siemens"><span class="logo-label">Siemens Healthineers</span></div>
-                        </div>
-                    </div>
-
-                    <!-- دور التحالفات الاستراتيجية -->
-                    <div class="alliances-ribbon">
-                        <h3 class="text-white font-weight-bold mb-2">دور التحالفات الاستراتيجية</h3>
-                        <p class="text-secondary mb-4" style="font-size: 1.15rem;">ستدعم هذه التحالفات القمة من خلال:</p>
-
-                        <div class="alliance-point-item">
-                            <div class="alliance-point-icon"><i class="bi bi-radioactive"></i></div>
-                            <span>التعاون العلمي والمساهمة في المحتوى.</span>
-                        </div>
-
-                        <div class="alliance-point-item">
-                            <div class="alliance-point-icon"><i class="bi bi-shield-check"></i></div>
-                            <span>مواءمة السياسات والأطر التنظيمية.</span>
-                        </div>
-
-                        <div class="alliance-point-item">
-                            <div class="alliance-point-icon"><i class="bi bi-display"></i></div>
-                            <span>عروض تقنية وتوضيحات عملية مباشرة.</span>
-                        </div>
-
-                        <div class="alliance-point-item">
-                            <div class="alliance-point-icon"><i class="bi bi-rocket-takeoff"></i></div>
-                            <span>الابتكار وإشراك الشركات الناشئة.</span>
-                        </div>
-
-                        <div class="alliance-point-item">
-                            <div class="alliance-point-icon"><i class="bi bi-award"></i></div>
-                            <span>الشراكات البحثية والمبادرات المستقبلية.</span>
-                        </div>
+                        <ul class="pw-also"><li>شركات الأجهزة الطبية وتقنيات التصوير</li><li>مزودو حلول الذكاء الاصطناعي والصحة الرقمية</li></ul>
                     </div>
                 </div>
             </div>
+
+            <div class="pw-role">
+                <h3>دور التحالفات الاستراتيجية</h3>
+                <p>ستدعم هذه التحالفات القمة من خلال:</p>
+                <ul>
+                    <li><i class="bi bi-radioactive" aria-hidden="true"></i><span>التعاون العلمي والمساهمة في المحتوى.</span></li>
+                    <li><i class="bi bi-shield-check" aria-hidden="true"></i><span>مواءمة السياسات والأطر التنظيمية.</span></li>
+                    <li><i class="bi bi-display" aria-hidden="true"></i><span>عروض تقنية وتوضيحات عملية مباشرة.</span></li>
+                    <li><i class="bi bi-rocket-takeoff" aria-hidden="true"></i><span>الابتكار وإشراك الشركات الناشئة.</span></li>
+                    <li><i class="bi bi-award" aria-hidden="true"></i><span>الشراكات البحثية والمبادرات المستقبلية.</span></li>
+                </ul>
+                <a class="pw-cta" href="ContactUs">كن شريكًا للقمة <i class="bi bi-arrow-left" aria-hidden="true"></i></a>
+            </div>
         </div>
     </section>
+    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20270207") %>" defer></script>
+    <script src="<%= ResolveUrl("~/Content/js/ribbon.js?v=20270210") %>" defer></script>
 </asp:Content>

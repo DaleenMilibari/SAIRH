@@ -64,15 +64,22 @@
         "id": "tracks_and_topics",
         "questionAr": "كم عدد المسارات الرئيسية للقمة وما هي موضوعاتها؟",
         "questionEn": "How many main tracks does the summit have and what are their topics?",
-        "answerAr": "تتكون القمة من ثلاثة مسارات رئيسية: المسار الأول (Track A): الذكاء الاصطناعي والتحول الرقمي والتقني. المسار الثاني (Track B): الأشعة الإكلينيكية المتقدمة. المسار الثالث (Track C): التعليم والجودة والبحث والابتكار.",
-        "answerEn": "The summit consists of three main tracks: Track A: Artificial Intelligence, Digital and Technical Transformation. Track B: Advanced Clinical Radiology. Track C: Education, Quality, Research, and Innovation."
+        "answerAr": "تتكون القمة من ثلاثة مسارات علمية، لكل مسار قاعة: القاعة 1A Digital Track: الذكاء الاصطناعي والتحول الرقمي، والذكاء الاصطناعي في التصوير الطبي وفي الرعاية الصحية، والبيانات الصحية والتحليلات المتقدمة، والأمن السيبراني وحوكمة البيانات، وتطبيقات الذكاء الاصطناعي التوليدي. القاعة 2B Advanced Clinical Radiology: الرنين المغناطيسي المتقدم، والتصوير المقطعي، والذكاء الاصطناعي في الأشعة السريرية، والأشعة التداخلية، والتصوير العصبي، والطب النووي. القاعة 3C Health Innovation Track: الابتكار الصحي، وريادة الأعمال الصحية، والشركات الناشئة، والتعليم الطبي المدعوم بالذكاء الاصطناعي، والأبحاث والنشر العلمي، والتقنيات الصحية الناشئة.",
+        "answerEn": "The summit has three scientific tracks, each in its own hall. Hall 1A, Digital Track: AI and digital transformation, AI in medical imaging and in healthcare, health data and advanced analytics, cybersecurity and data governance, and generative AI applications. Hall 2B, Advanced Clinical Radiology: advanced MRI, CT, AI in clinical radiology, interventional radiology, neuroimaging and nuclear medicine. Hall 3C, Health Innovation Track: health innovation, health entrepreneurship, startups, AI-supported medical education, research and publishing, and emerging health technologies."
+      },
+      {
+        "id": "agenda",
+        "questionAr": "ما هو برنامج القمة على مدى اليومين؟",
+        "questionEn": "What is the summit's programme over the two days?",
+        "answerAr": "اليوم الأول، الأحد 28 مارس 2027: التسجيل 08:00–09:00، والجلسات العلمية في ثلاث قاعات 09:00–12:30، واستراحة وغداء 12:30–13:30، واستكمال الجلسات 13:30–16:30، ثم جلسة Innovation & Networking من 16:30 إلى 17:00. اليوم الثاني، الاثنين 29 مارس: جولة راعي الحفل وافتتاح المعرض 08:30–09:20، والحفل الرسمي 09:30–10:45، واستراحة 10:45–11:15، وجلسات المسارات 11:15–13:00، والغداء 13:00–14:00، والجلسات الختامية 14:00–16:00، والحفل الختامي 16:00–16:30. أوقات المحاضرات تُعلن لاحقاً.",
+        "answerEn": "Day 1, Sunday 28 March 2027: registration 08:00–09:00, scientific sessions in three halls 09:00–12:30, lunch and break 12:30–13:30, sessions continue 13:30–16:30, then the Innovation & Networking Session 16:30–17:00. Day 2, Monday 29 March: the patron's tour and exhibition opening 08:30–09:20, official ceremony 09:30–10:45, break 10:45–11:15, track sessions 11:15–13:00, lunch 13:00–14:00, closing sessions 14:00–16:00, closing ceremony 16:00–16:30. The times of the individual talks will be announced."
       },
       {
         "id": "speakers",
         "questionAr": "من أبرز المتحدثين المحليين والدوليين المشاركين في القمة؟",
         "questionEn": "Who are the prominent local and international speakers participating in the summit?",
-        "answerAr": "محلياً: د. فهد المسند، د. إيمان الشهري، د. أمينة كشغري، ود. عبد العزيز الشريدة. دولياً: خبراء من جامعات عالمية مرموقة مثل جامعة إكستر، جامعة ستانفورد، جامعة نيوكاسل، وجامعة كولوركو (UCC) في إيرلندا.",
-        "answerEn": "Locally: Dr. Fahad Al-Musnad, Dr. Eman Al-Shehri, Dr. Amina Kashghari, and Dr. Abdulaziz Al-Shuraida. Internationally: Experts from prestigious global universities such as the University of Exeter, Stanford University, Newcastle University, and University College Cork (UCC) in Ireland."
+        "answerAr": "محلياً: د. إيمان الشهري (جامعة الإمام عبدالرحمن بن فيصل)، ود. آمنة كاشقري (مدينة الملك عبدالعزيز الطبية بالحرس الوطني)، ود. عبدالعزيز الملحم (تجمع الأحساء الصحي). دولياً: بروفيسور مارك ماكنتي ود. أندرو إنغلاند من كلية جامعة كورك في إيرلندا.",
+        "answerEn": "Locally: Dr. Eman Alshehri (Imam Abdulrahman Bin Faisal University), Dr. Amna Kashgari (King Abdulaziz Medical City, MNGHA) and Dr. Abdulaziz Almulhim (Alahsa Health Cluster). Internationally: Prof. Mark McEntee and Dr. Andrew England of University College Cork, Ireland."
       }
     ]
   },

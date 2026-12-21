@@ -120,7 +120,7 @@
                                     <td>08:30 - 09:15</td>
                                     <td>الجلسة الافتتاحية: مستقبل الذكاء الاصطناعي في الأشعة</td>
                                     <td><span class="badge badge-info">المدرج الرئيسي</span></td>
-                                    <td>د. فهد المسند</td>
+                                    <td>متحدث تجريبي</td>
                                     <td>
                                         <button type="button" class="admin-btn admin-btn-outline btn-sm ml-1" onclick="editSession(1)">تعديل</button>
                                         <button type="button" class="admin-btn admin-btn-danger btn-sm" onclick="deleteSession(1)">حذف</button>
@@ -174,8 +174,8 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><strong>د. فهد المسند</strong></td>
-                                    <td>مدير العمليات البحثية، مستشفى الملك فهد التخصصي</td>
+                                    <td><strong>متحدث تجريبي</strong></td>
+                                    <td>المسمى الوظيفي، الجهة</td>
                                     <td>تشخيص الذكاء الاصطناعي والأشعة</td>
                                     <td>
                                         <button type="button" class="admin-btn admin-btn-outline btn-sm ml-1" onclick="editSpeaker(1)">تعديل</button>

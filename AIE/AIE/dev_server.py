@@ -69,7 +69,7 @@ def seed_default_accounts():
         },
         {
             'email': 'speaker@sairh.com',
-            'fullName': 'Dr. Fahad Almsned PhD',
+            'fullName': 'Dr. Test Speaker',
             'mobile': '+966 50 999 8888',
             'organization': 'King Fahad Specialist Hospital Dammam',
             'jobTitle': 'Executive Director of Health Informatics',

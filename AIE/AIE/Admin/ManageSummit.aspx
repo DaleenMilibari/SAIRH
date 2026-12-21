@@ -120,7 +120,7 @@
                                     <td>08:30 - 09:15</td>
                                     <td>Opening Keynote: Future of Medical AI in Radiology</td>
                                     <td><span class="badge badge-info">Main Auditorium</span></td>
-                                    <td>Dr. Fahad Almsned</td>
+                                    <td>Dr. Test Speaker</td>
                                     <td>
                                         <button type="button" class="admin-btn admin-btn-outline btn-sm mr-1" onclick="editSession(1)">Edit</button>
                                         <button type="button" class="admin-btn admin-btn-danger btn-sm" onclick="deleteSession(1)">Remove</button>
@@ -174,8 +174,8 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><strong>Dr. Fahad Almsned</strong></td>
-                                    <td>Director of Research, King Fahad Specialist Hospital</td>
+                                    <td><strong>Dr. Test Speaker</strong></td>
+                                    <td>Job title, organisation</td>
                                     <td>AI Diagnostics &amp; Radiology</td>
                                     <td>
                                         <button type="button" class="admin-btn admin-btn-outline btn-sm mr-1" onclick="editSpeaker(1)">Edit</button>

@@ -1,4 +1,5 @@
 ﻿using AIE.Content.Models;
+using AIEService;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -39,6 +40,8 @@ namespace AIE.Controllers
         }
 
 
+        // The full list holds names, e-mails and phone numbers: only the API user may read it (it was open to everyone).
+        [BasicAuthentication]
         public IEnumerable<qryApiContactU> Get()
         {
             using (EntitiesAPI entities = new EntitiesAPI())

@@ -286,8 +286,9 @@
 }
 
 .sairh-chat-close-btn {
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
+  flex: none;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -437,7 +438,8 @@
   border: 1px solid rgba(255, 255, 255, 0.09);
   color: #e2e8f0;
   border-radius: 10px;
-  padding: 8px 12px;
+  min-height: 44px;
+  padding: 10px 14px;
   font-size: 0.82rem;
   text-align: start;
   cursor: pointer;
@@ -750,3 +752,99 @@ body[dir="rtl"] #back-to-top.hide {
     display: none;
   }
 }
+
+/* WEB-11 round 2: on a phone the chat button steps aside while the page is being read (scrolling down) and comes back on scroll up */
+.sairh-chat-fab-wrap { transition: transform .25s ease, opacity .25s ease; }
+@media (max-width: 576px) {
+  .sairh-chat-fab-wrap.is-away { transform: translateY(calc(100% + 40px)); opacity: 0; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sairh-chat-fab-wrap { transition: none; } }
+
+/* WEB-11 round 3: smaller floaters on a phone. The chat button is 46 px (it was 58) at the end edge, the back-to-top button is not
+   shown (the chat and the Get the app pill already share the bottom; the status-bar tap scrolls to the top). */
+@media (max-width: 576px) {
+  .sairh-chat-fab { width: 46px; height: 46px; }
+  .sairh-chat-fab-icon-wrap { width: 22px; height: 22px; }
+  .sairh-icon-chat { font-size: 20px; }
+  .sairh-icon-close { font-size: 18px; }
+  .sairh-chat-fab-badge { width: 14px; height: 14px; font-size: 8px; top: -3px; right: -3px; border-width: 1.5px; }
+  .sairh-chat-fab-wrap, html[dir="rtl"] .sairh-chat-fab-wrap { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .sairh-chat-fab-wrap { right: 12px; left: auto; }
+  html[dir="rtl"] .sairh-chat-fab-wrap { left: 12px; right: auto; }
+  #back-to-top, #back-to-top.show { display: none !important; }
+  .sairh-chat-window { bottom: 68px; height: calc(100vh - 90px); }
+}
+@media (max-height: 500px) and (max-width: 900px) {
+  .sairh-chat-fab { width: 40px; height: 40px; }
+  .sairh-chat-fab-wrap, html[dir="rtl"] .sairh-chat-fab-wrap { bottom: 8px; }
+  #back-to-top, #back-to-top.show { display: none !important; }
+}
+
+/* ==========================================================================
+   2027 identity: navy to electric-blue gradients, fading stripes, glass. Dark and Light.
+   ========================================================================== */
+.sairh-chat-fab-badge { top: 3px !important; right: 3px !important; width: 15px !important; height: 15px !important; border-radius: 50% !important; background: #22c55e !important; border: 2.5px solid #fff !important; box-shadow: 0 0 0 0 rgba(34,197,94,.5); animation: sairhOnline 2.6s ease-out infinite; }
+.sairh-chat-fab-badge i { display: none !important; }
+html[dir="rtl"] .sairh-chat-fab-badge { right: auto !important; left: 3px !important; }
+@keyframes sairhOnline { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.5); } 70%, 100% { box-shadow: 0 0 0 9px rgba(34,197,94,0); } }
+@media (prefers-reduced-motion: reduce) { .sairh-chat-fab-badge { animation: none; } }
+
+html body .sairh-chat-window {
+  right: 24px; bottom: 96px; width: 392px; height: min(640px, calc(100dvh - 190px)); max-height: calc(100dvh - 190px);
+  border-radius: 26px; border: 1px solid rgba(130, 175, 255, .26);
+  background: linear-gradient(180deg, #0a1a7a 0%, #06123f 22%, #050b2a 100%);
+  box-shadow: 0 28px 70px -18px rgba(0, 30, 140, .8), 0 0 0 1px rgba(2, 8, 40, .4), 0 0 40px rgba(37, 99, 235, .22);
+}
+html[dir="rtl"] body .sairh-chat-window { right: auto; left: 24px; }
+html body .sairh-chat-header { position: relative; padding: 16px 18px; border-bottom: 0; overflow: hidden;
+  background: linear-gradient(115deg, #0b2bb0 0%, #1d55e8 60%, #1b8cf0 100%); }
+html body .sairh-chat-header::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 2px, transparent 2px 14px); -webkit-mask-image: linear-gradient(90deg, #000, transparent 75%); mask-image: linear-gradient(90deg, #000, transparent 75%); }
+.sairh-chat-header > * { position: relative; }
+html body .sairh-chat-avatar { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.16) url("../images/brand/sairh-mark.svg") center / 26px no-repeat; border: 1px solid rgba(255,255,255,.35); box-shadow: 0 0 18px rgba(130,190,255,.45); }
+html body .sairh-chat-avatar > i { display: none; }
+html body .sairh-chat-title { color: #fff; font-size: 1.02rem; font-weight: 800; letter-spacing: 0; }
+html body .sairh-chat-status { color: rgba(255,255,255,.85); }
+html body .sairh-chat-lang-btn, html body .sairh-chat-close-btn { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); color: #fff; }
+html body .sairh-chat-lang-btn:hover, html body .sairh-chat-close-btn:hover { background: rgba(255,255,255,.26); color: #fff; }
+html body .sairh-chat-messages { padding: 18px 16px; gap: 12px; }
+html body .sairh-bot-badge { color: #8fc2ff; font-size: .72rem; }
+html body .sairh-bubble-bot { background: rgba(255,255,255,.07); border: 1px solid rgba(160,200,255,.18); border-radius: 18px 18px 18px 6px; color: #eef4ff; box-shadow: none; padding: 12px 15px; line-height: 1.65; }
+html body .sairh-bubble-user { background: linear-gradient(135deg, #2f6bff 0%, #1d3fb8 100%); border: 0; border-radius: 18px 18px 6px 18px; box-shadow: 0 8px 20px -8px rgba(37, 99, 235, .8); padding: 12px 15px; }
+html body .sairh-faq-box { background: none; border: 0; padding: 0; margin-top: 2px; }
+html body .sairh-faq-box-title { color: #8fc2ff; font-size: .74rem; font-weight: 700; margin: 0 2px 8px; }
+html body .sairh-faq-grid { gap: 8px; }
+html body .sairh-faq-btn { background: rgba(255,255,255,.06); border: 1px solid rgba(160,200,255,.2); border-radius: 14px; padding: 12px 14px; color: #eef4ff; font-weight: 600; line-height: 1.45; transition: transform .2s ease, background-color .2s ease, border-color .2s ease; }
+html body .sairh-faq-btn:hover { background: rgba(47,107,255,.28); border-color: rgba(143,194,255,.7); color: #fff; transform: translateY(-1px); }
+html body .sairh-faq-btn-back { justify-content: center; background: transparent; border-style: dashed; color: #b9d3ff; }
+html body .sairh-faq-btn-back .sairh-faq-icon { display: none; }
+html body .sairh-faq-icon { color: #8fc2ff; }
+html body .sairh-chat-footer { padding: 12px 14px 14px; background: linear-gradient(0deg, rgba(5,11,42,.95), rgba(5,11,42,0)); border-top: 0; }
+html body .sairh-chat-input-bar { background: rgba(255,255,255,.08); border: 1px solid rgba(160,200,255,.28); border-radius: 999px; padding: 5px 6px 5px 16px; }
+html[dir="rtl"] body .sairh-chat-input-bar, .sairh-chat-window[dir="rtl"] .sairh-chat-input-bar { padding: 5px 16px 5px 6px; }
+html body .sairh-chat-input-bar:focus-within { border-color: #8fc2ff; box-shadow: 0 0 0 3px rgba(143,194,255,.22); }
+html body .sairh-chat-input { color: #fff; }
+html body .sairh-chat-input::placeholder { color: #9db6e6; }
+html body .sairh-chat-send-btn { width: 40px; height: 40px; background: linear-gradient(135deg, #2f6bff, #1d3fb8); box-shadow: 0 6px 16px -4px rgba(37,99,235,.8); }
+
+/* Light: pale glass, the same blue header */
+html[data-theme="light"] body .sairh-chat-window { background: linear-gradient(180deg, #ffffff 0%, #eef5ff 100%); border-color: rgba(20, 70, 170, .18); box-shadow: 0 28px 60px -22px rgba(20, 70, 170, .55), 0 0 0 1px rgba(255,255,255,.8); }
+html[data-theme="light"] body .sairh-bot-badge { color: #1d4ed8; }
+html[data-theme="light"] body .sairh-bubble-bot { background: #fff; border-color: rgba(20, 70, 170, .14); color: #0b1630; box-shadow: 0 6px 16px -10px rgba(20, 70, 170, .4); }
+html[data-theme="light"] body .sairh-faq-box-title { color: #1d4ed8; }
+html[data-theme="light"] body .sairh-faq-btn { background: #fff; border-color: rgba(20, 70, 170, .16); color: #0b1630; }
+html[data-theme="light"] body .sairh-faq-btn:hover { background: #e3eeff; border-color: #1d55e8; color: #0b1630; }
+html[data-theme="light"] body .sairh-faq-btn-back { background: transparent; color: #1d4ed8; }
+html[data-theme="light"] body .sairh-faq-icon { color: #1d55e8; }
+html[data-theme="light"] body .sairh-chat-footer { background: linear-gradient(0deg, #eef5ff, rgba(238,245,255,0)); }
+html[data-theme="light"] body .sairh-chat-input-bar { background: #fff; border-color: rgba(20, 70, 170, .22); }
+html[data-theme="light"] body .sairh-chat-input { color: #0b1630; }
+html[data-theme="light"] body .sairh-chat-input::placeholder { color: #475569; }
+html[data-theme="light"] body .sairh-typing-box { background: #fff; }
+@media (max-width: 576px) {
+  html body .sairh-chat-window, html[dir="rtl"] body .sairh-chat-window { left: 8px; right: 8px; width: auto; max-width: none; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); height: min(600px, calc(100dvh - 160px)); max-height: calc(100dvh - 160px); border-radius: 22px; }
+}
+html[data-theme="light"] body .sairh-chat-header :is(.sairh-chat-title, .sairh-chat-status, .sairh-chat-lang-btn, .sairh-chat-close-btn) { color: #fff !important; }
+html body .sairh-chat-header-info { min-width: 0; flex: 1; }
+html body .sairh-chat-header-text { min-width: 0; }
+html body .sairh-chat-title { font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

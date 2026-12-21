@@ -5,16 +5,14 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Header -->
-    <section class="py-5 simpler-main-bg" aria-label="Header">
-        <div class="container text-center pt-4 pb-2">
-            <h1 class="text-white font-weight-bold display-4 mb-3">
-                تواصل معنا
-            </h1>
-            <div style="width: 80px; height: 3px; background: linear-gradient(90deg, #38bdf8, #2563eb); margin: 0 auto; border-radius: 2px;"></div>
-            
-            <p class="text-secondary mx-auto mt-4" style="max-width: 800px; font-size: 1.2rem; line-height: 1.8;">
-                للحصول على مزيد من المعلومات حول القمة السعودية للذكاء الاصطناعي في الاشعة والابتكار لصحي بما في ذلك تفاصيل المشاركة، وفرص الرعاية، والاستفسارات العامة، يرجى الاتصال بنا على:
-            </p>
+    <section class="py-5 simpler-main-bg pt-top" aria-label="Header">
+        <div class="container pt-wrap">
+            <div class="pt-text">
+                <span class="pt-label"><i class="bi bi-envelope" aria-hidden="true"></i> يسعدنا تواصلكم</span>
+                <h1 class="text-white">تواصل معنا</h1>
+                <p class="text-secondary">للحصول على مزيد من المعلومات حول القمة السعودية للذكاء الاصطناعي في الاشعة والابتكار الصحي بما في ذلك تفاصيل المشاركة، وفرص الرعاية، والاستفسارات العامة، يرجى الاتصال بنا على:</p>
+            </div>
+            <div class="pt-art pt-venue" aria-hidden="true"><div class="pt-card" style="--i:0"><svg viewBox="0 0 320 112" preserveAspectRatio="xMidYMid slice" direction="ltr"><path class="sea" d="M236 0C222 34 262 58 244 112H320V0Z"/><path class="road" d="M-10 78C70 70 120 96 236 62M84 -8L120 120M-10 26H232M180 -8L164 120"/><g class="pin"><path d="M150 26c-12 0-21 9-21 20 0 15 21 34 21 34s21-19 21-34c0-11-9-20-21-20z"/><circle cx="150" cy="46" r="7"/></g></svg><span><b>فندق ومساكن جراند حياة الخبر</b><small>28–29 مارس 2027</small></span></div></div>
         </div>
     </section>
 
@@ -23,7 +21,7 @@
         <div class="container">
             <div class="row g-4 justify-content-center">
                 <!-- Left Column: Contact Channels -->
-                <div class="col-lg-5 mb-4 mb-lg-0">
+                <div class="col-lg-6 mb-4 mb-lg-0">
                     <div class="contact-info-card">
                         <h3 class="text-white font-weight-bold mb-4" style="font-size: 1.35rem;">
                             مكتب أمانة القمة
@@ -64,7 +62,7 @@
                             <div class="contact-channel-icon"><i class="bi bi-phone"></i></div>
                             <div>
                                 <div class="contact-channel-label">تطبيقات القمة الرسمية</div>
-                                <div class="contact-channel-val">SAIRH-IAU (آبل وجوجل)</div>
+                                <div class="contact-channel-val">قريبًا على iOS وAndroid</div>
                             </div>
                         </div>
                     </div>
@@ -151,7 +149,7 @@
     <section class="py-5" aria-label="خاتمة">
         <div class="container text-center">
             <div class="row justify-content-center">
-                <div class="col-lg-9">
+                <div class="col-12">
                     <div class="glass-card p-4" style="border-radius: 20px;">
                         <p class="text-light mb-0" style="font-size: 1.15rem; line-height: 1.8;">
                             ندعو جميع الأطراف المهتمة للتواصل معنا بأي أسئلة أو طلبات لمزيد من المعلومات. نتطلع إلى التعاون معكم لجعل الحدث السنوي للابتكار نجاحاً باهراً، وتمكين الجيل القادم من المبتكرين والمساهمة في مستقبل مستدام للاقتصاد السعودي.
@@ -161,4 +159,5 @@
             </div>
         </div>
     </section>
+    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20270207") %>" defer></script>
 </asp:Content>

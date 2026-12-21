@@ -119,18 +119,14 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Header -->
-    <section class="py-5 simpler-main-bg" aria-label="Speakers Header">
-        <div class="container text-center pt-4 pb-2">
-            <span class="speakers-hero-badge">
-                <i class="bi bi-people-fill"></i> World-Class Faculty &amp; Industry Leaders
-            </span>
-            <h1 class="text-white font-weight-bold display-4 mb-3">
-                Summit Speakers
-            </h1>
-            <div style="width: 80px; height: 3px; background: linear-gradient(90deg, #38bdf8, #2563eb); margin: 0 auto; border-radius: 2px;"></div>
-            <p class="text-secondary mx-auto mt-4" style="max-width: 780px; font-size: 1.15rem; line-height: 1.8;">
-                Meet the leading clinical radiologists, artificial intelligence pioneers, and healthcare innovators delivering keynotes and scientific presentations across our three summit tracks.
-            </p>
+    <section class="py-5 simpler-main-bg pt-top" aria-label="Speakers Header">
+        <div class="container pt-wrap">
+            <div class="pt-text">
+                <span class="pt-label"><i class="bi bi-people" aria-hidden="true"></i> World-Class Faculty &amp; Industry Leaders</span>
+                <h1 class="text-white">Summit Speakers</h1>
+                <p class="text-secondary">Meet the leading clinical radiologists, artificial intelligence pioneers, and healthcare innovators delivering keynotes and scientific presentations across our three summit tracks.</p>
+            </div>
+            <div class="pt-art pt-faces" aria-hidden="true"><span data-t="A" style="--i:0"><img src="<%= ResolveUrl("~/Content/images/speakers/Fadwa-AlBawardi-Photo.jpg") %>" alt="" width="96" height="96" /></span><span data-t="B" style="--i:1"><img src="<%= ResolveUrl("~/Content/images/speakers/Abdulaziz-Almulhim-Photo.png") %>" alt="" width="96" height="96" /></span><span data-t="C" style="--i:2"><img src="<%= ResolveUrl("~/Content/images/speakers/Amal-Alsalamah-Photo.jpeg") %>" alt="" width="96" height="96" /></span><span data-t="C" style="--i:3"><img src="<%= ResolveUrl("~/Content/images/speakers/Mark-McEntee-Photo.jpeg") %>" alt="" width="96" height="96" /></span><span data-t="A" style="--i:4"><img src="<%= ResolveUrl("~/Content/images/speakers/Amna-Kashgari-Photo.jpg") %>" alt="" width="96" height="96" /></span><span data-t="B" style="--i:5"><img src="<%= ResolveUrl("~/Content/images/speakers/Hussain-Alarfaj-Photo.jpg") %>" alt="" width="96" height="96" /></span><span data-t="C" style="--i:6"><img src="<%= ResolveUrl("~/Content/images/speakers/Rasha-Alafaleg-Photo.jpeg") %>" alt="" width="96" height="96" /></span></div>
         </div>
     </section>
 
@@ -150,23 +146,23 @@
                 <!-- Track Filters Below It -->
                 <div class="speakers-track-tabs" role="tablist" aria-label="Filter by Track">
                     <button type="button" class="track-tab-btn active" data-track="all">
-                        <i class="bi bi-grid-fill"></i> All Tracks <span class="tab-count">26</span>
+                        <span class="sf-name"><i class="sf-dot" aria-hidden="true"></i><b>All tracks</b></span><small>Both days</small><span class="tab-count">21</span>
                     </button>
                     <button type="button" class="track-tab-btn" data-track="track-a">
-                        <i class="bi bi-cpu"></i> Track A: AI &amp; Transformation <span class="tab-count">10</span>
+                        <span class="sf-name"><i class="sf-dot" aria-hidden="true"></i><b>Track A</b></span><small>AI &amp; Transformation</small><span class="tab-count">7</span>
                     </button>
                     <button type="button" class="track-tab-btn" data-track="track-b">
-                        <i class="bi bi-activity"></i> Track B: Advanced Radiology <span class="tab-count">13</span>
+                        <span class="sf-name"><i class="sf-dot" aria-hidden="true"></i><b>Track B</b></span><small>Advanced Radiology</small><span class="tab-count">8</span>
                     </button>
                     <button type="button" class="track-tab-btn" data-track="track-c">
-                        <i class="bi bi-lightbulb"></i> Track C: Health Innovation <span class="tab-count">6</span>
+                        <span class="sf-name"><i class="sf-dot" aria-hidden="true"></i><b>Track C</b></span><small>Health Innovation</small><span class="tab-count">6</span>
                     </button>
                 </div>
 
                 <!-- Status & Reset Bar -->
                 <div class="speakers-status-bar">
                     <div>
-                        Showing <strong id="speakersCount" class="text-white">26</strong> of <span id="speakersTotalCount">26</span> Speakers
+                        Showing <strong id="speakersCount" class="text-white">21</strong> of <span id="speakersTotalCount">21</span> Speakers
                     </div>
                     <div>
                         <button type="button" id="btnResetFilters" class="btn-reset-filters" style="display:none;">
@@ -208,7 +204,7 @@
                                 </span>
                             </div>
                             <div class="speaker-avatar-wrap">
-                                <img src='<%# ResolveSpeakerUrl(Eval("ImagePath")) %>' alt='<%# HttpUtility.HtmlAttributeEncode(Eval("Name") as string ?? "") %>' class="speaker-avatar-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                                <img src='<%# ResolveSpeakerUrl(Eval("ImagePath")) %>' alt='<%# HttpUtility.HtmlAttributeEncode(Eval("Name") as string ?? "") %>' class="speaker-avatar-img" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                                 <div class="speaker-monogram" style="display:none;"><%# Eval("Initials") %></div>
                                 <span class="speaker-badge-flag" title='<%# Eval("RegionName") %>'><%# Eval("Flag") %></span>
                             </div>
@@ -319,4 +315,5 @@
             }
         })();
     </script>
+    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20270207") %>" defer data-speakers="<%= ResolveUrl("~/Content/data/speakers.json?v=20261221") %>"></script>
 </asp:Content>

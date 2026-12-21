@@ -75,10 +75,6 @@ namespace AIE
             {
                 Response.Redirect("~/Ar_Sa/Publication");
             }
-            else if (absolutepath.Contains("Dashboard"))
-            {
-                Response.Redirect("~/Ar_Sa/Dashboard");
-            }
         }
 
         protected void BtnToAr_Click(object sender, EventArgs e)

@@ -74,10 +74,6 @@ namespace AIE
             {
                 Response.Redirect("~/Publication");
             }
-            else if (absolutepath.Contains("Dashboard"))
-            {
-                Response.Redirect("~/Dashboard");
-            }
 
 
         }

@@ -60,8 +60,6 @@ async function syncSpeakers() {
 
   const configs = [
     { user, password, server: host, port, database, options: { trustServerCertificate: true, encrypt: false, connectTimeout: 5000 } },
-    { user: 'sa', password: 'SAdaleenRH@1013', server: 'localhost', port: 14333, database: 'SAIRH', options: { trustServerCertificate: true, encrypt: false, connectTimeout: 5000 } },
-    { user: 'sa', password: 'SairhPass2026!', server: 'localhost', port: 14333, database: 'SAIRH_DB', options: { trustServerCertificate: true, encrypt: false, connectTimeout: 5000 } }
   ];
 
   let pool = null;

@@ -1,0 +1,14 @@
+AIE/AIE/chrome-data
+AIE/AIE/.certs
+AIE/AIE/mock_users.json
+AIE/AIE/server.js
+AIE/AIE/server.js.backup
+AIE/AIE/dev_server.py
+AIE/AIE/Database
+AIE/AIE/tools
+AIE/AIE/test-render*.html
+AIE/AIE/package*.json
+tools
+**/*.pem
+**/*.key
+.git

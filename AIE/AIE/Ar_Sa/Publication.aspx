@@ -5,100 +5,54 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Header -->
-    <section class="py-5 simpler-main-bg" aria-label="Header">
-        <div class="container text-center pt-4 pb-2">
-            <h1 class="text-white font-weight-bold display-4 mb-3">
-                المسارات
-            </h1>
-            <div style="width: 80px; height: 3px; background: linear-gradient(90deg, #38bdf8, #2563eb); margin: 0 auto; border-radius: 2px;"></div>
-            <p class="text-secondary mx-auto mt-4" style="max-width: 750px; font-size: 1.2rem; line-height: 1.8;">
-                استكشف المسارات العلمية الثلاثة التي تجمع رواد الذكاء الاصطناعي، وخبراء التصوير الطبي، وقادة التعليم والابتكار الصحي.
-            </p>
+    <section class="py-5 simpler-main-bg pt-top" aria-label="Header">
+        <div class="container pt-wrap">
+            <div class="pt-text">
+                <span class="pt-label"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> ثلاثة مسارات متوازية</span>
+                <h1 class="text-white">المسارات</h1>
+                <p class="text-secondary">استكشف المسارات العلمية الثلاثة التي تجمع رواد الذكاء الاصطناعي، وخبراء التصوير الطبي، وقادة التعليم والابتكار الصحي.</p>
+            </div>
+            <div class="pt-art pt-rings" aria-hidden="true"><svg viewBox="0 0 360 210" direction="ltr"><g class="r-a" style="--i:0"><circle cx="122" cy="76" r="66"/><text x="100" y="79">A</text></g><g class="r-b" style="--i:1"><circle cx="238" cy="76" r="66"/><text x="260" y="79">B</text></g><g class="r-c" style="--i:2"><circle cx="180" cy="134" r="66"/><text x="180" y="177">C</text></g></svg></div>
         </div>
     </section>
 
     <!-- 3 Tracks Interactive Deck -->
     <section class="py-5" aria-label="المسارات">
         <div class="container">
-            <div class="track-deck-grid">
-                <!-- المسار A -->
-                <div class="track-deck-card">
-                    <div>
-                        <span class="track-deck-pill pill-a">المسار A</span>
-                        <h2 class="track-deck-title">
-                            الذكاء الاصطناعي، والتحول الرقمي التكنولوجي، وRadBix
-                        </h2>
-                        <p class="track-deck-desc">
-                            التركيز على الذكاء الاصطناعي في مجال التصوير، وأنظمة البيانات البيئية، وRadBix، وأتمتة سير العمل، والأمن السيبراني، وأطر عمل الذكاء الاصطناعي الوطنية.
-                        </p>
-                        <div class="modality-chip-list mb-4">
-                            <span class="modality-chip">الذكاء الاصطناعي في التصوير</span>
-                            <span class="modality-chip">أنظمة البيانات البيئية</span>
-                            <span class="modality-chip">منظومة RadBix</span>
-                            <span class="modality-chip">أتمتة سير العمل</span>
-                            <span class="modality-chip">الأمن السيبراني</span>
-                            <span class="modality-chip">أطر العمل الوطنية</span>
-                        </div>
+            <div class="tk-grid">
+                <article class="tk" data-t="A">
+                    <div class="tk-head"><span class="tk-letter" aria-hidden="true">A</span><span class="tk-id"><b>المسار A</b><small>القاعة 1A</small></span></div>
+                    <h3 class="tk-title">الذكاء الاصطناعي، والتحول الرقمي التكنولوجي، وRadBix</h3>
+                    <p class="tk-line">كيف يصل الذكاء الاصطناعي والتحول الرقمي إلى العمل اليومي في الأشعة.</p>
+                    <ul class="tk-topics"><li>الذكاء الاصطناعي في التصوير</li><li>أنظمة البيانات البيئية</li><li>منظومة RadBix</li><li>أتمتة سير العمل</li><li>الأمن السيبراني</li><li>أطر العمل الوطنية</li></ul>
+                    <div class="tk-foot">
+                        <p class="tk-count" data-count="A">&nbsp;</p>
+                        <a class="tk-go" href="Ceremony?track=A">عرض برنامج المسار A <i class="bi bi-arrow-left" aria-hidden="true"></i></a>
                     </div>
-                    <div>
-                        <a href="Ceremony?track=A" class="btn btn-outline-info rounded-pill w-100 py-2 font-weight-bold">
-                            جدول جلسات المسار A <i class="bi bi-arrow-left mr-1"></i>
-                        </a>
+                </article>
+                <article class="tk" data-t="B">
+                    <div class="tk-head"><span class="tk-letter" aria-hidden="true">B</span><span class="tk-id"><b>المسار B</b><small>القاعة 2B</small></span></div>
+                    <h3 class="tk-title">الأشعة السريرية المتقدمة</h3>
+                    <p class="tk-line">التصوير السريري بمختلف تقنياته، محدَّثًا وفق معايير 2026.</p>
+                    <ul class="tk-topics"><li>الرنين المغناطيسي</li><li>التصوير المقطعي</li><li>الموجات فوق الصوتية</li><li>الأشعة السينية</li><li>الأشعة التداخلية (IVR)</li><li>الطب النووي</li><li>تصوير الثدي</li></ul>
+                    <div class="tk-foot">
+                        <p class="tk-count" data-count="B">&nbsp;</p>
+                        <a class="tk-go" href="Ceremony?track=B">عرض برنامج المسار B <i class="bi bi-arrow-left" aria-hidden="true"></i></a>
                     </div>
-                </div>
-
-                <!-- المسار B -->
-                <div class="track-deck-card">
-                    <div>
-                        <span class="track-deck-pill pill-b">المسار B</span>
-                        <h2 class="track-deck-title">
-                            الأشعة السريرية المتقدمة
-                        </h2>
-                        <p class="track-deck-desc">
-                            تم تحديث التصوير بالرنين المغناطيسي، والتصوير المقطعي المحوسب، والموجات فوق الصوتية، والأشعة السينية، والتصوير الشعاعي داخل الأوعية الدموية، والتصوير النووي، والتصوير الشعاعي للثدي وفقًا لمعايير عام 2026.
-                        </p>
-                        <div class="modality-chip-list mb-4">
-                            <span class="modality-chip">الرنين المغناطيسي (معايير 2026)</span>
-                            <span class="modality-chip">التصوير المقطعي المحوسب</span>
-                            <span class="modality-chip">الموجات فوق الصوتية</span>
-                            <span class="modality-chip">الأشعة السينية</span>
-                            <span class="modality-chip">التصوير داخل الأوعية (IVR)</span>
-                            <span class="modality-chip">الطب النووي (NM)</span>
-                            <span class="modality-chip">التصوير الشعاعي للثدي</span>
-                        </div>
+                </article>
+                <article class="tk" data-t="C">
+                    <div class="tk-head"><span class="tk-letter" aria-hidden="true">C</span><span class="tk-id"><b>المسار C</b><small>القاعة 3C</small></span></div>
+                    <h3 class="tk-title">التعليم والجودة والبحث والابتكار</h3>
+                    <p class="tk-line">البحث والجودة والتدريب، للارتقاء بالمهنة.</p>
+                    <ul class="tk-topics"><li>مناهج البحث العلمي</li><li>النشر في المجلات المرموقة</li><li>معايير الجودة</li><li>التدريب بالمحاكاة</li><li>مختبرات الابتكار</li></ul>
+                    <div class="tk-foot">
+                        <p class="tk-count" data-count="C">&nbsp;</p>
+                        <a class="tk-go" href="Ceremony?track=C">عرض برنامج المسار C <i class="bi bi-arrow-left" aria-hidden="true"></i></a>
                     </div>
-                    <div>
-                        <a href="Ceremony?track=B" class="btn btn-outline-info rounded-pill w-100 py-2 font-weight-bold">
-                            جدول جلسات المسار B <i class="bi bi-arrow-left mr-1"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- المسار C -->
-                <div class="track-deck-card">
-                    <div>
-                        <span class="track-deck-pill pill-c">المسار C</span>
-                        <h2 class="track-deck-title">
-                            التعليم والجودة والبحث والابتكار
-                        </h2>
-                        <p class="track-deck-desc">
-                            مناهج البحث، والنشر، ومعايير الجودة، والتدريب القائم على المحاكاة، ومختبرات الابتكار.
-                        </p>
-                        <div class="modality-chip-list mb-4">
-                            <span class="modality-chip">مناهج البحث العلمي</span>
-                            <span class="modality-chip">النشر في المجلات المرموقة</span>
-                            <span class="modality-chip">معايير الجودة</span>
-                            <span class="modality-chip">التدريب القائم على المحاكاة</span>
-                            <span class="modality-chip">مختبرات الابتكار</span>
-                        </div>
-                    </div>
-                    <div>
-                        <a href="Ceremony?track=C" class="btn btn-outline-info rounded-pill w-100 py-2 font-weight-bold">
-                            جدول جلسات المسار C <i class="bi bi-arrow-left mr-1"></i>
-                        </a>
-                    </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
+    <script src="<%= ResolveUrl("~/Content/js/track-cards.js?v=20270201") %>" defer data-src="<%= ResolveUrl("~/Content/data/agenda.json?v=20261221") %>"></script>
+    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20270207") %>" defer></script>
 </asp:Content>

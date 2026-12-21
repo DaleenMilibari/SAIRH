@@ -11,32 +11,5 @@ namespace AIE {
     
     
     public partial class Schedules {
-        
-        /// <summary>
-        /// pnlRoadmap control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl pnlRoadmap;
-
-        /// <summary>
-        /// recCardsContainer control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl recCardsContainer;
-
-        /// <summary>
-        /// pnlSurveyCTA control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.HtmlControls.HtmlGenericControl pnlSurveyCTA;
     }
 }
