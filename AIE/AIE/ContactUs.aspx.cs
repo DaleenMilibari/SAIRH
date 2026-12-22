@@ -1,4 +1,4 @@
-using DBFunction;
+﻿using DBFunction;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -31,7 +31,7 @@ namespace AIE
             string email = (TxtEmail.Text ?? string.Empty).Replace("#~~#", "").Trim();
             string message = (TxtMessage.Text ?? string.Empty).Replace("#~~#", " ").Trim();
             string countryCode = Request.Form["DdlContactCountryCode"] ?? "+966";
-            string mobile = AuthService.NormalizeMobile(countryCode, TxtMobile.Text);
+            string mobile = MobileNumber.Normalize(countryCode, TxtMobile.Text);
 
             if (string.IsNullOrWhiteSpace(name) || name.Length < 3)
             {
@@ -49,7 +49,7 @@ namespace AIE
             }
             if (!string.IsNullOrEmpty(mobile))
             {
-                string mobErr = AuthService.ValidateMobile(mobile);
+                string mobErr = MobileNumber.Validate(mobile);
                 if (mobErr != null)
                 {
                     divError.Visible = true;
