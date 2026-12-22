@@ -903,16 +903,8 @@
              var mq = window.matchMedia("(min-width: 993px)");
              var ms = window.matchMedia("(min-width: 768px)");
              if (mq.matches) {
-                 var distanceY = window.pageYOffset || document.documentElement.scrollTop,
-                     shrinkOn = 0,
-                     header = jQuery("header");
-                 if (distanceY > shrinkOn) {
-                     header.addClass("smaller");
-                 } else {
-                     if (header.hasClass('smaller')) {
-                         header.removeClass('smaller');
-                     }
-                 }
+                 var header = jQuery("header");
+                 header.removeClass('smaller'); /* the header keeps one size while the page scrolls */
              }
              if (mq.matches) {
                  if (jQuery("header").hasClass("side-header")) {
@@ -1391,79 +1383,27 @@
          /* --------------------------------------------------
           * window | on scroll
           * --------------------------------------------------*/
-         jQuery(window).on("scroll", function() {
-             /* functions */
-             header_sticky();
-             de_counter();
-             de_progress();
-             init();
-             backToTop();
-             moveItItemNow();
-             /* plugin | stellar */
-             $.stellar({
-                 horizontalScrolling: false,
-                 verticalOffset: 0
-             });
-			 
-             /* fade base scroll position */
-             var target = $('.fadeScroll');
-             var targetHeight = target.outerHeight();
-             var scrollPercent = (targetHeight - window.scrollY) / targetHeight;
-             if (scrollPercent >= 0) {
-                 target.css('opacity', scrollPercent);
-             } else {
-                 target.css('opacity', 0);
-             }
-             // custom page with background on side
-             jQuery('.side-bg').each(function() {
-                 jQuery(this).find(".image-container").css("height", jQuery(this).find(".image-container").parent().css("height"));
-             });
-             /* go to anchor */
-             jQuery('#mainmenu li a').each(function() {
-                 var cur = jQuery(this);
-                 if (this.href.indexOf('#') != -1) {
-                     var href = jQuery(this).attr('href');
-					if (location.hash!=="") {
-						 if (jQuery(window).scrollTop() > jQuery(href).offset().top - 140) {
-							 clearTimeout($.data(this, "scrollCheck"));
-							 $.data(this, "scrollCheck", setTimeout(function() {
-								 jQuery('#mainmenu li a').removeClass('active');
-								 cur.addClass('active');
-							 }, 250));
-
-						 }
-					 }
-                 }
-             });
-			 
-			 // acc
-			 $('.toggle').click(function(e) {
-				e.preventDefault();
-			  
-				var $this = $(this);
-			  
-				if ($this.next().hasClass('show')) {
-					$this.next().removeClass('show');
-					$this.next().slideUp(350);
-				} else {
-					$this.parent().parent().find('li .inner').removeClass('show');
-					$this.parent().parent().find('li .inner').slideUp(350);
-					$this.next().toggleClass('show');
-					$this.next().slideToggle(350);
-				}
-			});
-
-
-
-         });
+         /* The theme's old handler redid page-wide work on every movement and added another click handler each time.
+          * Only the back-to-top button needs the scroll position; the header stays as it is. */
          $(function() {
-             "use strict";
-             var x = 0;
-             setInterval(function() {
-                 x -= 1;
-                 $('.bg-loop').css('background-position', x + 'px 0');
-             }, 50);
-         })
+             var btn = document.getElementById('back-to-top');
+             if (!btn) return;
+             var queued = false, shown = false;
+             var update = function() {
+                 queued = false;
+                 var on = window.pageYOffset > 500;
+                 if (on) { btn.classList.add('show'); btn.classList.remove('hide'); shown = true; }
+                 else if (shown) { btn.classList.add('hide'); }
+             };
+             window.addEventListener('scroll', function() {
+                 if (!queued) { queued = true; requestAnimationFrame(update); }
+             }, { passive: true });
+             btn.addEventListener('click', function(e) {
+                 e.preventDefault();
+                 window.scrollTo({ top: 0, behavior: 'smooth' });
+             });
+             update();
+         });
 		 
 		$(window).load(function() {
         filter_gallery();
