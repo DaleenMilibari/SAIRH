@@ -7,10 +7,15 @@ How they were made (redo when the app's look changes):
 
 1. Run the app (`SAIRH-App-latest`, `start-app.ps1`, http://localhost:5080).
 2. Open each screen in a 390 x 844 browser at scale 1.5 with Reduced Motion on, once with `localStorage['sairh.arabic']` set (Arabic).
-3. Do not sign in with a real account. Answer `/api/me` with a made-up user (Dr. Pixel Scan, stamps R1 R2 R3 R5 R8 S1 S4, route R3 R9 R14).
-4. Rewrite the visible text in the page before the screenshot (fun data): Program titles ("The Robots Are Coming", "X-rays Faster Than Coffee Cools"...),
-   Account name and email (pixel@example.test), the Assistant chat ("Where is the coffee?"), and blank the three Home countdown digits
-   (`Content/js/phone-demo.js` draws the live ones over the picture).
+3. Do not sign in with a real account. Answer `/api/me` with a made-up user ("Summit Guest", guest@example.com) who has a
+   confirmed free pass and no stamps.
+4. The pictures are public, so they show nothing that is not announced. Before each screenshot, change the page:
+   - Home: replace the booth and sponsor counts with "Booth details will be announced" and blank the three countdown digits
+     (`Content/js/phone-demo.js` draws the live ones over the picture).
+   - Pass: hide the booth progress, the fee and payment card, "Add to Wallet" and the signed-in line.
+   - Map: put "Booths will be announced" in place of the floor plan.
+   - Passport: hide the stamp counts and say that stamps start when the booths are announced.
+   - Account: hide the Sponsors row. Assistant: call the partners topic "Partners and Exhibition".
 5. Save as WebP (about 25-45 KB each).
 
 Hotspot positions in `phone-demo.js` are in app screen units (390 x 844); if the app's header or bottom bar moves, update `rectsFor`.
