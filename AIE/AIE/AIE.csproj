@@ -1205,7 +1205,6 @@
     <Content Include="Content\js\jquery.stellar.min.js" />
     <Content Include="Content\js\jsx1.jsx" />
     <Content Include="Content\js\map.js" />
-    <Content Include="Content\js\maps.api.js" />
     <Content Include="Content\js\owl.carousel.js" />
     <Content Include="Content\js\owl.carousel.min.js" />
     <Content Include="Content\js\particles.js" />
