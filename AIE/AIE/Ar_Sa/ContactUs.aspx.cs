@@ -82,11 +82,6 @@ namespace AIE.Ar_Sa
                 TxtEmail.Text = "";
                 TxtMessage.Text = "";
             }
-
-            }
-
-
-
         }
 
         public bool IsValidEmailAddress(string email)

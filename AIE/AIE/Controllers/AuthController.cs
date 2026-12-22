@@ -55,7 +55,7 @@ namespace AIE.Controllers
                 });
             }
 
-            if (password.Length > AuthService.MaxPasswordLength || password.Contains('\0'))
+            if (password.Length > AuthService.MaxPasswordLength || password.IndexOf('\0') >= 0)
             {
                 return Request.CreateResponse(HttpStatusCode.Unauthorized, new {
                     success = false,
