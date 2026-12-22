@@ -4,7 +4,7 @@
   --sky: #38bdf8; justify-self: center; text-align: center; padding: 34px 0 6px; }
 .pd-stage { position: relative; width: var(--pw); height: var(--ph); margin: 0 auto; perspective: 1500px; perspective-origin: 50% 38%; }
 .pd-stage:hover .pd-float, .pd-stage:hover .pd-ground { animation-play-state: paused; }
-.pd-ground { position: absolute; left: 6%; right: 6%; bottom: -5%; height: 8%; background: radial-gradient(ellipse at center, rgba(0,0,0,.6), rgba(0,0,0,0) 68%); filter: blur(7px); animation: pdShadow 7s ease-in-out infinite; pointer-events: none; }
+.pd-ground { position: absolute; left: 6%; right: 6%; bottom: -5%; height: 8%; background: radial-gradient(ellipse at center, rgba(0,0,0,.55), rgba(0,0,0,.28) 38%, rgba(0,0,0,0) 72%); animation: pdShadow 7s ease-in-out infinite; pointer-events: none; }
 .pd-float { position: absolute; inset: 0; transform-style: preserve-3d; animation: pdFloat 7s ease-in-out infinite; }
 .pd-body { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(var(--ry, -16deg)) rotateX(var(--rx, 4deg)); }
 /* The empty 3D boxes must not take the click: only the glass and what is on it do. */
@@ -21,7 +21,7 @@
   box-shadow: inset 0 0 0 calc(var(--pw) * .0065) #9aa9ca, inset 0 0 0 calc(var(--pw) * .0225) #060912, 0 0 0 1px rgba(255,255,255,.05); }
 .pd-screen { position: absolute; left: 3.349%; right: 3.349%; top: 1.606%; bottom: 1.606%; border-radius: calc(var(--pw) * .125); overflow: hidden; container-type: inline-size; background: #050a18; }
 .pd-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; pointer-events: none; }
-.pd-glare { position: absolute; inset: 0; border-radius: var(--rad); pointer-events: none; mix-blend-mode: screen;
+.pd-glare { position: absolute; inset: 0; border-radius: var(--rad); pointer-events: none;
   background: linear-gradient(112deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.12) 44%, rgba(255,255,255,0) 58%) calc(var(--gx, 50) * 1%) 0 / 260% 100% no-repeat,
               radial-gradient(120% 55% at 0% 0%, rgba(255,255,255,.08), rgba(255,255,255,0) 55%); }
 
@@ -33,9 +33,12 @@ html[dir="rtl"] .pd[data-plang="ar"] .pd-count b, .pd[data-plang="ar"] .pd-count
 .pd-hit { position: absolute; display: block; margin: 0; padding: 0; border: 0; background: transparent; border-radius: 9cqw; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .pd-hit:hover { background: rgba(255,255,255,.07); }
 .pd-hit:focus-visible { outline: 2px solid #fff; outline-offset: -3px; background: rgba(56,189,248,.2); }
-.pd-ring { position: absolute; left: 1.5%; right: 1.5%; bottom: .6%; height: 7.6%; border-radius: 7cqw; border: 2px solid rgba(56,189,248,.85); pointer-events: none; animation: pdRing 2.4s ease-out infinite; }
+.pd-ring { position: absolute; left: 1.5%; right: 1.5%; bottom: .6%; height: 7.6%; border-radius: 7cqw; border: 2px solid rgba(56,189,248,.85); pointer-events: none; animation: pdRing 2.4s ease-out 4; opacity: 0; }
 @keyframes pdRing { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.05, 1.22); opacity: 0; } }
 .pd.used .pd-ring { display: none; }
+
+/* nothing moves while the phone is off the screen, or under a scrolling finger */
+.pd.rest .pd-float, .pd.rest .pd-ground, .pd.rest .pd-ring { animation-play-state: paused; }
 
 .pd-note { position: absolute; z-index: 6; left: 3.2cqw; right: 3.2cqw; top: 3.4cqw; display: flex; align-items: center; gap: 3cqw; padding: 3cqw 3.6cqw; border-radius: 6.5cqw; text-align: start; isolation: isolate; overflow: hidden;
   background: linear-gradient(135deg, #2f6bff 0%, #1d3fb8 38%, #0b1b5c 100%); border: 1px solid rgba(255,255,255,.28);

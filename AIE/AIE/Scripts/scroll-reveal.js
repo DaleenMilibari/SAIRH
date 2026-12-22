@@ -109,7 +109,7 @@
               if (cardIdx >= 0) {
                 var colsPerRow = window.innerWidth > 991 ? 3 : (window.innerWidth > 640 ? 2 : 1);
                 var colInRow = cardIdx % colsPerRow;
-                target.style.transitionDelay = (colInRow * 0.16) + 's';
+                target.style.transitionDelay = (colInRow * 0.05) + 's';
               }
             } else {
               // General sibling stagger for card decks / grids
@@ -117,7 +117,7 @@
               var idx = Array.prototype.indexOf.call(siblings, target);
               if (idx > 0) {
                 var colIdx = idx % 4;
-                target.style.transitionDelay = (colIdx * 0.16) + 's';
+                target.style.transitionDelay = (colIdx * 0.05) + 's';
               }
             }
           }
@@ -140,8 +140,11 @@
         // Element is already scrolled past above viewport
         el.classList.add('is-revealed');
       } else if (rect.top < vh - 40 && rect.bottom > 0) {
-        // Element is currently visible in viewport on initial load
+        // On the first screen: shown at once, so a new page never starts blank
+        el.style.transition = 'none';
         el.classList.add('is-revealed');
+        void el.offsetWidth;
+        el.style.transition = '';
       } else {
         // Element is below viewport: observe for scroll reveal
         observer.observe(el);

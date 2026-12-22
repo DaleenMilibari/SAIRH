@@ -1,7 +1,7 @@
 <%@ Page Title="إدارة الملتقى (مشرف) | ملتقى الذكاء الاصطناعي في الأشعة 2026" Language="C#" MasterPageFile="~/Ar_Sa/PublicAr.Master" AutoEventWireup="true" CodeBehind="ManageSummit.aspx.cs" Inherits="AIE.Ar_Sa.Admin.ManageSummit" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link href="<%= ResolveUrl("~/Content/css/admin.css") %>" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/Content/css/admin.css?v=20261223") %>" rel="stylesheet" />
     <meta name="robots" content="noindex, nofollow" />
 </asp:Content>
 

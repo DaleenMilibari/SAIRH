@@ -163,5 +163,5 @@
             </div>
         </div>
     </section>
-    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20270207") %>" defer></script>
+    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20261223") %>" defer></script>
 </asp:Content>

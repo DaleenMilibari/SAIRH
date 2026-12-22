@@ -14,6 +14,7 @@
   var conn = navigator.connection || {};
   var weak = !!(conn.saveData || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2));
   var plang = pd.getAttribute('data-lang') === 'ar' ? 'ar' : 'en';
+  var lite = window.matchMedia('(pointer: coarse), (max-width: 991px)').matches; /* phones and tablets: cheaper drawing */
   var cur = 'home', lastTab = 'home', busy = false, cache = {};
 
   var TABS = ['home', 'program', 'pass', 'map', 'passport'];
@@ -77,7 +78,8 @@
     cache[k] = new Promise(function (res) {
       var im = new Image();
       im.className = 'pd-img'; im.width = 585; im.height = 1266; im.decoding = 'async'; im.alt = ''; im.draggable = false;
-      im.onload = function () { res(im); };
+      /* decoded before it slides in, so the first tap does not stutter */
+      im.onload = function () { if (im.decode) im.decode().then(function () { res(im); }, function () { res(im); }); else res(im); };
       im.onerror = function () { delete cache[k]; res(null); };
       im.src = base + k + '.webp';
     });
@@ -178,8 +180,8 @@
   /* 3D body: the pose follows the pointer or finger, eased */
   var BASE = rtl ? 16 : -16, ry = BASE, rx = 4, tY = BASE, tX = 4, tRaf = 0, tLast = 0;
   function pose() {
-    body.style.setProperty('--ry', ry.toFixed(2) + 'deg'); body.style.setProperty('--rx', rx.toFixed(2) + 'deg');
-    pd.style.setProperty('--gx', (50 + (ry - BASE) * 2.2).toFixed(1));
+    body.style.transform = 'rotateY(' + ry.toFixed(2) + 'deg) rotateX(' + rx.toFixed(2) + 'deg)';
+    if (!lite) pd.style.setProperty('--gx', (50 + (ry - BASE) * 2.2).toFixed(1));
   }
   function loop(now) {
     tRaf = 0;
@@ -200,18 +202,33 @@
   if (hero) {
     hero.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse' || e.pointerType === 'pen') aimAt(e.clientX, e.clientY); }, { passive: true });
     hero.addEventListener('pointerleave', rest, { passive: true });
-    hero.addEventListener('touchstart', function (e) { var t = e.touches[0]; if (t) aimAt(t.clientX, t.clientY); }, { passive: true });
-    hero.addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) aimAt(t.clientX, t.clientY); }, { passive: true });
-    hero.addEventListener('touchend', function () { setTimeout(rest, 900); }, { passive: true });
-    hero.addEventListener('touchcancel', function () { setTimeout(rest, 900); }, { passive: true });
+    /* a finger: the phone turns toward a tap, not while the page is being scrolled */
+    var downX = 0, downY = 0;
+    hero.addEventListener('touchstart', function (e) { var t = e.touches[0]; if (t) { downX = t.clientX; downY = t.clientY; } }, { passive: true });
+    hero.addEventListener('touchend', function (e) {
+      var t = e.changedTouches[0];
+      if (!t || Math.abs(t.clientX - downX) + Math.abs(t.clientY - downY) > 12) return;
+      aimAt(t.clientX, t.clientY); setTimeout(rest, 900);
+    }, { passive: true });
   }
 
   /* build the rim (the phone's thickness) and buttons */
   var ins = front, i, s;
-  for (i = 11; i >= 1; i--) { s = document.createElement('span'); s.className = 'pd-rim' + (i === 11 ? ' back' : ''); s.style.setProperty('--i', i + 1 > 12 ? 12 : i + 1); body.insertBefore(s, ins); }
+  for (i = 11; i >= 1; i -= lite ? 3 : 1) { s = document.createElement('span'); s.className = 'pd-rim' + (i === 11 ? ' back' : ''); s.style.setProperty('--i', i + 1 > 12 ? 12 : i + 1); body.insertBefore(s, ins); }
   [['left', '16%', '5%'], ['left', '24%', '9%'], ['right', '25%', '12%']].forEach(function (k) {
     s = document.createElement('span'); s.className = 'pd-key'; s.style[k[0]] = 'calc(var(--pw) * -.0075)'; s.style.top = k[1]; s.style.height = k[2]; body.insertBefore(s, ins);
   });
+
+  /* rest the float when the phone is off the screen or the page is moving under a finger */
+  var away = false, scrolling = 0;
+  function still() { pd.classList.toggle('rest', away || !!scrolling || document.hidden); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { away = !en[en.length - 1].isIntersecting; still(); }).observe(pd);
+  if (lite) window.addEventListener('scroll', function () {
+    var first = !scrolling;
+    clearTimeout(scrolling); scrolling = setTimeout(function () { scrolling = 0; still(); }, 180);
+    if (first) still();
+  }, { passive: true });
+  document.addEventListener('visibilitychange', still);
 
   /* start */
   pd.setAttribute('data-plang', plang);

@@ -6,29 +6,29 @@
     <title>Saudi AI Summit in Radiology and Health Innovation (SAIRH)</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta name="theme-color" content="#0a1433" />
-    <script src="<%= ResolveUrl("~/Content/js/theme-init.js?v=20261222") %>"></script>
-    <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/Admin/*"}},{"not":{"selector_matches":"[target=_blank], [href^='#']"}}]},"eagerness":"moderate"}]}</script>
-    <script src="<%= ResolveUrl("~/Content/js/instant-nav.js") %>" defer></script>
+    <script src="<%= ResolveUrl("~/Content/js/theme-init.js?v=20261223") %>"></script>
+    <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/Admin/*"}},{"not":{"selector_matches":"[target=_blank], [href^='#']"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"selector_matches":"#mainmenu a[href]:not([target=_blank])"},"eagerness":"eager"}]}</script>
+    <script src="<%= ResolveUrl("~/Content/js/instant-nav.js?v=20261223") %>" defer></script>
     <meta content="Saudi AI Summit in Radiology and Health Innovation" name="description" />
     <meta content="SAIRH, AI, Radiology, Health Innovation, Saudi Arabia, 2027" name="keywords" />
     <meta content="SAIRH" name="author" />
 
     <!-- Core Stylesheets -->
-    <link id="bootstrap" href="<%= ResolveUrl("~/Content/css/bootstrap.min.css") %>" rel="stylesheet" type="text/css" />
-    <link id="bootstrapgrid" href="<%= ResolveUrl("~/Content/css/bootstrap-grid.min.css") %>" rel="stylesheet" type="text/css" />
-    <link id="bootstrapreboot" href="<%= ResolveUrl("~/Content/css/bootstrap-reboot.min.css") %>" rel="stylesheet" type="text/css" />
+    <link id="bootstrap" href="<%= ResolveUrl("~/Content/css/bootstrap.min.css?v=20261223") %>" rel="stylesheet" type="text/css" />
+    <link id="bootstrapgrid" href="<%= ResolveUrl("~/Content/css/bootstrap-grid.min.css?v=20261223") %>" rel="stylesheet" type="text/css" />
+    <link id="bootstrapreboot" href="<%= ResolveUrl("~/Content/css/bootstrap-reboot.min.css?v=20261223") %>" rel="stylesheet" type="text/css" />
     <link rel="preload" href="<%= ResolveUrl("~/Content/fonts/Cairo-SAIRH.woff2") %>" as="font" type="font/woff2" crossorigin />
-    <link href="<%= ResolveUrl("~/Content/css/bootstrap-icons-sairh.css?v=20270202") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/sairh-tokens.css?v=20261222") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/style.css?v=20261222") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/live-dashboard.css?v=20261222") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/liquid-glass-theme.css?v=20261222") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/chat.css?v=20261222") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/sairh-light.css?v=20270104") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/pages.css?v=20261222") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/agenda.css?v=20261222") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/page-tops.css?v=20261222") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/shell.css?v=20261222") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/bootstrap-icons-sairh.css?v=20261223") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/sairh-tokens.css?v=20261223") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/style.css?v=20261223") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/live-dashboard.css?v=20261223") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/liquid-glass-theme.css?v=20261223") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/chat.css?v=20261223") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/sairh-light.css?v=20261223") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/pages.css?v=20261223") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/agenda.css?v=20261223") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/page-tops.css?v=20261223") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/shell.css?v=20261223") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/images/favicon-16.png?v=2") %>" rel="icon" type="image/png" sizes="16x16" />
     <link href="<%= ResolveUrl("~/Content/images/favicon-32.png?v=2") %>" rel="icon" type="image/png" sizes="32x32" />
     <link href="<%= ResolveUrl("~/Content/images/favicon-192.png?v=2") %>" rel="icon" type="image/png" sizes="192x192" />
@@ -68,7 +68,7 @@
                             <div class="header-actions">
                                 <!-- Language Switcher -->
                                 <div class="menu-action-lang">
-                                    <asp:LinkButton ID="BtnToAr" runat="server" CssClass="action-pill lang-switcher-pill" OnClick="BtnToAr_Click"><i class="bi bi-globe"></i> <span>العربية</span></asp:LinkButton>
+                                    <asp:HyperLink ID="BtnToAr" runat="server" CssClass="action-pill lang-switcher-pill" NavigateUrl="~/Ar_Sa/"><i class="bi bi-globe"></i> <span>العربية</span></asp:HyperLink>
                                 </div>
                                 <div class="sx-theme-sw" role="group" aria-label="Colour theme">
                                     <button type="button" data-mode="light" aria-pressed="false" aria-label="Light"><i class="bi bi-sun" aria-hidden="true"></i></button>
@@ -203,22 +203,22 @@
         </div>
 
         <!-- Core JavaScript Files -->
-        <script src="<%= ResolveUrl("~/Content/js/jquery.min.js") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/popper.min.js") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/bootstrap.min.js") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/easing.js") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/compat-stubs.js") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/validation.js") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/enquire.min.js") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/jquery.plugin.js") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/jquery.countTo.js") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/jquery.countdown.js") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/designesia.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/jquery.min.js?v=20261223") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/popper.min.js?v=20261223") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/bootstrap.min.js?v=20261223") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/easing.js?v=20261223") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/compat-stubs.js?v=20261223") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/validation.js?v=20261223") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/enquire.min.js?v=20261223") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/jquery.plugin.js?v=20261223") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/jquery.countTo.js?v=20261223") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/jquery.countdown.js?v=20261223") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/designesia.js?v=20261223") %>"></script>
 
         <script>
             $(function () {
                 if ($('.typed-strings').length && $(".typed").length) {
-                    $.getScript('<%= ResolveUrl("~/Content/js/typed.js") %>', function () {
+                    $.getScript('<%= ResolveUrl("~/Content/js/typed.js?v=20261223") %>', function () {
                         $(".typed").typed({
                             stringsElement: $('.typed-strings'),
                             typeSpeed: 100,
@@ -233,9 +233,9 @@
         </script>
 
         <!-- Live Dashboard & Scroll Reveal Scripts -->
-        <script src="<%= ResolveUrl("~/Scripts/dashboard.js") %>"></script>
-        <script src="<%= ResolveUrl("~/Scripts/scroll-reveal.js?v=20261005_scroll_all_v7") %>"></script>
-        <script src="<%= ResolveUrl("~/Scripts/hero-slider.js?v=20270207") %>"></script>
+        <script src="<%= ResolveUrl("~/Scripts/dashboard.js?v=20261223") %>"></script>
+        <script src="<%= ResolveUrl("~/Scripts/scroll-reveal.js?v=20261223") %>"></script>
+        <script src="<%= ResolveUrl("~/Scripts/hero-slider.js?v=20261223") %>"></script>
 
         <!-- SAIRH AI Chatbot Interactive Floating Action Button & Window -->
         <div id="sairh-chat-fab-container" class="sairh-chat-fab-wrap">
@@ -283,7 +283,7 @@
             </div>
         </div>
 
-        <script src="<%= ResolveUrl("~/Scripts/chat.js?v=20270207") %>"></script>
+        <script src="<%= ResolveUrl("~/Scripts/chat.js?v=20261223") %>"></script>
     </form>
 </body>
 </html>

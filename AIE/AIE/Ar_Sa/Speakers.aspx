@@ -304,7 +304,7 @@
     </div>
 
     <!-- Interactive Scripts -->
-    <script src="<%= ResolveUrl("~/Scripts/speakers.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/speakers.js?v=20261223") %>"></script>
     <script>
         (function() {
             var isDb = <%= IsLoadedFromDatabase ? "true" : "false" %>;
@@ -316,5 +316,5 @@
             }
         })();
     </script>
-    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20270207") %>" defer data-speakers="<%= ResolveUrl("~/Content/data/speakers.json?v=20261221") %>"></script>
+    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20261223") %>" defer data-speakers="<%= ResolveUrl("~/Content/data/speakers.json?v=20261221") %>"></script>
 </asp:Content>

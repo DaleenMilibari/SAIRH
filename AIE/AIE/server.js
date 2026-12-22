@@ -1365,6 +1365,14 @@ async function parseAspx(aspxPath, relativeUrl, options = {}) {
     return `<a href="${pb}" id="${id}" class="${cls}">${body}</a>`;
   });
 
+  // The language button is an asp:HyperLink
+  rendered = rendered.replace(/<asp:HyperLink([^>]*)>([\s\S]*?)<\/asp:HyperLink>/gi, (m, attrs, body) => {
+    const id = (attrs.match(/ID=["']([^"']+)["']/i) || [])[1] || '';
+    const cls = (attrs.match(/CssClass=["']([^"']+)["']/i) || [])[1] || '';
+    const url = ((attrs.match(/NavigateUrl=["']([^"']+)["']/i) || [])[1] || '#').replace('~/', '/');
+    return `<a href="${url}" id="${id}" class="${cls}">${body}</a>`;
+  });
+
   // Handle Error/Success Alert Banners & Profile Tabs
   const isProfilePage = aspxPath.toLowerCase().includes('profile');
   const activeTab = options.activeTab || (relativeUrl.toLowerCase().includes('tab=password') ? 'password' : 'profile');

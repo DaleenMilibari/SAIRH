@@ -11,7 +11,8 @@
   function isLight() { return root.getAttribute('data-theme') === 'light' ? 1 : 0; }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var rtl = document.documentElement.dir === 'rtl';
-  var T0 = 14, SCALE = 0.6, FPS = 30;
+  var coarse = window.matchMedia('(pointer: coarse)').matches;
+  var T0 = 14, SCALE = coarse ? 0.45 : 0.6, FPS = coarse ? 20 : 30; /* phones: the light drifts slowly, fewer redraws are enough */
   var target = [0, 0, 0], boost = [0, 0, 0], ptr = [0.78, 0.57], ptrT = [0.78, 0.57], fol = 0, folT = 0, leaveT = 0;
   var gl = null, prog = null, loc = {}, w = 0, h = 0, t = T0, last = 0, running = false, raf = 0, seen = true;
 
@@ -125,6 +126,14 @@
     if ('ResizeObserver' in window) new ResizeObserver(function () { size(); draw(); }).observe(hero);
     new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; seen ? start() : stop(); }).observe(hero);
     document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    /* on phones and tablets the light holds its picture while the page is scrolled, so the scrolling has the whole frame */
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      var moving = 0;
+      window.addEventListener('scroll', function () {
+        if (!moving) stop();
+        clearTimeout(moving); moving = setTimeout(function () { moving = 0; if (!reduce) start(); }, 180);
+      }, { passive: true });
+    }
     if (!reduce) start();
   }
 

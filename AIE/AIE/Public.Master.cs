@@ -13,6 +13,7 @@ namespace AIE
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            BtnToAr.NavigateUrl = OtherLanguagePage();
             if (!IsPostBack)
             {
                 linkHome.HRef = ResolveUrl("~/Default.aspx");
@@ -35,51 +36,15 @@ namespace AIE
             }
         }
 
-        private void GetAbsolutePath()
+        /// <summary>The same page in Arabic. A plain link: one request instead of a form post and a redirect.</summary>
+        private string OtherLanguagePage()
         {
-            string absolutepath = HttpContext.Current.Request.Url.AbsolutePath;
-            Page.Header.Title = "";
-
-            if (absolutepath.Contains("default"))
+            string path = Request.Url.AbsolutePath;
+            foreach (string page in new[] { "Sponsors", "Speakers", "Schedules", "ContactUs", "Ceremony", "Publication" })
             {
-
-                Response.Redirect("~/Ar_Sa/");
+                if (path.IndexOf(page, StringComparison.OrdinalIgnoreCase) >= 0) return "~/Ar_Sa/" + page;
             }
-            else if (absolutepath.Contains("Sponsors"))
-            {
-                Response.Redirect("~/Ar_Sa/Sponsors");
-            }
-
-            else if (absolutepath.Contains("Speakers") || absolutepath.Contains("Judges"))
-            {
-                Response.Redirect("~/Ar_Sa/Speakers");
-            }
-
-            else if (absolutepath.Contains("Winners"))
-            {
-                Response.Redirect("~/Ar_Sa/Winners");
-            }
-            else if (absolutepath.Contains("Schedules"))
-            {
-                Response.Redirect("~/Ar_Sa/Schedules");
-            }
-            else if (absolutepath.Contains("ContactUs"))
-            {
-                Response.Redirect("~/Ar_Sa/ContactUs");
-            }
-            else if (absolutepath.Contains("Ceremony"))
-            {
-                Response.Redirect("~/Ar_Sa/Ceremony");
-            }
-            else if (absolutepath.Contains("Publication"))
-            {
-                Response.Redirect("~/Ar_Sa/Publication");
-            }
-        }
-
-        protected void BtnToAr_Click(object sender, EventArgs e)
-        {
-            GetAbsolutePath();
+            return "~/Ar_Sa/";
         }
     }
 }

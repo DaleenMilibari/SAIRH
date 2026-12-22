@@ -1,7 +1,7 @@
 <%@ Page Title="Summit Management (Admin) | SAIRH 2027" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="ManageSummit.aspx.cs" Inherits="AIE.Admin.ManageSummit" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link href="<%= ResolveUrl("~/Content/css/admin.css") %>" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/Content/css/admin.css?v=20261223") %>" rel="stylesheet" />
     <meta name="robots" content="noindex, nofollow" />
 </asp:Content>
 
