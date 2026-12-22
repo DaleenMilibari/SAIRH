@@ -39,7 +39,7 @@ namespace AIE.Controllers
                 var data = JToken.Parse(json);
                 return Ok(data);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return InternalServerError();
             }
@@ -196,9 +196,11 @@ namespace AIE.Controllers
         private string BuildSystemPrompt()
         {
             var sb = new StringBuilder();
-            sb.AppendLine("You are the AI assistant for SAIRH (the Saudi 1st AI Summit in Radiology & Health Innovation, 2027).");
+            sb.AppendLine("You are the assistant on the website of SAIRH 2027, the Saudi AI Summit in Radiology and Health Innovation, 28-29 March 2027.");
             sb.AppendLine("Answer concisely and professionally. Use ONLY the summit information below.");
             sb.AppendLine("If the answer is not covered by it, say you do not have that information and suggest contacting the summit organizers. Do not invent dates, names, prices or links.");
+            sb.AppendLine("Partners, sponsors and exhibitors have not been announced. Never name any organization or company as a partner, sponsor, exhibitor or participant, even if asked whether a particular one is taking part.");
+            sb.AppendLine("Do not give medical advice, and do not ask for personal or health information.");
             sb.AppendLine("Always reply in the same language as the user's question (Arabic or English).");
             sb.AppendLine();
             sb.AppendLine("SUMMIT INFORMATION:");

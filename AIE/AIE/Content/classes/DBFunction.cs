@@ -47,10 +47,10 @@ namespace DBFunction
             set { }
         }
 
-        public static DataView ContactUsInsert(string FullName, string Email, string Mobile, string Message)
+        public static DataView ContactUsInsert(string FullName, string Email, string Mobile, string Message, bool NewsOptIn)
         {
             DBFun.dbFunctions dbFun = new DBFun.dbFunctions(_connString);
-            dbFun.ExecSelectProc("ContactUsInsert", FullName + "#~~#" + Email + "#~~#" + Mobile + "#~~#" + Message);
+            dbFun.ExecSelectProc("ContactUsInsert", FullName + "#~~#" + Email + "#~~#" + Mobile + "#~~#" + Message + "#~~#" + (NewsOptIn ? "1" : "0"));
             if (dbFun.blnError)
             {
                 BlnError = true;

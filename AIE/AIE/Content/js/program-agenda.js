@@ -27,9 +27,9 @@
     failed: ['The program could not be loaded. Refresh the page and try again.', 'تعذّر تحميل البرنامج. حدّث الصفحة وحاول مرة أخرى.']
   };
   var TRACKS = {
-    A: ['AI & RadBix', 'الذكاء الاصطناعي وRadBix'],
-    B: ['Clinical Radiology', 'الأشعة السريرية المتقدمة'],
-    C: ['Education & Quality', 'التعليم والجودة والبحث']
+    A: ['Digital', 'الرقمي'],
+    B: ['Clinical radiology', 'الأشعة السريرية'],
+    C: ['Health innovation', 'الابتكار الصحي']
   };
   var ICON = { registration: 'person-badge', break: 'cup-hot', networking: 'people', tour: 'compass', ceremony: 'trophy', closing: 'trophy', showcase: 'display', tracks: 'mic-fill' };
   function w(k, n) { var v = W[k][L]; return n === undefined ? v : v.replace('#', n); }

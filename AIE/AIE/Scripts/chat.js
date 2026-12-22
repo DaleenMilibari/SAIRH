@@ -11,6 +11,8 @@
             title: 'SAIRH AI Assistant',
             status: 'Online • 2027 Summit Guide',
             placeholder: 'Ask about sessions, venue, registration...',
+            note: 'Don’t share personal or health details.',
+            noteLink: 'Privacy notice',
             send: 'Send',
             toggle: 'العربية',
             fabText: 'Ask AI Assistant',
@@ -29,6 +31,8 @@
             title: 'مساعد SAIRH الذكي',
             status: 'متصل • دليل القمة 2027',
             placeholder: 'اسأل عن الجلسات، المقر، التسجيل...',
+            note: 'لا تشارك بيانات شخصية أو صحية.',
+            noteLink: 'إشعار الخصوصية',
             send: 'إرسال',
             toggle: 'English',
             fabText: 'اسأل المساعد الذكي',
@@ -216,6 +220,12 @@
         if (chatStatus) chatStatus.textContent = t.status;
         if (chatBannerText) chatBannerText.textContent = t.banner;
         if (userInput) userInput.placeholder = t.placeholder;
+        const note = $('chat-note'), noteLink = $('chat-note-link');
+        if (note) note.textContent = t.note;
+        if (noteLink) {
+            noteLink.textContent = t.noteLink;
+            noteLink.href = noteLink.getAttribute('data-' + currentLang) || noteLink.href;
+        }
     }
 
     function toggleLanguage() {

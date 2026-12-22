@@ -1,14 +1,14 @@
 <%@ Page Title="Saudi AI Summit in Radiology and Health Innovation" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="AIE.Default" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link href="<%= ResolveUrl("~/Content/css/hero-glass.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/phone-demo.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <script src="<%= ResolveUrl("~/Content/js/hero-glass.js?v=20261223") %>" defer></script>
-    <script src="<%= ResolveUrl("~/Content/js/phone-demo.js?v=20261223") %>" defer></script>
-    <link href="<%= ResolveUrl("~/Content/css/hub.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <script src="<%= ResolveUrl("~/Content/js/hub.js?v=20261223") %>" defer></script>
-    <link href="<%= ResolveUrl("~/Content/css/home-sections.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <script src="<%= ResolveUrl("~/Content/js/home-sections.js?v=20261223") %>" defer></script>
+    <link href="<%= ResolveUrl("~/Content/css/hero-glass.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/phone-demo.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <script src="<%= ResolveUrl("~/Content/js/hero-glass.js?v=20261225") %>" defer></script>
+    <script src="<%= ResolveUrl("~/Content/js/phone-demo.js?v=20261225") %>" defer></script>
+    <link href="<%= ResolveUrl("~/Content/css/hub.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <script src="<%= ResolveUrl("~/Content/js/hub.js?v=20261225") %>" defer></script>
+    <link href="<%= ResolveUrl("~/Content/css/home-sections.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <script src="<%= ResolveUrl("~/Content/js/home-sections.js?v=20261225") %>" defer></script>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -23,7 +23,7 @@
                     <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span>Grand Hyatt Alkhobar</span></li>
                 </ul>
                 <div class="gl-cta">
-                    <a href="#qr-section" class="gl-app"><i class="bi bi-phone" aria-hidden="true"></i><span><b>The SAIRH app</b><small>Your pass, program and exhibition stamps</small></span></a>
+                    <a href="#qr-section" class="gl-app"><i class="bi bi-phone" aria-hidden="true"></i><span><b>The SAIRH app</b><small>Your pass, program and Research Passport</small></span></a>
                     <a href="Ceremony" class="gl-link">Program &amp; Tracks</a>
                 </div>
                 <div class="gl-clock" role="timer" aria-label="Countdown to Summit Opening">
@@ -55,16 +55,16 @@
                         </div>
                     </div>
                 </div>
-                <p class="pd-cap">Tap the screen. It is a demo.</p>
+                <p class="pd-cap">A preview of the app. Tap to look around.</p>
                 <p class="pd-sr" role="status" aria-live="polite"></p>
             </div>
         </div>
         <div class="gl-bar">
             <div class="container gl-strip">
                 <ul class="gl-tracks">
-                    <li><a href="Ceremony#tracks-overview" data-light="a"><small>Track A</small><b>Artificial Intelligence, Digital Technology Transformation &amp; RadBix</b></a></li>
+                    <li><a href="Ceremony#tracks-overview" data-light="a"><small>Track A</small><b>Digital Track</b></a></li>
                     <li><a href="Ceremony#tracks-overview" data-light="b"><small>Track B</small><b>Advanced Clinical Radiology</b></a></li>
-                    <li><a href="Ceremony#tracks-overview" data-light="c"><small>Track C</small><b>Education, Quality, Research &amp; Innovation</b></a></li>
+                    <li><a href="Ceremony#tracks-overview" data-light="c"><small>Track C</small><b>Health Innovation Track</b></a></li>
                 </ul>
             </div>
         </div>
@@ -76,19 +76,24 @@
         <div class="container">
             <div class="royal-quote-wrapper">
                                         <div class="royal-portrait-frame">
-                                            <img loading="lazy" decoding="async" src="<%= ResolveUrl("~/Content/images/mbs-portrait.jpg") %>" alt="صاحب السمو الملكي الأمير محمد بن سلمان بن عبدالعزيز آل سعود" class="royal-portrait-img" />
+                                            <img loading="lazy" decoding="async" src="<%= ResolveUrl("~/Content/images/mbs-portrait.jpg") %>" alt="HRH Crown Prince Mohammed bin Salman" class="royal-portrait-img" />
                                         </div>
                                         <div class="royal-content-col">
                                             <div class="royal-quote-box">
                                                 <i class="bi bi-quote royal-quote-icon"></i>
                                                 <blockquote class="royal-quote-text">
-                                                    “I invite you all to work together in a spirit of cooperation to chart the future of Artificial Intelligence in a manner that serves all societies, prioritizes collaboration over competition, and focuses on trusted and responsible applications of AI for the service of humanity.”
+                                                    “I invite you all to work in a spirit of cooperation to shape the future of artificial intelligence in a way that serves all societies, prioritizes collaboration over competition, and focuses on reliable and responsible ways of AI’s uses and applications to serve humanity.”
                                                 </blockquote>
                                             </div>
                                             <div class="royal-attribution">
                                                 <h3 class="royal-author-name">
-                                                    HRH Crown Prince Mohammed bin Salman
+                                                    HRH Crown Prince Mohammed bin Salman bin Abdulaziz Al Saud
                                                 </h3>
+                                                <div class="royal-author-title">
+                                                    <i class="bi bi-patch-check-fill ml-1"></i>
+                                                    <span>Crown Prince and Prime Minister</span>
+                                                </div>
+                                                <p class="royal-source">From His Royal Highness’s address to the Global AI Summit, Riyadh, October 2020</p>
                                             </div>
                                         </div>
                                     </div>
@@ -97,12 +102,12 @@
 
     <!-- Live Summit Session Hub: Content/js/hub.js reads Content/data/agenda.json (built by tools/sync-agenda.mjs) -->
     <section id="dashboard-section" class="hub" aria-labelledby="hubTitle" data-lang="en"
-             data-src="<%= ResolveUrl("~/Content/data/agenda.json?v=20261221") %>"
+             data-src="<%= ResolveUrl("~/Content/data/agenda.json?v=20261225") %>"
              data-photos="<%= ResolveUrl("~/Content/images/speakers/") %>" data-program="Ceremony">
         <div class="container">
             <div class="hub-head">
                 <h2 class="hub-h" id="hubTitle">Live Summit Session Hub</h2>
-                <p class="hub-lead">What is on now in each hall, what comes next, and the whole day at a glance. All times are Riyadh time.</p>
+                <p class="hub-lead">What is on now in each hall, what comes next, and the whole day at a glance. All times are Riyadh time. The program is preliminary and subject to change.</p>
             </div>
             <div class="hub-body"></div>
             <p class="hub-fallback" hidden>The live schedule could not load. <a href="Ceremony">Open the full program</a>.</p>
@@ -153,7 +158,7 @@
                 <div class="dx-copy">
                     <div class="hx-head">
                         <h2 class="hx-h" id="getAppTitle">The SAIRH app</h2>
-                        <p class="hx-lead">Your pass, the program, the exhibition map and the Research Passport, in one app.</p>
+                        <p class="hx-lead">Your pass, the program and the Research Passport, in one app.</p>
                     </div>
                     <p class="dx-soon"><i class="bi bi-phone" aria-hidden="true"></i> Coming soon to the App Store and Google Play</p>
                 </div>

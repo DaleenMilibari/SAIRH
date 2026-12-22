@@ -128,13 +128,13 @@ html[dir="rtl"] .pt-faces span.is-on::after, html[dir="rtl"] .pt-orbit .pt-logo.
 .pt-card .pin { transform-box: fill-box; transform-origin: 50% 100%; }
 .pt-card.is-on .pin { animation: ptPin .7s cubic-bezier(.3, 1.6, .5, 1) 1; }
 @keyframes ptPin { 0% { transform: translateY(0); } 35% { transform: translateY(-14px); } 70% { transform: translateY(0); } 85% { transform: translateY(-4px); } 100% { transform: translateY(0); } }
-.pw-logos li.pt-ping { animation: ptPing 1.4s ease-out 1; }
+.pw-cat.pt-ping { animation: ptPing 1.4s ease-out 1; }
 @keyframes ptPing { 0% { box-shadow: 0 0 0 0 rgba(var(--d-grad-b-rgb, 0, 164, 255), calc(.6 * var(--d-glow, 1))); } 100% { box-shadow: 0 0 0 22px rgba(var(--d-grad-b-rgb, 0, 164, 255), calc(0 * var(--d-glow, 1))); } }
 @media (prefers-reduced-motion: reduce) {
   .pt-art > * { transform: none; transition: none; }
   .pt-faces span.is-on, .pt-leaf.is-on, .pt-leaf + .pt-leaf.is-on, .pt-card.is-on, .pt-orbit .pt-logo.is-on, .pt-orbit .pt-hub.is-on { transform: none; }
   .pt-rings g.is-on { transform: none; }
-  .pt-card.is-on .pin, .pw-logos li.pt-ping { animation: none; }
+  .pt-card.is-on .pin, .pw-cat.pt-ping { animation: none; }
 }
 /* the label, title and text start at one height on every page (nothing is centred on the object's height) */
 #content section.simpler-main-bg.pt-top > .container.pt-wrap { align-items: start; }

@@ -115,7 +115,6 @@ html[dir="rtl"] .hub-prog i { transform-origin: 100% 50%; }
 .hub-plan { margin-block-start: 18px; }
 #content .hub h3.hub-planH { margin: 0 0 14px; font-size: 1.0625rem; font-weight: 800; line-height: 1.3; color: var(--text) !important; }
 #content .hub p.hub-tlNote { margin: 8px 0 0; font-size: .875rem; line-height: 1.5; color: var(--text-2) !important; }
-#content .hub small.hub-soon { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 22px; margin-block-start: 6px; padding: 0 10px; border-radius: 999px; border: 1px dashed var(--line); font-size: .75rem; font-weight: 600; line-height: 1.2; color: var(--text-2) !important; width: fit-content; }
 .hub-blocks { grid-column: 1 / -1; padding: clamp(18px, 2.6vw, 32px); border-radius: 22px; background: var(--glass); border: 1px solid var(--line); }
 .hub-tl { margin: 0; padding: 0; list-style: none; }
 /* one rail from the first circle to the last, coloured by what each row is */

@@ -20,6 +20,13 @@ namespace AIE
         /// <summary>Plain http is sent to https (appSettings "Security:RequireHttps"; this computer is left alone).</summary>
         void Application_BeginRequest(object sender, EventArgs e)
         {
+            // one address for the site: the bare domain goes to www
+            if (string.Equals(Request.Url.Host, "sairh.ruaahealth.sa", StringComparison.OrdinalIgnoreCase))
+            {
+                Response.RedirectPermanent("https://www.sairh.ruaahealth.sa" + Request.RawUrl, false);
+                CompleteRequest();
+                return;
+            }
             if (!string.Equals(ConfigurationManager.AppSettings["Security:RequireHttps"], "true", StringComparison.OrdinalIgnoreCase)) return;
             if (Request.IsSecureConnection || Request.IsLocal) return;
             if (string.Equals(Request.Headers["X-Forwarded-Proto"], "https", StringComparison.OrdinalIgnoreCase)) return; // TLS ends at a proxy

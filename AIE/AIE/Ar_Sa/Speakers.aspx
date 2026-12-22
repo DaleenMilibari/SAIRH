@@ -123,9 +123,9 @@
     <section class="py-5 simpler-main-bg pt-top" aria-label="ترويسة المتحدثين">
         <div class="container pt-wrap">
             <div class="pt-text">
-                <span class="pt-label"><i class="bi bi-people" aria-hidden="true"></i> نخبة من الخبراء والاستشاريين وقادة الابتكار</span>
+                <span class="pt-label"><i class="bi bi-people" aria-hidden="true"></i> ثلاثة مسارات على مدى يومين</span>
                 <h1 class="text-white">المتحدثون في القمة</h1>
-                <p class="text-secondary">تضم القمة السعودية للذكاء الاصطناعي في الأشعة والابتكار الصحي نخبة متميزة من أعضاء هيئة التدريس وقادة الصناعة واستشاريي الأشعة لتقديم محاضرات علمية متخصصة عبر المسارات الثلاثة.</p>
+                <p class="text-secondary">تعرّف على المتحدثين في مسارات القمة الثلاثة، من أطباء الأشعة وباحثي الذكاء الاصطناعي والمبتكرين في المجال الصحي. البرنامج مبدئي وقابل للتعديل.</p>
             </div>
             <div class="pt-art pt-faces" aria-hidden="true"><span data-t="A" style="--i:0"><img src="<%= ResolveUrl("~/Content/images/speakers/Fadwa-AlBawardi-Photo.jpg") %>" alt="" width="96" height="96" /></span><span data-t="B" style="--i:1"><img src="<%= ResolveUrl("~/Content/images/speakers/Abdulaziz-Almulhim-Photo.png") %>" alt="" width="96" height="96" /></span><span data-t="C" style="--i:2"><img src="<%= ResolveUrl("~/Content/images/speakers/Amal-Alsalamah-Photo.jpeg") %>" alt="" width="96" height="96" /></span><span data-t="C" style="--i:3"><img src="<%= ResolveUrl("~/Content/images/speakers/Mark-McEntee-Photo.jpeg") %>" alt="" width="96" height="96" /></span><span data-t="A" style="--i:4"><img src="<%= ResolveUrl("~/Content/images/speakers/Amna-Kashgari-Photo.jpg") %>" alt="" width="96" height="96" /></span><span data-t="B" style="--i:5"><img src="<%= ResolveUrl("~/Content/images/speakers/Hussain-Alarfaj-Photo.jpg") %>" alt="" width="96" height="96" /></span><span data-t="C" style="--i:6"><img src="<%= ResolveUrl("~/Content/images/speakers/Rasha-Alafaleg-Photo.jpeg") %>" alt="" width="96" height="96" /></span></div>
         </div>
@@ -150,13 +150,13 @@
                         <span class="sf-name"><i class="sf-dot" aria-hidden="true"></i><b>جميع المسارات</b></span><small>يوما القمة</small><span class="tab-count">21</span>
                     </button>
                     <button type="button" class="track-tab-btn" data-track="track-a">
-                        <span class="sf-name"><i class="sf-dot" aria-hidden="true"></i><b>المسار A</b></span><small>الذكاء الاصطناعي والتحول الرقمي</small><span class="tab-count">7</span>
+                        <span class="sf-name"><i class="sf-dot" aria-hidden="true"></i><b>المسار أ</b></span><small>الرقمي</small><span class="tab-count">7</span>
                     </button>
                     <button type="button" class="track-tab-btn" data-track="track-b">
-                        <span class="sf-name"><i class="sf-dot" aria-hidden="true"></i><b>المسار B</b></span><small>الأشعة السريرية المتقدمة</small><span class="tab-count">8</span>
+                        <span class="sf-name"><i class="sf-dot" aria-hidden="true"></i><b>المسار ب</b></span><small>الأشعة السريرية</small><span class="tab-count">8</span>
                     </button>
                     <button type="button" class="track-tab-btn" data-track="track-c">
-                        <span class="sf-name"><i class="sf-dot" aria-hidden="true"></i><b>المسار C</b></span><small>الابتكار الصحي</small><span class="tab-count">6</span>
+                        <span class="sf-name"><i class="sf-dot" aria-hidden="true"></i><b>المسار ج</b></span><small>الابتكار الصحي</small><span class="tab-count">6</span>
                     </button>
                 </div>
 
@@ -304,6 +304,6 @@
     </div>
 
     <!-- Interactive Scripts -->
-    <script src="<%= ResolveUrl("~/Scripts/speakers.js?v=20261223") %>"></script>
-    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20261223") %>" defer data-speakers="<%= ResolveUrl("~/Content/data/speakers.json?v=20261221") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/speakers.js?v=20261225") %>"></script>
+    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20261225") %>" defer data-speakers="<%= ResolveUrl("~/Content/data/speakers.json?v=20261225") %>"></script>
 </asp:Content>

@@ -770,7 +770,7 @@
                  tp.find(".bg-overlay").css("width", pic_w);
                  tp.find(".bg-overlay").css("height", pic_h);
              }).each(function() {
-                 if (this.complete) $(this).load();
+                 if (this.complete) $(this).trigger('load');
              });
          });
      }
@@ -993,7 +993,7 @@
                  tpp.find(".team-desc").css("height", h);
                  tpp.find(".team-desc").css("top", h);
              }).each(function() {
-                 if (this.complete) $(this).load();
+                 if (this.complete) $(this).trigger('load');
              });
          });
          jQuery(".de-team-list").on("mouseenter", function() {
@@ -1026,7 +1026,7 @@
                  //nh = (h.substring(0, h.length - 2)/2)-48;
                  jQuery(this).parent().css("height", h);
              }).each(function() {
-                 if (this.complete) $(this).load();
+                 if (this.complete) $(this).trigger('load');
              });
          });
          // --------------------------------------------------
@@ -1407,7 +1407,7 @@
              update();
          });
 		 
-		$(window).load(function() {
+		$(window).on('load', function() {
         filter_gallery();
         load_owl();
 		new WOW().init();

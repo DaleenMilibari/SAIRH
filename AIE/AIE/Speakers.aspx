@@ -122,9 +122,9 @@
     <section class="py-5 simpler-main-bg pt-top" aria-label="Speakers Header">
         <div class="container pt-wrap">
             <div class="pt-text">
-                <span class="pt-label"><i class="bi bi-people" aria-hidden="true"></i> World-Class Faculty &amp; Industry Leaders</span>
+                <span class="pt-label"><i class="bi bi-people" aria-hidden="true"></i> Three tracks over two days</span>
                 <h1 class="text-white">Summit Speakers</h1>
-                <p class="text-secondary">Meet the leading clinical radiologists, artificial intelligence pioneers, and healthcare innovators delivering keynotes and scientific presentations across our three summit tracks.</p>
+                <p class="text-secondary">Meet the radiologists, AI researchers and healthcare innovators speaking across the three summit tracks. The program is preliminary and subject to change.</p>
             </div>
             <div class="pt-art pt-faces" aria-hidden="true"><span data-t="A" style="--i:0"><img src="<%= ResolveUrl("~/Content/images/speakers/Fadwa-AlBawardi-Photo.jpg") %>" alt="" width="96" height="96" /></span><span data-t="B" style="--i:1"><img src="<%= ResolveUrl("~/Content/images/speakers/Abdulaziz-Almulhim-Photo.png") %>" alt="" width="96" height="96" /></span><span data-t="C" style="--i:2"><img src="<%= ResolveUrl("~/Content/images/speakers/Amal-Alsalamah-Photo.jpeg") %>" alt="" width="96" height="96" /></span><span data-t="C" style="--i:3"><img src="<%= ResolveUrl("~/Content/images/speakers/Mark-McEntee-Photo.jpeg") %>" alt="" width="96" height="96" /></span><span data-t="A" style="--i:4"><img src="<%= ResolveUrl("~/Content/images/speakers/Amna-Kashgari-Photo.jpg") %>" alt="" width="96" height="96" /></span><span data-t="B" style="--i:5"><img src="<%= ResolveUrl("~/Content/images/speakers/Hussain-Alarfaj-Photo.jpg") %>" alt="" width="96" height="96" /></span><span data-t="C" style="--i:6"><img src="<%= ResolveUrl("~/Content/images/speakers/Rasha-Alafaleg-Photo.jpeg") %>" alt="" width="96" height="96" /></span></div>
         </div>
@@ -149,13 +149,13 @@
                         <span class="sf-name"><i class="sf-dot" aria-hidden="true"></i><b>All tracks</b></span><small>Both days</small><span class="tab-count">21</span>
                     </button>
                     <button type="button" class="track-tab-btn" data-track="track-a">
-                        <span class="sf-name"><i class="sf-dot" aria-hidden="true"></i><b>Track A</b></span><small>AI &amp; Transformation</small><span class="tab-count">7</span>
+                        <span class="sf-name"><i class="sf-dot" aria-hidden="true"></i><b>Track A</b></span><small>Digital</small><span class="tab-count">7</span>
                     </button>
                     <button type="button" class="track-tab-btn" data-track="track-b">
-                        <span class="sf-name"><i class="sf-dot" aria-hidden="true"></i><b>Track B</b></span><small>Advanced Radiology</small><span class="tab-count">8</span>
+                        <span class="sf-name"><i class="sf-dot" aria-hidden="true"></i><b>Track B</b></span><small>Clinical radiology</small><span class="tab-count">8</span>
                     </button>
                     <button type="button" class="track-tab-btn" data-track="track-c">
-                        <span class="sf-name"><i class="sf-dot" aria-hidden="true"></i><b>Track C</b></span><small>Health Innovation</small><span class="tab-count">6</span>
+                        <span class="sf-name"><i class="sf-dot" aria-hidden="true"></i><b>Track C</b></span><small>Health innovation</small><span class="tab-count">6</span>
                     </button>
                 </div>
 
@@ -303,6 +303,6 @@
     </div>
 
     <!-- Interactive Scripts -->
-    <script src="<%= ResolveUrl("~/Scripts/speakers.js?v=20261223") %>"></script>
-    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20261223") %>" defer data-speakers="<%= ResolveUrl("~/Content/data/speakers.json?v=20261221") %>"></script>
+    <script src="<%= ResolveUrl("~/Scripts/speakers.js?v=20261225") %>"></script>
+    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20261225") %>" defer data-speakers="<%= ResolveUrl("~/Content/data/speakers.json?v=20261225") %>"></script>
 </asp:Content>

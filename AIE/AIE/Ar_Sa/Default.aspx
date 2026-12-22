@@ -1,14 +1,14 @@
-<%@ Page Title="القمة السعودية للذكاء الاصطناعي في الاشعة والابتكار الصحي" Language="C#" MasterPageFile="~/Ar_Sa/PublicAr.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="AIE.Ar_Sa.Default" %>
+<%@ Page Title="القمة السعودية للذكاء الاصطناعي في الأشعة والابتكار الصحي" Language="C#" MasterPageFile="~/Ar_Sa/PublicAr.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="AIE.Ar_Sa.Default" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <link href="<%= ResolveUrl("~/Content/css/hero-glass.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/phone-demo.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <script src="<%= ResolveUrl("~/Content/js/hero-glass.js?v=20261223") %>" defer></script>
-    <script src="<%= ResolveUrl("~/Content/js/phone-demo.js?v=20261223") %>" defer></script>
-    <link href="<%= ResolveUrl("~/Content/css/hub.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <script src="<%= ResolveUrl("~/Content/js/hub.js?v=20261223") %>" defer></script>
-    <link href="<%= ResolveUrl("~/Content/css/home-sections.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <script src="<%= ResolveUrl("~/Content/js/home-sections.js?v=20261223") %>" defer></script>
+    <link href="<%= ResolveUrl("~/Content/css/hero-glass.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/phone-demo.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <script src="<%= ResolveUrl("~/Content/js/hero-glass.js?v=20261225") %>" defer></script>
+    <script src="<%= ResolveUrl("~/Content/js/phone-demo.js?v=20261225") %>" defer></script>
+    <link href="<%= ResolveUrl("~/Content/css/hub.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <script src="<%= ResolveUrl("~/Content/js/hub.js?v=20261225") %>" defer></script>
+    <link href="<%= ResolveUrl("~/Content/css/home-sections.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <script src="<%= ResolveUrl("~/Content/js/home-sections.js?v=20261225") %>" defer></script>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
@@ -23,7 +23,7 @@
                     <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span>جراند حياة الخبر</span></li>
                 </ul>
                 <div class="gl-cta">
-                    <a href="#qr-section" class="gl-app"><i class="bi bi-phone" aria-hidden="true"></i><span><b>تطبيق SAIRH</b><small>بطاقتك وبرنامجك وأختام المعرض</small></span></a>
+                    <a href="#qr-section" class="gl-app"><i class="bi bi-phone" aria-hidden="true"></i><span><b>تطبيق SAIRH</b><small>بطاقتك وبرنامجك وجواز البحث</small></span></a>
                     <a href="Ceremony" class="gl-link">البرنامج والمسارات</a>
                 </div>
                 <div class="gl-clock" role="timer" aria-label="العد التنازلي لافتتاح القمة">
@@ -55,16 +55,16 @@
                         </div>
                     </div>
                 </div>
-                <p class="pd-cap">المس الشاشة. إنها نسخة تجريبية.</p>
+                <p class="pd-cap">معاينة للتطبيق. المس الشاشة لتتصفحها.</p>
                 <p class="pd-sr" role="status" aria-live="polite"></p>
             </div>
         </div>
         <div class="gl-bar">
             <div class="container gl-strip">
                 <ul class="gl-tracks">
-                    <li><a href="Ceremony#tracks-overview" data-light="a"><small>المسار أ</small><b>الذكاء الاصطناعي، والتحول الرقمي التكنولوجي، وRadBix</b></a></li>
+                    <li><a href="Ceremony#tracks-overview" data-light="a"><small>المسار أ</small><b>المسار الرقمي</b></a></li>
                     <li><a href="Ceremony#tracks-overview" data-light="b"><small>المسار ب</small><b>الأشعة السريرية المتقدمة</b></a></li>
-                    <li><a href="Ceremony#tracks-overview" data-light="c"><small>المسار ج</small><b>التعليم والجودة والبحث والابتكار</b></a></li>
+                    <li><a href="Ceremony#tracks-overview" data-light="c"><small>المسار ج</small><b>مسار الابتكار الصحي</b></a></li>
                 </ul>
             </div>
         </div>
@@ -82,7 +82,7 @@
                                             <div class="royal-quote-box">
                                                 <i class="bi bi-quote royal-quote-icon"></i>
                                                 <blockquote class="royal-quote-text royal-quote-text-ar">
-                                                    «أدعوكم جميعًا للعمل بروح التعاون لنرسم معًا مستقبل الذكاء الاصطناعي بما يخدم المجتمعات كافة، ويقدم المشاركة على التنافس، ويركز على سبل الاستخدام الموثوق والمسؤول للذكاء الاصطناعي وتطبيقاته، خدمةً للبشرية»
+                                                    «أدعوكم جميعًا للعمل بروح التعاون لنرسم معًا مستقبل الذكاء الاصطناعي بما يخدم المجتمعات كافة، ويقدّم المشاركة على التنافس، ويركّز على سبل الاستخدام الموثوق والمسؤول للذكاء الاصطناعي وتطبيقاته، خدمةً للبشرية»
                                                 </blockquote>
                                             </div>
                                             <div class="royal-attribution">
@@ -93,6 +93,7 @@
                                                     <i class="bi bi-patch-check-fill ml-1"></i>
                                                     <span>ولي العهد رئيس مجلس الوزراء</span>
                                                 </div>
+                                                <p class="royal-source">من كلمة سموه إلى القمة العالمية للذكاء الاصطناعي، الرياض، أكتوبر 2020</p>
                                             </div>
                                         </div>
                                     </div>
@@ -101,12 +102,12 @@
 
     <!-- Live Summit Session Hub: Content/js/hub.js reads Content/data/agenda.json (built by tools/sync-agenda.mjs) -->
     <section id="dashboard-section" class="hub" aria-labelledby="hubTitle" data-lang="ar"
-             data-src="<%= ResolveUrl("~/Content/data/agenda.json?v=20261221") %>"
+             data-src="<%= ResolveUrl("~/Content/data/agenda.json?v=20261225") %>"
              data-photos="<%= ResolveUrl("~/Content/images/speakers/") %>" data-program="Ceremony">
         <div class="container">
             <div class="hub-head">
-                <h2 class="hub-h" id="hubTitle">لوحة المتابعة الحية للمؤتمر</h2>
-                <p class="hub-lead">ما يجري الآن في كل قاعة، وما يليه، واليوم كاملًا في نظرة واحدة. جميع الأوقات بتوقيت الرياض.</p>
+                <h2 class="hub-h" id="hubTitle">لوحة المتابعة الحية للقمة</h2>
+                <p class="hub-lead">ما يجري الآن في كل قاعة، وما يليه، واليوم كاملًا في نظرة واحدة. جميع الأوقات بتوقيت الرياض. البرنامج مبدئي وقابل للتعديل.</p>
             </div>
             <div class="hub-body"></div>
             <p class="hub-fallback" hidden>تعذّر تحميل الجدول المباشر. <a href="Ceremony">افتح البرنامج الكامل</a>.</p>
@@ -157,7 +158,7 @@
                 <div class="dx-copy">
                     <div class="hx-head">
                         <h2 class="hx-h" id="getAppTitle">تطبيق SAIRH</h2>
-                        <p class="hx-lead">بطاقتك والبرنامج وخريطة المعرض وجواز البحث، في تطبيق واحد.</p>
+                        <p class="hx-lead">بطاقتك والبرنامج وجواز البحث، في تطبيق واحد.</p>
                     </div>
                     <p class="dx-soon"><i class="bi bi-phone" aria-hidden="true"></i> قريبًا في متاجر التطبيقات</p>
                 </div>

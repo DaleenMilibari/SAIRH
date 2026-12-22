@@ -75,19 +75,15 @@
     g.addEventListener('click', function () { var t = ['a', 'b', 'c'][i]; location.href = (AR ? '../Ar_Sa/' : '') + 'Ceremony?track=' + t + '#program-schedule'; });
   });
 
-  /* exhibition floor: to the map */
-  $$('.pt-floor .booth').forEach(function (b) { b.addEventListener('click', function () { go('#sitemapCanvasCard'); }); });
+  /* exhibition floor: to who can exhibit */
+  $$('.pt-floor .booth').forEach(function (b) { b.addEventListener('click', function () { go('#who'); }); });
 
-  /* sponsors: the logo names itself; a tap goes to it in the list */
-  var NAMES = { 'ruaa': ['RUAA', 'رعى'], 'sdaia': ['SDAIA', 'سدايا'], 'ge': ['GE HealthCare', 'جي إي هيلثكير'], 'aramco-digital': ['Aramco Digital', 'أرامكو الرقمية'], 'philips': ['Philips Healthcare', 'فيليبس'], 'siemens': ['Siemens Healthineers', 'سيمنز هيلثينيرز'], 'rdia': ['RDIA', 'هيئة الأبحاث والتطوير والابتكار'], 'dga': ['DGA', 'هيئة الحكومة الرقمية'], 'moh-seha': ['Ministry of Health', 'وزارة الصحة'], 'kacst': ['KACST', 'مدينة الملك عبدالعزيز للعلوم والتقنية'], 'nca': ['NCA', 'الهيئة الوطنية للأمن السيبراني'], 'saso': ['SASO', 'الهيئة السعودية للمواصفات والمقاييس'], 'sfda': ['SFDA', 'الهيئة العامة للغذاء والدواء'] };
+  /* partners: each tile names a kind of partner; a tap goes to its card */
   $$('.pt-orbit .pt-logo').forEach(function (l) {
-    var key = base($('img', l).getAttribute('src')).replace(/\.[a-z]+$/, '');
-    var n = NAMES[key]; if (n) l.setAttribute('data-name', n[AR ? 1 : 0]);
     l.addEventListener('click', function () {
-      var img = $$('.pw-logos img').filter(function (i) { return base(i.getAttribute('src')) === base($('img', l).getAttribute('src')); })[0];
-      var li = img && img.closest('li'); if (!li) return;
-      li.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-      li.classList.remove('pt-ping'); void li.offsetWidth; li.classList.add('pt-ping');
+      var card = document.getElementById(l.getAttribute('data-to')); if (!card) return;
+      card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      card.classList.remove('pt-ping'); void card.offsetWidth; card.classList.add('pt-ping');
     });
   });
 

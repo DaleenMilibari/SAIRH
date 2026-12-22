@@ -861,3 +861,6 @@ html body .sairh-chat-header-text .sairh-chat-title { margin: 0 !important; padd
   html body .sairh-chat-header .sairh-chat-lang-btn { padding-inline: 8px; }
   html body .sairh-chat-header .sairh-chat-header-actions { gap: 6px; }
 }
+
+.sairh-chat-footer .sairh-chat-note { margin: 8px 4px 0 !important; font-size: 0.75rem !important; line-height: 1.6 !important; text-align: center; color: var(--muted, #94a3b8); }
+.sairh-chat-note a { color: var(--accent-ink, #63b9f2); text-decoration: underline; text-underline-offset: 3px; }

@@ -1,5 +1,5 @@
-/* SAIRH home: floating 3D demo phone. Pictures of the real app (Content/images/phone), simple taps, fun notifications.
-   Nothing here is the app itself; the app is on the store. */
+/* SAIRH home: floating 3D demo phone. Pictures of the real app (Content/images/phone), simple taps and short notes.
+   Nothing here is the app itself; the app is not in the stores yet. */
 (function () {
   'use strict';
   var pd = document.getElementById('pd');
@@ -26,12 +26,8 @@
       hint: 'فتح شاشة التطبيق: ' }
   };
   var LINES = {
-    en: ['This is not real! The real app is coming soon.', 'Nice tap. The real app does so much more.', 'Psst, this phone is made of pixels.', 'Still a picture. Your real pass lives in the app.',
-      'Plot twist: the real one works even better.', 'Breaking news: you tapped a screenshot.', 'The coffee is real. This phone is not.', 'In the real app, the booths stamp your passport.',
-      'No stamps here, only in the real app.', 'Our robots are still practising.', 'Tip: the real app scrolls too.', 'Fun fact: this phone is pretend, the summit is real.'],
-    ar: ['هذا ليس حقيقيًا! التطبيق الحقيقي قريبًا.', 'لمسة جميلة. التطبيق الحقيقي يفعل أكثر بكثير.', 'همسة: هذا الهاتف مصنوع من البكسلات.', 'ما زالت صورة. بطاقتك الحقيقية داخل التطبيق.',
-      'مفاجأة: النسخة الحقيقية تعمل أفضل.', 'خبر عاجل: لمستَ لقطة شاشة.', 'القهوة حقيقية، أما هذا الهاتف فلا.', 'في التطبيق الحقيقي تختم الأجنحة جواز البحث.',
-      'لا أختام هنا، بل في التطبيق الحقيقي.', 'الروبوتات ما زالت تتدرب.', 'نصيحة: في التطبيق الحقيقي يمكنك التمرير أيضًا.', 'معلومة: هذا الهاتف تمثيلي، أما القمة فحقيقية.']
+    en: ['A preview. The app is coming soon.', 'Use the bottom bar to move between screens.', 'These are pictures of the app.'],
+    ar: ['معاينة للتطبيق، وسيتوفر قريبًا.', 'تنقّل بين الشاشات من الشريط السفلي.', 'هذه صور من التطبيق.']
   };
 
   /* Geometry of the app's own buttons, in the app's 390 x 844 screen units. */

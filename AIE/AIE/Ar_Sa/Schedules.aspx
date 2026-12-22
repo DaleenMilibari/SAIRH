@@ -1,348 +1,108 @@
-<%@ Page Title="المعرض ومشاركة الشركاء - SAIRH 2027" Language="C#" MasterPageFile="~/Ar_Sa/PublicAr.Master" AutoEventWireup="true" CodeBehind="Schedules.aspx.cs" Inherits="AIE.Ar_Sa.Schedules" %>
+<%@ Page Title="المعرض المصاحب - SAIRH 2027" Language="C#" MasterPageFile="~/Ar_Sa/PublicAr.Master" AutoEventWireup="true" CodeBehind="Schedules.aspx.cs" Inherits="AIE.Ar_Sa.Schedules" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <style>
-        /* SiteMap & Exhibition Floor Custom Styles - Arabic RTL */
-        :root {
-            --research-color: rgba(14, 165, 233, 0.22);
-            --research-stroke: rgba(var(--d-accent-rgb, 56, 189, 248), 0.65);
-            --sponsor-color: rgba(16, 185, 129, 0.22);
-            --sponsor-stroke: rgba(52, 211, 153, 0.65);
-        }
-
-
-        /* Remove double border from map search input and chat input bar */
-        .expo-search-box input,
-        .expo-search-box input[type="text"],
-        .expo-search-box #mapSearchInput,
-        .sairh-chat-input-bar input,
-        .sairh-chat-input-bar input[type="text"],
-        .sairh-chat-input-bar #user-input,
-        .sairh-chat-input {
-            border: none !important;
-            box-shadow: none !important;
-            background: transparent !important;
-            border-radius: 0 !important;
-            padding: 4px 8px !important;
-            outline: none !important;
-        }
-
-        .expo-search-box input:focus,
-        .expo-search-box input[type="text"]:focus,
-        .expo-search-box #mapSearchInput:focus,
-        .sairh-chat-input-bar input:focus,
-        .sairh-chat-input-bar input[type="text"]:focus,
-        .sairh-chat-input-bar #user-input:focus,
-        .sairh-chat-input:focus {
-            border: none !important;
-            box-shadow: none !important;
-            background: transparent !important;
-            outline: none !important;
-        }
-
-        /* Fixed High-Z Hover Tooltip (Never blocked by expo-map-toolbar) */
-        .booth-hover-tooltip {
-            position: fixed !important;
-            z-index: 100000 !important;
-            pointer-events: none !important;
-            background: rgba(var(--d-card-rgb, 15, 23, 42), 0.96) !important;
-            border: 1px solid rgba(var(--d-accent-rgb, 56, 189, 248), 0.45) !important;
-            border-radius: 12px !important;
-            padding: 10px 14px !important;
-            box-shadow: 0 16px 36px rgba(var(--d-shade-rgb, 0, 0, 0), calc(0.65 * var(--d-shade-a, 1))), 0 0 20px rgba(var(--d-accent-rgb, 56, 189, 248), calc(0.25 * var(--d-glow, 1))) !important;
-            color: var(--d-text, #ffffff) !important;
-            font-size: 0.8rem !important;
-            max-width: 270px !important;
-            backdrop-filter: blur(16px) !important;
-            -webkit-backdrop-filter: blur(16px) !important;
-            direction: rtl;
-            text-align: right;
-            transition: opacity 0.15s ease, transform 0.1s ease !important;
-        }
-
-
-
-
-        /* Detail Modal */
-        .booth-modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(var(--d-page-rgb, 8, 14, 28), 0.75);
-            backdrop-filter: blur(10px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            direction: rtl;
-        }
-
-        @keyframes modalPopIn {
-            from { transform: scale(0.92); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-    </style>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Header -->
-    <section class="py-5 simpler-main-bg pt-top" aria-label="Exhibition Header">
+    <section class="py-5 simpler-main-bg pt-top" aria-label="المعرض المصاحب">
         <div class="container pt-wrap">
             <div class="pt-text">
-                <span class="pt-label"><i class="bi bi-map" aria-hidden="true"></i> المعرض وخريطة الأجنحة التفاعلية</span>
-                <h1 class="text-white">المعرض ومشاركة الشركاء والرعاة</h1>
-                <p class="text-secondary">منصة عالمية رائدة تجمع نخبة مزودي تقنيات الذكاء الاصطناعي والتصوير الطبي، والشركات الناشئة المبتكرة، والمؤسسات البحثية والجهات الصحية الوطنية لعرض أحدث الابتكارات وبناء الشراكات الاستراتيجية.</p>
+                <span class="pt-label"><i class="bi bi-map" aria-hidden="true"></i> المعرض</span>
+                <h1 class="text-white">المعرض المصاحب</h1>
+                <p class="text-secondary">يقام معرض مصاحب للقمة يجمع مزوّدي التقنيات الطبية والشركات الناشئة والمؤسسات البحثية والجهات الصحية.</p>
             </div>
             <div class="pt-art pt-floor" aria-hidden="true"><svg viewBox="0 0 360 200" direction="ltr"><rect class="hall" x="2" y="2" width="356" height="196" rx="16"/><path class="walk" d="M14 75H346M14 137H346M180 75V198"/><rect class="booth g" style="--i:0" x="14" y="14" width="96" height="52" rx="8"/><rect class="booth b" style="--i:1" x="122" y="14" width="62" height="52" rx="8"/><rect class="booth b" style="--i:2" x="196" y="14" width="62" height="52" rx="8"/><rect class="booth g" style="--i:3" x="270" y="14" width="76" height="52" rx="8"/><rect class="booth c" style="--i:4" x="14" y="84" width="62" height="44" rx="8"/><rect class="booth c" style="--i:5" x="88" y="84" width="62" height="44" rx="8"/><rect class="booth p" style="--i:6" x="210" y="84" width="62" height="44" rx="8"/><rect class="booth p" style="--i:7" x="284" y="84" width="62" height="44" rx="8"/><rect class="booth s" style="--i:8" x="14" y="146" width="130" height="40" rx="8"/><rect class="booth b" style="--i:9" x="216" y="146" width="62" height="40" rx="8"/><rect class="booth g" style="--i:10" x="290" y="146" width="56" height="40" rx="8"/><circle class="here" cx="180" cy="107" r="9"/></svg></div>
         </div>
     </section>
 
-    <!-- Main Exhibition Showcase & SiteMap -->
-    <section class="py-5" aria-label="Exhibition Hall">
+    <!-- Exhibition: what is settled, and who can take part -->
+    <section class="py-5" aria-label="المعرض المصاحب">
         <div class="container">
-            <!-- Expo Meta Banner (3 Balanced Columns) -->
             <div class="expo-meta-banner mb-4">
                 <div class="expo-meta-item">
-                    <div class="expo-meta-icon"><i class="bi bi-geo-alt"></i></div>
+                    <div class="expo-meta-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></div>
                     <div>
-                        <div class="text-white font-weight-bold">مقر المعرض</div>
-                        <div class="text-secondary small">مركز معارض جراند حياة الخبر</div>
+                        <div class="text-white font-weight-bold">المقر</div>
+                        <div class="text-secondary small">جراند حياة الخبر</div>
                     </div>
                 </div>
                 <div class="expo-meta-item">
-                    <div class="expo-meta-icon"><i class="bi bi-calendar3"></i></div>
+                    <div class="expo-meta-icon"><i class="bi bi-calendar3" aria-hidden="true"></i></div>
                     <div>
-                        <div class="text-white font-weight-bold">تواريخ القمة</div>
-                        <div class="text-secondary small">28 – 29 مارس 2027 • 09:00 - 18:00</div>
+                        <div class="text-white font-weight-bold">التاريخ</div>
+                        <div class="text-secondary small">28–29 مارس 2027</div>
                     </div>
                 </div>
                 <div class="expo-meta-item">
-                    <div class="expo-meta-icon"><i class="bi bi-grid-3x3-gap"></i></div>
+                    <div class="expo-meta-icon"><i class="bi bi-journal-text" aria-hidden="true"></i></div>
                     <div>
-                        <div class="text-white font-weight-bold">نطاق المشاركة</div>
-                        <div class="text-secondary small">15 جناحاً للرعاة و 30 منصة عرض بحثية</div>
+                        <div class="text-white font-weight-bold">ضمن البرنامج</div>
+                        <div class="text-secondary small">المعرض والملصقات البحثية وعرض الابتكارات</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Map Header -->
-            <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-3">
-                <div>
-                    <h2 class="text-white font-weight-bold h3 mb-1">
-                        <i class="bi bi-map text-info ml-2"></i> خريطة المعرض التفاعلية
-                    </h2>
-                    <p class="text-secondary small mb-0">
-                        استكشف منصات الأبحاث وأجنحة الرعاة. لجمع الأختام من الأجنحة، استخدم تطبيق SAIRH.
-                    </p>
-                </div>
+            <div class="pw-lead expo-lead">
+                <h2>ستُعلن تفاصيل العارضين والبوثات</h2>
+                <p>تُنشر قائمة العارضين وخريطة المعرض هنا بعد اعتمادها.</p>
             </div>
 
-            <!-- Interactive Map Toolbar (RTL) -->
-            <div class="expo-map-toolbar mb-4">
-                <div class="row align-items-center g-3">
-                    <!-- Live Search Bar -->
-                    <div class="col-xl-4 col-lg-4 col-md-12 mb-2 mb-lg-0">
-                        <div class="expo-search-box">
-                            <i class="bi bi-search text-info ml-2"></i>
-                            <input type="text" id="mapSearchInput" class="form-control bg-transparent text-white border-0 shadow-none p-0" placeholder="ابحث برقم الجناح أو اسم الشركة أو التخصص..." data-input="handleMapSearch" />
-                            <button type="button" id="btnClearMapSearch" class="btn btn-sm text-secondary p-0" style="display:none; font-size:1.2rem; line-height:1;" data-act="clearMapSearch" title="مسح البحث">&times;</button>
-                        </div>
-                    </div>
-                    <!-- Filter Tabs with Integrated Color Swatches -->
-                    <div class="col-xl-8 col-lg-8 col-md-12 d-flex align-items-center justify-content-lg-end flex-wrap gap-2">
-                        <button type="button" class="expo-filter-pill active" id="fltAll" data-act="setMapFilter" data-arg="all">
-                            <i class="bi bi-grid-fill ml-1"></i> الكل (<span id="cntAll">45</span>)
-                        </button>
-                        <button type="button" class="expo-filter-pill" id="fltSponsors" data-act="setMapFilter" data-arg="sponsor">
-                            <span class="legend-swatch ml-1" style="background: var(--sponsor-color); border: 1px solid var(--sponsor-stroke); width: 8px; height: 8px; border-radius: 50%; display: inline-block;"></span> الرعاة (15)
-                        </button>
-                        <button type="button" class="expo-filter-pill" id="fltResearch" data-act="setMapFilter" data-arg="research">
-                            <span class="legend-swatch ml-1" style="background: var(--research-color); border: 1px solid var(--research-stroke); width: 8px; height: 8px; border-radius: 50%; display: inline-block;"></span> الأبحاث (30)
-                        </button>
-                        <div class="expo-zoom-group">
-                            <button type="button" class="expo-zoom-btn" data-act="zoomMap" data-arg="1.15" title="تكبير"><i class="bi bi-zoom-in"></i></button>
-                            <button type="button" class="expo-zoom-btn" data-act="zoomMap" data-arg="0.85" title="تصغير"><i class="bi bi-zoom-out"></i></button>
-                            <button type="button" class="expo-zoom-btn" data-act="resetMapZoom" title="إعادة ضبط العرض"><i class="bi bi-arrows-angle-contract"></i></button>
-                            </div>
-                    </div>
-                </div>
-                <div><span class="text-secondary small" id="searchMatchNotice" style="display:none;"></span></div>
+            <div class="pw-lead expo-who" id="who">
+                <h2>من يمكنه المشاركة في المعرض</h2>
             </div>
-
-            <!-- SVG Floor Plan Canvas Card -->
-            <div class="sitemap-canvas-card" id="sitemapCanvasCard">
-                <div id="boothHoverTooltip" class="booth-hover-tooltip" style="display:none;">
-                    <div class="tooltip-header">
-                        <span class="tooltip-code" id="tooltipCode">R-01</span>
-                        <span class="tooltip-hall" id="tooltipHall">قاعة الأبحاث</span>
-                    </div>
-                    <div class="tooltip-name" id="tooltipName">عنوان المشروع</div>
-                    <div class="tooltip-org" id="tooltipOrg">الجهة العارضة</div>
-                </div>
-
-                <svg id="exhibition-map" class="floor-plan-svg" viewBox="0 0 1060 520">
-                    <defs>
-                        <!-- Blueprint Grid Pattern -->
-                        <pattern id="blueprint-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-                            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(56, 189, 248, 0.04)" stroke-width="1" />
-                        </pattern>
-                        <!-- Hall Gradients -->
-                        <linearGradient id="research-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="rgba(14, 165, 233, 0.12)" />
-                            <stop offset="100%" stop-color="rgba(15, 23, 42, 0.95)" />
-                        </linearGradient>
-                        <linearGradient id="sponsor-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="rgba(16, 185, 129, 0.12)" />
-                            <stop offset="100%" stop-color="rgba(15, 23, 42, 0.95)" />
-                        </linearGradient>
-                        <linearGradient id="plaza-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="rgba(30, 41, 59, 0.4)" />
-                            <stop offset="100%" stop-color="rgba(15, 23, 42, 0.85)" />
-                        </linearGradient>
-                        <linearGradient id="entrance-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#0284c7" />
-                            <stop offset="50%" stop-color="#38bdf8" />
-                            <stop offset="100%" stop-color="#0284c7" />
-                        </linearGradient>
-                    </defs>
-
-                    <!-- Research Screen Hall Outer Frame -->
-                    <rect x="20" y="20" width="670" height="240" rx="16" fill="url(#research-grad)" stroke="rgba(56, 189, 248, 0.4)" stroke-width="2" />
-                    <rect x="20" y="20" width="670" height="240" rx="16" fill="url(#blueprint-grid)" opacity="0.7" />
-                    
-                    <!-- Research Hall Label -->
-                    <rect x="195" y="105" width="320" height="54" rx="10" fill="rgba(10, 15, 30, 0.75)" stroke="rgba(56, 189, 248, 0.25)" stroke-width="1" />
-                    <text x="355" y="126" font-weight="800" font-size="15" fill="#f8fafc" text-anchor="middle">قاعة شاشات الأبحاث</text>
-                    <text x="355" y="146" font-weight="600" font-size="11" fill="#38bdf8" text-anchor="middle">30 منصة لعرض أبحاث الذكاء الاصطناعي والتصوير الطبي</text>
-
-                    <!-- Door Passageway Indicator -->
-                    <line x1="690" y1="125" x2="730" y2="125" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 4" />
-                    <line x1="690" y1="155" x2="730" y2="155" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 4" />
-                    <rect x="696" y="130" width="28" height="20" rx="4" fill="rgba(14, 165, 233, 0.3)" stroke="#38bdf8" stroke-width="1" />
-                    <text x="710" y="143" font-size="9" font-weight="800" fill="#bae6fd" text-anchor="middle">بوابة</text>
-
-                    <!-- Sponsor Hall Outer Frame -->
-                    <rect x="730" y="20" width="310" height="470" rx="16" fill="url(#sponsor-grad)" stroke="rgba(52, 211, 153, 0.4)" stroke-width="2" />
-                    <rect x="730" y="20" width="310" height="470" rx="16" fill="url(#blueprint-grid)" opacity="0.7" />
-
-                    <!-- Sponsor Hall Label -->
-                    <rect x="755" y="38" width="260" height="50" rx="10" fill="rgba(10, 15, 30, 0.75)" stroke="rgba(52, 211, 153, 0.25)" stroke-width="1" />
-                    <text x="885" y="58" font-weight="800" font-size="15" fill="#f8fafc" text-anchor="middle">قاعة الرعاة والشركاء</text>
-                    <text x="885" y="76" font-weight="600" font-size="11" fill="#34d399" text-anchor="middle">15 جناحاً لقادة الصناعة والتكنولوجيا</text>
-
-                    <!-- Main Hall / Central Networking Plaza -->
-                    <rect x="20" y="280" width="670" height="210" rx="16" fill="url(#plaza-grad)" stroke="rgba(255, 255, 255, 0.12)" stroke-width="1.5" />
-                    <rect x="20" y="280" width="670" height="210" rx="16" fill="url(#blueprint-grid)" opacity="0.4" />
-                    <text x="355" y="375" font-weight="800" font-size="16" fill="#cbd5e1" text-anchor="middle">الساحة الرئيسية للتواصل</text>
-                    <text x="355" y="398" font-weight="500" font-size="11" fill="#64748b" text-anchor="middle">مساحة استراحة، ركن القهوة وممر التنقل بين القاعات</text>
-
-                    <!-- Entrance Arc with Neon Glow -->
-                    <g transform="translate(885, 490)">
-                        <path d="M -45 -12 A 45 45 0 0 1 45 -12" fill="none" stroke="url(#entrance-grad)" stroke-width="3" />
-                        <rect x="-65" y="-36" width="130" height="24" rx="12" fill="rgba(10, 15, 30, 0.85)" stroke="rgba(56, 189, 248, 0.6)" stroke-width="1.5" />
-                        <text x="0" y="-20" font-size="11" font-weight="800" fill="#38bdf8" text-anchor="middle">↑ المدخل الرئيسي</text>
-                    </g>
-
-                    <!-- Interactive SVG Booth Nodes Layer (R1-R30 & S1-S15) -->
-                    <g id="booths-layer"></g>
-                </svg>
-            </div>
-
-            <!-- 6 Pavilions Overview Section -->
-            <div class="text-center mb-5 mt-4">
-                <h2 class="text-white font-weight-bold display-6">
-                    ستضم قاعة العرض ما يلي:
-                </h2>
-            </div>
-
             <div class="pavilion-grid">
-                <!-- Pavilion 01 -->
                 <div class="pavilion-card">
-                    <div class="pavilion-icon-box"><i class="bi bi-globe"></i></div>
+                    <div class="pavilion-icon-box"><i class="bi bi-globe" aria-hidden="true"></i></div>
                     <div>
-                        <span class="pavilion-badge">القطاع 01</span>
-                        <h3 class="pavilion-title">الشركات الدولية المتخصصة في الذكاء الاصطناعي والأشعة</h3>
-                        <p class="pavilion-desc">كبريات الشركات العالمية المستعرضة لأحدث خوارزميات التشخيص الطبي وأجهزة التصوير المتقدمة.</p>
+                        <h3 class="pavilion-title">شركات الذكاء الاصطناعي والأشعة</h3>
+                        <p class="pavilion-desc">برمجيات التشخيص وأجهزة التصوير وأدوات سير العمل.</p>
                     </div>
                 </div>
-
-                <!-- Pavilion 02 -->
                 <div class="pavilion-card">
-                    <div class="pavilion-icon-box"><i class="bi bi-rocket-takeoff"></i></div>
+                    <div class="pavilion-icon-box"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i></div>
                     <div>
-                        <span class="pavilion-badge">القطاع 02</span>
-                        <h3 class="pavilion-title">الشركات الناشئة في مجال الصحة الرقمية</h3>
-                        <p class="pavilion-desc">المشاريع الريادية الصاعدة المقدمة لحلول برمجية مبتكرة في أتمتة سير العمل الطبي ورعاية المرضى.</p>
+                        <h3 class="pavilion-title">الشركات الناشئة في الصحة الرقمية</h3>
+                        <p class="pavilion-desc">منتجات جديدة للتصوير الطبي ورعاية المرضى.</p>
                     </div>
                 </div>
-
-                <!-- Pavilion 03 -->
                 <div class="pavilion-card">
-                    <div class="pavilion-icon-box"><i class="bi bi-mortarboard"></i></div>
+                    <div class="pavilion-icon-box"><i class="bi bi-mortarboard" aria-hidden="true"></i></div>
                     <div>
-                        <span class="pavilion-badge">القطاع 03</span>
                         <h3 class="pavilion-title">الجامعات ومراكز الأبحاث</h3>
-                        <p class="pavilion-desc">المؤسسات الأكاديمية الرائدة ومراكز التميز البحثي لاستعراض الأبحاث السريرية وبراءات الاختراع.</p>
+                        <p class="pavilion-desc">المشاريع البحثية والبيانات السريرية والدراسات التجريبية.</p>
                     </div>
                 </div>
-
-                <!-- Pavilion 04 -->
                 <div class="pavilion-card">
-                    <div class="pavilion-icon-box"><i class="bi bi-bank"></i></div>
+                    <div class="pavilion-icon-box"><i class="bi bi-bank" aria-hidden="true"></i></div>
                     <div>
-                        <span class="pavilion-badge">القطاع 04</span>
-                        <h3 class="pavilion-title">المنظمات الوطنية</h3>
-                        <p class="pavilion-desc">الجهات الحكومية والتنظيمية: سدايا، أرامكو الرقمية، وزارة الصحة، والهيئة العامة للغذاء والدواء.</p>
+                        <h3 class="pavilion-title">الجهات الوطنية</h3>
+                        <p class="pavilion-desc">الجهات الحكومية والتنظيمية العاملة في الصحة والبيانات والذكاء الاصطناعي.</p>
                     </div>
                 </div>
-
-                <!-- Pavilion 05 -->
                 <div class="pavilion-card">
-                    <div class="pavilion-icon-box"><i class="bi bi-lightbulb"></i></div>
+                    <div class="pavilion-icon-box"><i class="bi bi-lightbulb" aria-hidden="true"></i></div>
                     <div>
-                        <span class="pavilion-badge">القطاع 05</span>
-                        <h3 class="pavilion-title">المبتكرون في مجال الرعاية الصحية</h3>
-                        <p class="pavilion-desc">الأطباء المبتكرون ومهندسو الطب الحيوي وعلماء البيانات الذين يطورون مستقبل طب الأشعة.</p>
+                        <h3 class="pavilion-title">المبتكرون في الرعاية الصحية</h3>
+                        <p class="pavilion-desc">الأطباء ومهندسو الطب الحيوي وعلماء البيانات أصحاب الأفكار في مجال الأشعة.</p>
                     </div>
                 </div>
-
-                <!-- Pavilion 06 -->
                 <div class="pavilion-card">
-                    <div class="pavilion-icon-box"><i class="bi bi-heart-pulse"></i></div>
+                    <div class="pavilion-icon-box"><i class="bi bi-heart-pulse" aria-hidden="true"></i></div>
                     <div>
-                        <span class="pavilion-badge">القطاع 06</span>
                         <h3 class="pavilion-title">المنظمات غير الربحية</h3>
-                        <p class="pavilion-desc">الجمعيات العلمية والمؤسسات غير الربحية المعنية بسلامة المرضى وجودة الممارسات الطبية.</p>
+                        <p class="pavilion-desc">الجمعيات العلمية والمؤسسات المعنية بسلامة المرضى وجودة الرعاية.</p>
                     </div>
                 </div>
+            </div>
+
+            <div class="pw-role">
+                <h3>شارك في المعرض</h3>
+                <p>عرّفنا بجهتك وبما تود عرضه.</p>
+                <a class="pw-cta" href="ContactUs">استفسر عن المشاركة <i class="bi bi-arrow-left" aria-hidden="true"></i></a>
             </div>
         </div>
     </section>
 
-    <!-- Detail Modal Dialog (RTL) -->
-    <div class="booth-modal-backdrop" id="boothModal" data-backdrop="closeModal">
-        <div class="booth-modal-box">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div>
-                    <span class="booth-modal-badge" id="modalBadge">تفاصيل الجناح</span>
-                    <h3 class="font-weight-bold m-0 text-white" id="modalTitle">رمز الجناح</h3>
-                    <div class="text-info small font-weight-bold mt-1" id="modalOrg">الجهة العارضة</div>
-                </div>
-                <button type="button" class="close text-secondary" style="font-size: 1.8rem; cursor:pointer; opacity: 0.8; transition: opacity 0.2s;" data-act="closeModal" aria-label="إغلاق">
-                    &times;
-                </button>
-            </div>
-
-            <div class="mb-3">
-                <div class="text-secondary small font-weight-bold mb-1"><i class="bi bi-tags text-info ml-1"></i> مجالات التركيز:</div>
-                <div class="text-light small mb-0 d-flex flex-wrap" id="modalCategories" style="line-height: 1.5; gap: 4px;"></div>
-            </div>
-
-            <div class="text-secondary small"><i class="bi bi-phone ml-1 text-info"></i> اجمع ختم هذا الجناح عبر تطبيق SAIRH.</div>
-        </div>
-    </div>
-
-    <!-- Interactive SiteMap Script (Arabic RTL) -->
-    <script src="<%= ResolveUrl("~/Content/js/expo-map-ar.js?v=20261223") %>"></script>
-    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20261223") %>" defer></script>
-    <script src="<%= ResolveUrl("~/Content/js/map-gestures.js?v=20261223") %>" defer></script>
+    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20261225") %>" defer></script>
 </asp:Content>

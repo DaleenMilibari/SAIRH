@@ -10,7 +10,7 @@
             <div class="pt-text">
                 <span class="pt-label"><i class="bi bi-envelope" aria-hidden="true"></i> We are happy to help</span>
                 <h1 class="text-white">Get in touch</h1>
-                <p class="text-secondary">For more information about Saudi AI Summit in Radiology and Health Innovation, including details on participation, sponsorship opportunities, and general inquiries, please contact us:</p>
+                <p class="text-secondary">Ask us about the Saudi AI Summit in Radiology and Health Innovation: taking part, partnership, the exhibition or anything else.</p>
             </div>
             <div class="pt-art pt-venue" aria-hidden="true"><div class="pt-card" style="--i:0"><svg viewBox="0 0 320 112" preserveAspectRatio="xMidYMid slice" direction="ltr"><path class="sea" d="M236 0C222 34 262 58 244 112H320V0Z"/><path class="road" d="M-10 78C70 70 120 96 236 62M84 -8L120 120M-10 26H232M180 -8L164 120"/><g class="pin"><path d="M150 26c-12 0-21 9-21 20 0 15 21 34 21 34s21-19 21-34c0-11-9-20-21-20z"/><circle cx="150" cy="46" r="7"/></g></svg><span><b>Grand Hyatt Alkhobar</b><small>28–29 March 2027</small></span></div></div>
         </div>
@@ -62,8 +62,8 @@
                         <div class="contact-channel-item">
                             <div class="contact-channel-icon"><i class="bi bi-phone"></i></div>
                             <div>
-                                <div class="contact-channel-label">Official Apps</div>
-                                <div class="contact-channel-val">Coming soon for iOS and Android</div>
+                                <div class="contact-channel-label">The SAIRH app</div>
+                                <div class="contact-channel-val">Coming soon to the App Store and Google Play</div>
                             </div>
                         </div>
                     </div>
@@ -77,7 +77,7 @@
                                     <div class="sx-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
                                     <div class="form-group">
                                         <label for="<%= TxtName.ClientID %>">Your Full Name</label>
-                                        <asp:TextBox ID="TxtName" runat="server" CssClass="form-control" placeholder="e.g. Dr. Abdullah Al-Ghamdi" MaxLength="100" autocomplete="name" required="required"></asp:TextBox>
+                                        <asp:TextBox ID="TxtName" runat="server" ValidateRequestMode="Disabled" CssClass="form-control" placeholder="e.g. Dr. Abdullah Al-Ghamdi" MaxLength="100" autocomplete="name" required="required"></asp:TextBox>
                                     </div>
 
                                     <div class="form-group">
@@ -128,8 +128,13 @@
 
                                     <div class="form-group">
                                         <label for="<%= TxtMessage.ClientID %>">Your Message</label>
-                                        <asp:TextBox ID="TxtMessage" runat="server" CssClass="form-control" placeholder="How can we assist you regarding the summit?" TextMode="MultiLine" Rows="4" MaxLength="2000" required="required"></asp:TextBox>
+                                        <asp:TextBox ID="TxtMessage" runat="server" ValidateRequestMode="Disabled" CssClass="form-control" placeholder="How can we assist you regarding the summit?" TextMode="MultiLine" Rows="4" MaxLength="2000" required="required"></asp:TextBox>
                                         <div class="char-counter" id="messageCharCounter"><span id="charCount">0</span> / 2000 characters</div>
+                                    </div>
+
+                                    <div class="cf-consent">
+                                        <asp:CheckBox ID="ChkNews" runat="server" CssClass="cf-news" Text="Send me SAIRH news and offers" />
+                                        <p class="cf-privacy">We use these details to answer you. <a href="<%= ResolveUrl("~/Privacy") %>">Privacy notice</a></p>
                                     </div>
 
                                     <div id="submit" class="mt-4">
@@ -151,15 +156,12 @@
                 <div class="col-12">
                     <div class="glass-card p-4" style="border-radius: 20px;">
                         <p class="text-light mb-0" style="font-size: 1.15rem; line-height: 1.8;">
-                            We encourage all interested parties to reach out with questions or requests for further
-                            information. We look forward to collaborating with you to make the Annual Innovation
-                            Event a resounding success, empowering the next generation of innovators and
-                            contributing to the sustainable future of Saudi Arabia’s economy.
+                            We welcome your questions and look forward to working with you.
                         </p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20261223") %>" defer></script>
+    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20261225") %>" defer></script>
 </asp:Content>

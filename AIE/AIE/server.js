@@ -207,7 +207,7 @@ function readSpeakers() {
   return groupSpeakerSessions(list);
 }
 
-const PAGES = ['Default', 'Publication', 'Schedules', 'Ceremony', 'Speakers', 'Sponsors', 'ContactUs', 'Privacy'];
+const PAGES = ['Default', 'Schedules', 'Ceremony', 'Speakers', 'Sponsors', 'ContactUs', 'Privacy'];
 
 /** The .aspx file a clean address stands for, or null. */
 function pageFor(pathname) {
@@ -233,6 +233,12 @@ function renderPage(file, requestPath, options = {}) {
   }
 
   rendered = rendered.replace(/<form\b([^>]*)runat=["']server["']([^>]*)>/gi, '<form$1method="post" action="" novalidate="novalidate"$2>');
+  // page title and public addresses, as the masters' code writes them on the real server
+  const pageName = path.basename(requestPath).replace(/\.aspx$/i, '');
+  const publicName = /^(default|ar_sa)?$/i.test(pageName) ? '' : pageName;
+  const enUrl = 'https://www.sairh.ruaahealth.sa/' + publicName, arUrl = 'https://www.sairh.ruaahealth.sa/Ar_Sa/' + publicName;
+  const own = /ar_sa/i.test(requestPath) ? arUrl : enUrl;
+  rendered = rendered.replace(/<%=\s*SeoTags\(\)\s*%>/g, `<link rel="canonical" href="${own}" />\n    <link rel="alternate" hreflang="en" href="${enUrl}" />\n    <link rel="alternate" hreflang="ar" href="${arUrl}" />\n    <meta property="og:url" content="${own}" />`);
   rendered = rendered.replace(/<%=\s*ResolveUrl\(["']~?\/?([^"']*)["']\)\s*%>/g, '/$1');
   rendered = rendered.replace(/<%=\s*DateTime\.Now\.Year(?:\.ToString\(\))?\s*%>/g, String(new Date().getFullYear()));
   rendered = rendered.replace(/<%=\s*([a-zA-Z0-9_]+)\.ClientID\s*%>/g, '$1');
@@ -277,7 +283,8 @@ function renderPage(file, requestPath, options = {}) {
     const checkedAttr = isChecked ? ' checked="checked"' : '';
     const inputHtml = `<input type="checkbox" name="${id}" id="${id}" value="true"${cls ? ` class="${cls}"` : ''}${checkedAttr} />`;
     if (txt) {
-      return `<label for="${id}" class="sairh-checkbox-label" style="display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;">${inputHtml}<span>${txt}</span></label>`;
+      // as ASP.NET writes it: the class goes on a span around the box and its label
+      return `<span${cls ? ` class="${cls}"` : ''}>${inputHtml.replace(cls ? ` class="${cls}"` : '', '')}<label for="${id}">${txt}</label></span>`;
     }
     return inputHtml;
   });
@@ -446,16 +453,14 @@ function renderPage(file, requestPath, options = {}) {
   const isAr = reqLower.includes('/ar_sa');
 
   if (isAr) {
-    if (reqLower.includes('publication')) rendered = rendered.replace('id="linkPublicationAr"', 'id="linkPublicationAr" class="active"');
-    else if (reqLower.includes('schedules')) rendered = rendered.replace('id="linkSchedulesAr"', 'id="linkSchedulesAr" class="active"');
+    if (reqLower.includes('schedules')) rendered = rendered.replace('id="linkSchedulesAr"', 'id="linkSchedulesAr" class="active"');
     else if (reqLower.includes('ceremony')) rendered = rendered.replace('id="linkCeremonyAr"', 'id="linkCeremonyAr" class="active"');
     else if (reqLower.includes('judges') || reqLower.includes('speaker')) rendered = rendered.replace('id="linkSpeakersAr"', 'id="linkSpeakersAr" class="active"').replace('id="linkJudgesAr"', 'id="linkJudgesAr" class="active"');
     else if (reqLower.includes('sponsors')) rendered = rendered.replace('id="linkSponsorsAr"', 'id="linkSponsorsAr" class="active"');
     else if (reqLower.includes('contactus')) rendered = rendered.replace('id="linkContactUsAr"', 'id="linkContactUsAr" class="active"');
     else if (reqLower === '/ar_sa' || reqLower === '/ar_sa/' || reqLower.endsWith('/default') || reqLower.endsWith('/default.aspx')) rendered = rendered.replace('id="linkHomeAr"', 'id="linkHomeAr" class="active"');
   } else {
-    if (reqLower.includes('publication')) rendered = rendered.replace('id="linkPublication"', 'id="linkPublication" class="active"');
-    else if (reqLower.includes('schedules')) rendered = rendered.replace('id="linkSchedules"', 'id="linkSchedules" class="active"');
+    if (reqLower.includes('schedules')) rendered = rendered.replace('id="linkSchedules"', 'id="linkSchedules" class="active"');
     else if (reqLower.includes('ceremony')) rendered = rendered.replace('id="linkCeremony"', 'id="linkCeremony" class="active"');
     else if (reqLower.includes('judges') || reqLower.includes('speaker')) rendered = rendered.replace('id="linkSpeakers"', 'id="linkSpeakers" class="active"').replace('id="linkJudges"', 'id="linkJudges" class="active"');
     else if (reqLower.includes('sponsors')) rendered = rendered.replace('id="linkSponsors"', 'id="linkSponsors" class="active"');
@@ -548,7 +553,7 @@ function chat(res, payload) {
       return sendJson(res, 200, { answer: arabic ? q.answerAr : q.answerEn, source: 'faq' });
     }
   }
-  sendJson(res, 200, { answer: arabic ? 'يمكنك تصفّح البرنامج والمتحدثين من القائمة العلوية، أو التواصل معنا من صفحة «اتصل بنا».' : 'Please browse the program and speakers from the menu, or write to us on the Contact page.', source: 'default' });
+  sendJson(res, 200, { answer: arabic ? 'يمكنك تصفّح البرنامج والمتحدثين من القائمة العلوية، أو التواصل معنا من صفحة «تواصل معنا».' : 'Please browse the program and speakers from the menu, or write to us on the Contact page.', source: 'default' });
 }
 
 function handleRequest(req, res) {
@@ -571,7 +576,11 @@ function handleRequest(req, res) {
     res.writeHead(302, { Location: (clean.startsWith('ar_sa/') ? '/Ar_Sa/' : '/') + '#qr-section' });
     return res.end();
   }
-  const retired = { judges_m: 'Speakers', publication_m: 'Publication', schedules_m: 'Schedules' }[clean];
+  if (slug === 'publication' || slug === 'publication_m') {
+    res.writeHead(302, { Location: (clean.startsWith('ar_sa/') ? '/Ar_Sa/' : '/') + 'Ceremony' });
+    return res.end();
+  }
+  const retired = { judges_m: 'Speakers', schedules_m: 'Schedules' }[clean];
   if (retired) { res.writeHead(301, { Location: '/' + retired }); return res.end(); }
 
   if (clean === 'api/chat/faqs' && req.method === 'GET') {

@@ -23,14 +23,9 @@ const to24 = (t) => {
 }
 const mins = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3))
 
-// titles the organisers have not settled ("confirm" = a proposed title, "tba" = no title yet): program-draft-2.json carries the flag
-const draftPath = path.join(root, "Content", "data", "program-draft-2.json")
-const flagOf = new Map()
-if (existsSync(draftPath)) for (const s of JSON.parse(readFileSync(draftPath, "utf8")).sessions) if (s.confirm) flagOf.set(s.speakerId, s.confirm)
 const hallOf = { "track-a": 1, "track-b": 2, "track-c": 3 }
 const sessions = rows.filter((r) => r.LectureTitleEn).map((r) => ({
   id: "s" + r.SessionID,
-  ...(flagOf.has(r.SpeakerID) ? { confirm: flagOf.get(r.SpeakerID) } : {}),
   day: Number(r.DayNumber),
   hall: hallOf[r.Track] || Number(/\d+/.exec(r.RoomEn || "")?.[0]),
   track: String(r.Track || "").replace("track-", "").toUpperCase(),
@@ -63,11 +58,27 @@ for (const d of app.days) for (const bl of d.blocks) if (bl.kind === "break")
   for (const s of sessions) if (s.day === (d.day) && mins(s.start) < mins(bl.end) && mins(s.end) > mins(bl.start))
     warnings.push(`Day ${d.day}: ${s.id} (Hall ${s.hall}, ${s.start}-${s.end}) falls inside "${bl.title.en}" ${bl.start}-${bl.end}`)
 
+// What the public reads. The app's day plan carries working notes and wording that waits for a decision;
+// visitors see only what is settled, so it is taken out or reworded here (by exact English text).
+const publicWording = {
+  "Address by the patron (to be confirmed)": { en: "Opening address", ar: "كلمة الافتتاح" },
+  "Visit to the partners\u2019 and sponsors\u2019 booths": { en: "Visit to the exhibition booths", ar: "زيارة بوثات المعرض" },
+  "Participating startups": { en: "Startup showcase", ar: "عرض الشركات الناشئة" }
+}
+const publicText = (t) => publicWording[t.en] || t
+const days = app.days.map((d) => ({
+  day: d.day, date: d.date, name: d.name,
+  blocks: d.blocks.map(({ note, groups, ...block }) => ({
+    ...block,
+    ...(groups ? { groups: groups.map((g) => ({ ...g, items: g.items.map(publicText) })) } : {})
+  }))
+}))
+
 const out = {
   generated: "by tools/sync-agenda.mjs from the app's agenda.json and Content/data/speakers.json; do not edit by hand",
   timeZone: app.timeZone,
   tracks: app.tracks.map((t) => ({ id: t.id, hall: t.hall, name: t.name, short: t.short, icon: t.icon })),
-  days: app.days.map((d) => ({ day: d.day, date: d.date, name: d.name, blocks: d.blocks })),
+  days,
   sessions
 }
 if (problems.length) { console.error("PROBLEMS:\n- " + problems.join("\n- ")); process.exit(1) }

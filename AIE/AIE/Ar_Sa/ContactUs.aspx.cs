@@ -72,7 +72,15 @@ namespace AIE.Ar_Sa
                     return;
                 }
 
-                Ado.ContactUsInsert(HttpUtility.HtmlEncode(name), HttpUtility.HtmlEncode(email), mobile, HttpUtility.HtmlEncode(message));
+                var saved = Ado.ContactUsInsert(HttpUtility.HtmlEncode(name), HttpUtility.HtmlEncode(email), mobile, HttpUtility.HtmlEncode(message), ChkNews.Checked);
+                if (saved == null)
+                {
+                    // keep what was typed, and say so, instead of thanking them for a message that was lost
+                    divError.Visible = true;
+                    divError.Attributes["class"] = "alert alert-danger";
+                    divError.InnerHtml = "تعذّر إرسال رسالتك. يُرجى مراسلتنا على Rad-AI@iau.edu.sa.";
+                    return;
+                }
                 divError.Visible = true;
                 divError.Attributes["class"] = "alert alert-success";
                 divError.InnerHtml = ds.Tables[0].Select("Title='Submitsuccess'")[0].ItemArray[3].ToString(); // "Successfully Submitted";
@@ -81,6 +89,7 @@ namespace AIE.Ar_Sa
                 TxtMobile.Text = "";
                 TxtEmail.Text = "";
                 TxtMessage.Text = "";
+                ChkNews.Checked = false;
             }
         }
 

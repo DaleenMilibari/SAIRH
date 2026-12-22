@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 
 const base = (process.argv[2] || 'http://localhost:52541').replace(/\/$/, '');
 const probe = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'audit-centring.page.js'), 'utf8');
-const pages = ['', 'Ceremony', 'Speakers', 'Sponsors', 'ContactUs', 'Schedules', 'Publication'];
+const pages = ['', 'Ceremony', 'Speakers', 'Sponsors', 'ContactUs', 'Schedules', 'Privacy'];
 const sizes = [[320, 700], [390, 844], [768, 1024], [1272, 554], [1440, 900], [1920, 1080]];
 
 const browser = await chromium.launch();

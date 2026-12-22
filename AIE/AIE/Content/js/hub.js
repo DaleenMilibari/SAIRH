@@ -29,7 +29,6 @@
     clock: ['Riyadh time', 'بتوقيت الرياض'],
     program: ['Full program', 'البرنامج الكامل'],
     planTitle: ['The day in order', 'اليوم بالترتيب'],
-    soon: ['Title to be confirmed', 'العنوان بانتظار التأكيد'],
     idleBreak: ['No session at the moment', 'لا توجد جلسة حاليًا'],
     nothingLeft: ['No more sessions today', 'لا مزيد من الجلسات اليوم'],
     notStarted: ['Starts at #', 'تبدأ الساعة #'],
@@ -246,7 +245,6 @@
     return box;
   }
   function who(s) { var p = el('span', 'hub-who'); p.appendChild(el('b', '', pick(s.speaker.name))); var sub = pick(s.speaker.title); if (sub) p.appendChild(el('small', '', sub)); return p; }
-  function soon(s, parent) { if (s.confirm === 'confirm') parent.appendChild(el('small', 'hub-soon', w('soon'))); }
   function link(s, cls) { var a = el('a', cls); a.href = programUrl + '#' + s.id; a.setAttribute('aria-label', pick(s.title) + ', ' + s.start + '. ' + w('open')); return a; }
 
   function drawLanes(day, info, ms) {
@@ -262,7 +260,7 @@
       if (x.now) {
         cur = link(x.now, 'hub-now live');
         var st = el('span', 'hub-pill'); st.appendChild(el('i')); st.appendChild(document.createTextNode(w('live'))); cur.appendChild(st);
-        cur.appendChild(el('span', 'hub-title', pick(x.now.title))); soon(x.now, cur);
+        cur.appendChild(el('span', 'hub-title', pick(x.now.title)));
         var row = el('span', 'hub-speaker'); row.appendChild(avatar(x.now.speaker)); row.appendChild(who(x.now)); cur.appendChild(row);
         var meta = el('span', 'hub-meta'); meta.appendChild(el('span', 'hub-time', x.now.start + '–' + x.now.end));
         var left = el('span', 'hub-left'); meta.appendChild(left); cur.appendChild(meta);
@@ -280,7 +278,7 @@
       if (x.next.length) {
         var nx = x.next[0], nl = link(nx, 'hub-next');
         nl.appendChild(el('small', 'hub-tag', w('next') + ' · ' + nx.start));
-        nl.appendChild(el('span', 'hub-nextTitle', pick(nx.title))); soon(nx, nl);
+        nl.appendChild(el('span', 'hub-nextTitle', pick(nx.title)));
         nl.appendChild(el('span', 'hub-nextWho', pick(nx.speaker.name)));
         ln.appendChild(nl);
         var rest = x.next.slice(1);
@@ -289,7 +287,7 @@
           var ul = el('ul', 'hub-list');
           rest.forEach(function (s, k) {
             var li = el('li'); if (k >= 2 && !expanded[n]) li.hidden = true;
-            var a = link(s, 'hub-item'); a.appendChild(el('time', '', s.start)); a.appendChild(el('span', '', pick(s.title))); soon(s, a); li.appendChild(a); ul.appendChild(li);
+            var a = link(s, 'hub-item'); a.appendChild(el('time', '', s.start)); a.appendChild(el('span', '', pick(s.title))); li.appendChild(a); ul.appendChild(li);
           });
           lt.appendChild(ul);
           if (rest.length > 2) {

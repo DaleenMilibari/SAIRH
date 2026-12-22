@@ -66,7 +66,15 @@ namespace AIE
                 return;
             }
 
-            Ado.ContactUsInsert(HttpUtility.HtmlEncode(name), HttpUtility.HtmlEncode(email), mobile, HttpUtility.HtmlEncode(message));
+            var saved = Ado.ContactUsInsert(HttpUtility.HtmlEncode(name), HttpUtility.HtmlEncode(email), mobile, HttpUtility.HtmlEncode(message), ChkNews.Checked);
+            if (saved == null)
+            {
+                // keep what was typed, and say so, instead of thanking them for a message that was lost
+                divError.Visible = true;
+                divError.Attributes["class"] = "alert alert-danger";
+                divError.InnerHtml = "Your message could not be sent. Please email Rad-AI@iau.edu.sa.";
+                return;
+            }
             divError.Visible = true;
             divError.Attributes["class"] = "alert alert-success";
             divError.InnerHtml = "Your message has been submitted successfully! Thank you for contacting SAIRH 2027.";
@@ -75,6 +83,7 @@ namespace AIE
             TxtMobile.Text = "";
             TxtEmail.Text = "";
             TxtMessage.Text = "";
+            ChkNews.Checked = false;
         }
 
         public bool IsValidEmailAddress(string email)

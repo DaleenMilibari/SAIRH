@@ -1,345 +1,108 @@
-<%@ Page Title="Exhibition & Partner Participation - SAIRH 2027" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="Schedules.aspx.cs" Inherits="AIE.Schedules" %>
+<%@ Page Title="Exhibition - SAIRH 2027" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="Schedules.aspx.cs" Inherits="AIE.Schedules" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <style>
-        /* SiteMap & Exhibition Floor Custom Styles */
-        :root {
-            --research-color: rgba(14, 165, 233, 0.22);
-            --research-stroke: rgba(var(--d-accent-rgb, 56, 189, 248), 0.65);
-            --sponsor-color: rgba(16, 185, 129, 0.22);
-            --sponsor-stroke: rgba(52, 211, 153, 0.65);
-        }
-
-
-        /* Remove double border from map search input and chat input bar */
-        .expo-search-box input,
-        .expo-search-box input[type="text"],
-        .expo-search-box #mapSearchInput,
-        .sairh-chat-input-bar input,
-        .sairh-chat-input-bar input[type="text"],
-        .sairh-chat-input-bar #user-input,
-        .sairh-chat-input {
-            border: none !important;
-            box-shadow: none !important;
-            background: transparent !important;
-            border-radius: 0 !important;
-            padding: 4px 8px !important;
-            outline: none !important;
-        }
-
-        .expo-search-box input:focus,
-        .expo-search-box input[type="text"]:focus,
-        .expo-search-box #mapSearchInput:focus,
-        .sairh-chat-input-bar input:focus,
-        .sairh-chat-input-bar input[type="text"]:focus,
-        .sairh-chat-input-bar #user-input:focus,
-        .sairh-chat-input:focus {
-            border: none !important;
-            box-shadow: none !important;
-            background: transparent !important;
-            outline: none !important;
-        }
-
-        /* Fixed High-Z Hover Tooltip (Never blocked by expo-map-toolbar) */
-        .booth-hover-tooltip {
-            position: fixed !important;
-            z-index: 100000 !important;
-            pointer-events: none !important;
-            background: rgba(var(--d-card-rgb, 15, 23, 42), 0.96) !important;
-            border: 1px solid rgba(var(--d-accent-rgb, 56, 189, 248), 0.45) !important;
-            border-radius: 12px !important;
-            padding: 10px 14px !important;
-            box-shadow: 0 16px 36px rgba(var(--d-shade-rgb, 0, 0, 0), calc(0.65 * var(--d-shade-a, 1))), 0 0 20px rgba(var(--d-accent-rgb, 56, 189, 248), calc(0.25 * var(--d-glow, 1))) !important;
-            color: var(--d-text, #ffffff) !important;
-            font-size: 0.8rem !important;
-            max-width: 270px !important;
-            backdrop-filter: blur(16px) !important;
-            -webkit-backdrop-filter: blur(16px) !important;
-            transition: opacity 0.15s ease, transform 0.1s ease !important;
-        }
-
-
-
-
-        /* Detail Modal */
-        .booth-modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(var(--d-page-rgb, 8, 14, 28), 0.75);
-            backdrop-filter: blur(10px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-        }
-
-        @keyframes modalPopIn {
-            from { transform: scale(0.92); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-    </style>
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Header -->
-    <section class="py-5 simpler-main-bg pt-top" aria-label="Exhibition Header">
+    <section class="py-5 simpler-main-bg pt-top" aria-label="Exhibition">
         <div class="container pt-wrap">
             <div class="pt-text">
-                <span class="pt-label"><i class="bi bi-map" aria-hidden="true"></i> Exhibition &amp; Floor Map</span>
-                <h1 class="text-white">Exhibition &amp; Partner Participation</h1>
-                <p class="text-secondary">A premier global platform connecting leading medical technology providers, innovative startups, research institutions, and national healthcare organizations.</p>
+                <span class="pt-label"><i class="bi bi-map" aria-hidden="true"></i> Exhibition</span>
+                <h1 class="text-white">Exhibition</h1>
+                <p class="text-secondary">An exhibition runs alongside the summit, bringing together medical technology providers, startups, research institutions and healthcare organizations.</p>
             </div>
             <div class="pt-art pt-floor" aria-hidden="true"><svg viewBox="0 0 360 200" direction="ltr"><rect class="hall" x="2" y="2" width="356" height="196" rx="16"/><path class="walk" d="M14 75H346M14 137H346M180 75V198"/><rect class="booth g" style="--i:0" x="14" y="14" width="96" height="52" rx="8"/><rect class="booth b" style="--i:1" x="122" y="14" width="62" height="52" rx="8"/><rect class="booth b" style="--i:2" x="196" y="14" width="62" height="52" rx="8"/><rect class="booth g" style="--i:3" x="270" y="14" width="76" height="52" rx="8"/><rect class="booth c" style="--i:4" x="14" y="84" width="62" height="44" rx="8"/><rect class="booth c" style="--i:5" x="88" y="84" width="62" height="44" rx="8"/><rect class="booth p" style="--i:6" x="210" y="84" width="62" height="44" rx="8"/><rect class="booth p" style="--i:7" x="284" y="84" width="62" height="44" rx="8"/><rect class="booth s" style="--i:8" x="14" y="146" width="130" height="40" rx="8"/><rect class="booth b" style="--i:9" x="216" y="146" width="62" height="40" rx="8"/><rect class="booth g" style="--i:10" x="290" y="146" width="56" height="40" rx="8"/><circle class="here" cx="180" cy="107" r="9"/></svg></div>
         </div>
     </section>
 
-    <!-- Main Exhibition Showcase & SiteMap -->
-    <section class="py-5" aria-label="Exhibition Hall">
+    <!-- Exhibition: what is settled, and who can take part -->
+    <section class="py-5" aria-label="Exhibition">
         <div class="container">
-            <!-- Expo Meta Banner (3 Balanced Columns) -->
             <div class="expo-meta-banner mb-4">
                 <div class="expo-meta-item">
-                    <div class="expo-meta-icon"><i class="bi bi-geo-alt"></i></div>
+                    <div class="expo-meta-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></div>
                     <div>
-                        <div class="text-white font-weight-bold">Venue Center</div>
-                        <div class="text-secondary small">Grand Hyatt Alkhobar Exhibition Hall</div>
+                        <div class="text-white font-weight-bold">Venue</div>
+                        <div class="text-secondary small">Grand Hyatt Alkhobar</div>
                     </div>
                 </div>
                 <div class="expo-meta-item">
-                    <div class="expo-meta-icon"><i class="bi bi-calendar3"></i></div>
+                    <div class="expo-meta-icon"><i class="bi bi-calendar3" aria-hidden="true"></i></div>
                     <div>
-                        <div class="text-white font-weight-bold">Summit Dates</div>
-                        <div class="text-secondary small">28 – 29 March 2027 • 09:00 - 18:00</div>
+                        <div class="text-white font-weight-bold">Dates</div>
+                        <div class="text-secondary small">28–29 March 2027</div>
                     </div>
                 </div>
                 <div class="expo-meta-item">
-                    <div class="expo-meta-icon"><i class="bi bi-grid-3x3-gap"></i></div>
+                    <div class="expo-meta-icon"><i class="bi bi-journal-text" aria-hidden="true"></i></div>
                     <div>
-                        <div class="text-white font-weight-bold">Participation Scope</div>
-                        <div class="text-secondary small">15 Sponsor Pavilions &amp; 30 Research Screens</div>
+                        <div class="text-white font-weight-bold">In the program</div>
+                        <div class="text-secondary small">Exhibition, research posters and innovation showcase</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Map Header -->
-            <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-3">
-                <div>
-                    <h2 class="text-white font-weight-bold h3 mb-1">
-                        <i class="bi bi-map text-info mr-2"></i> Interactive Exhibition Floor Map
-                    </h2>
-                    <p class="text-secondary small mb-0">
-                        Explore research project displays and sponsor pavilions. Collect your stamps at the booths in the SAIRH app.
-                    </p>
-                </div>
+            <div class="pw-lead expo-lead">
+                <h2>Exhibitor and booth details will be announced</h2>
+                <p>The list of exhibitors and the floor plan will appear here once they are confirmed.</p>
             </div>
 
-            <!-- Interactive Map Toolbar -->
-            <div class="expo-map-toolbar mb-4">
-                <div class="row align-items-center g-3">
-                    <!-- Live Search Bar -->
-                    <div class="col-xl-4 col-lg-4 col-md-12 mb-2 mb-lg-0">
-                        <div class="expo-search-box">
-                            <i class="bi bi-search text-info mr-2"></i>
-                            <input type="text" id="mapSearchInput" class="form-control bg-transparent text-white border-0 shadow-none p-0" placeholder="Search booth, company, or AI topic..." data-input="handleMapSearch" />
-                            <button type="button" id="btnClearMapSearch" class="btn btn-sm text-secondary p-0" style="display:none; font-size:1.2rem; line-height:1;" data-act="clearMapSearch" title="Clear Search">&times;</button>
-                        </div>
-                    </div>
-                    <!-- Filter Tabs with Integrated Color Swatches -->
-                    <div class="col-xl-8 col-lg-8 col-md-12 d-flex align-items-center justify-content-lg-end flex-wrap gap-2">
-                        <button type="button" class="expo-filter-pill active" id="fltAll" data-act="setMapFilter" data-arg="all">
-                            <i class="bi bi-grid-fill mr-1"></i> All (<span id="cntAll">45</span>)
-                        </button>
-                        <button type="button" class="expo-filter-pill" id="fltSponsors" data-act="setMapFilter" data-arg="sponsor">
-                            <span class="legend-swatch mr-1" style="background: var(--sponsor-color); border: 1px solid var(--sponsor-stroke); width: 8px; height: 8px; border-radius: 50%; display: inline-block;"></span> Sponsors (15)
-                        </button>
-                        <button type="button" class="expo-filter-pill" id="fltResearch" data-act="setMapFilter" data-arg="research">
-                            <span class="legend-swatch mr-1" style="background: var(--research-color); border: 1px solid var(--research-stroke); width: 8px; height: 8px; border-radius: 50%; display: inline-block;"></span> Research (30)
-                        </button>
-                        <div class="expo-zoom-group">
-                            <button type="button" class="expo-zoom-btn" data-act="zoomMap" data-arg="1.15" title="Zoom In"><i class="bi bi-zoom-in"></i></button>
-                            <button type="button" class="expo-zoom-btn" data-act="zoomMap" data-arg="0.85" title="Zoom Out"><i class="bi bi-zoom-out"></i></button>
-                            <button type="button" class="expo-zoom-btn" data-act="resetMapZoom" title="Reset View"><i class="bi bi-arrows-angle-contract"></i></button>
-                            </div>
-                    </div>
-                </div>
-                <div><span class="text-secondary small" id="searchMatchNotice" style="display:none;"></span></div>
+            <div class="pw-lead expo-who" id="who">
+                <h2>Who can exhibit</h2>
             </div>
-
-            <!-- SVG Floor Plan Canvas Card -->
-            <div class="sitemap-canvas-card" id="sitemapCanvasCard">
-                <div id="boothHoverTooltip" class="booth-hover-tooltip" style="display:none;">
-                    <div class="tooltip-header">
-                        <span class="tooltip-code" id="tooltipCode">R-01</span>
-                        <span class="tooltip-hall" id="tooltipHall">Research Hall</span>
-                    </div>
-                    <div class="tooltip-name" id="tooltipName">Project Title</div>
-                    <div class="tooltip-org" id="tooltipOrg">Organization</div>
-                </div>
-
-                <svg id="exhibition-map" class="floor-plan-svg" viewBox="0 0 1060 520">
-                    <defs>
-                        <!-- Blueprint Grid Pattern -->
-                        <pattern id="blueprint-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-                            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(56, 189, 248, 0.04)" stroke-width="1" />
-                        </pattern>
-                        <!-- Hall Gradients -->
-                        <linearGradient id="research-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="rgba(14, 165, 233, 0.12)" />
-                            <stop offset="100%" stop-color="rgba(15, 23, 42, 0.95)" />
-                        </linearGradient>
-                        <linearGradient id="sponsor-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="rgba(16, 185, 129, 0.12)" />
-                            <stop offset="100%" stop-color="rgba(15, 23, 42, 0.95)" />
-                        </linearGradient>
-                        <linearGradient id="plaza-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="rgba(30, 41, 59, 0.4)" />
-                            <stop offset="100%" stop-color="rgba(15, 23, 42, 0.85)" />
-                        </linearGradient>
-                        <linearGradient id="entrance-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#0284c7" />
-                            <stop offset="50%" stop-color="#38bdf8" />
-                            <stop offset="100%" stop-color="#0284c7" />
-                        </linearGradient>
-                    </defs>
-
-                    <!-- Research Screen Hall Outer Frame -->
-                    <rect x="20" y="20" width="670" height="240" rx="16" fill="url(#research-grad)" stroke="rgba(56, 189, 248, 0.4)" stroke-width="2" />
-                    <rect x="20" y="20" width="670" height="240" rx="16" fill="url(#blueprint-grid)" opacity="0.7" />
-                    
-                    <!-- Research Hall Label -->
-                    <rect x="225" y="105" width="260" height="54" rx="10" fill="rgba(10, 15, 30, 0.75)" stroke="rgba(56, 189, 248, 0.25)" stroke-width="1" />
-                    <text x="355" y="126" font-weight="800" font-size="15" fill="#f8fafc" text-anchor="middle" letter-spacing="1">RESEARCH SCREEN HALL</text>
-                    <text x="355" y="146" font-weight="600" font-size="11" fill="#38bdf8" text-anchor="middle">30 Clinical AI &amp; Diagnostic Showcases</text>
-
-                    <!-- Door Passageway Indicator -->
-                    <line x1="690" y1="125" x2="730" y2="125" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 4" />
-                    <line x1="690" y1="155" x2="730" y2="155" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 4" />
-                    <rect x="696" y="130" width="28" height="20" rx="4" fill="rgba(14, 165, 233, 0.3)" stroke="#38bdf8" stroke-width="1" />
-                    <text x="710" y="143" font-size="8" font-weight="800" fill="#bae6fd" text-anchor="middle">DOOR</text>
-
-                    <!-- Sponsor Hall Outer Frame -->
-                    <rect x="730" y="20" width="310" height="470" rx="16" fill="url(#sponsor-grad)" stroke="rgba(52, 211, 153, 0.4)" stroke-width="2" />
-                    <rect x="730" y="20" width="310" height="470" rx="16" fill="url(#blueprint-grid)" opacity="0.7" />
-
-                    <!-- Sponsor Hall Label -->
-                    <rect x="765" y="38" width="240" height="50" rx="10" fill="rgba(10, 15, 30, 0.75)" stroke="rgba(52, 211, 153, 0.25)" stroke-width="1" />
-                    <text x="885" y="58" font-weight="800" font-size="15" fill="#f8fafc" text-anchor="middle" letter-spacing="1">SPONSOR HALL</text>
-                    <text x="885" y="76" font-weight="600" font-size="11" fill="#34d399" text-anchor="middle">15 Industry Leader Pavilions</text>
-
-                    <!-- Main Hall / Central Networking Plaza -->
-                    <rect x="20" y="280" width="670" height="210" rx="16" fill="url(#plaza-grad)" stroke="rgba(255, 255, 255, 0.12)" stroke-width="1.5" />
-                    <rect x="20" y="280" width="670" height="210" rx="16" fill="url(#blueprint-grid)" opacity="0.4" />
-                    <text x="355" y="375" font-weight="800" font-size="16" fill="#cbd5e1" text-anchor="middle" letter-spacing="1">MAIN NETWORKING PLAZA</text>
-                    <text x="355" y="398" font-weight="500" font-size="11" fill="#64748b" text-anchor="middle">Open Lounge, Coffee Bar &amp; Direct Hall Passage</text>
-
-                    <!-- Entrance Arc with Neon Glow -->
-                    <g transform="translate(885, 490)">
-                        <path d="M -45 -12 A 45 45 0 0 1 45 -12" fill="none" stroke="url(#entrance-grad)" stroke-width="3" />
-                        <rect x="-65" y="-36" width="130" height="24" rx="12" fill="rgba(10, 15, 30, 0.85)" stroke="rgba(56, 189, 248, 0.6)" stroke-width="1.5" />
-                        <text x="0" y="-20" font-size="11" font-weight="800" fill="#38bdf8" text-anchor="middle" letter-spacing="1">↑ MAIN ENTRANCE</text>
-                    </g>
-
-                    <!-- Interactive SVG Booth Nodes Layer (R1-R30 & S1-S15) -->
-                    <g id="booths-layer"></g>
-                </svg>
-            </div>
-
-            <!-- 6 Pavilions Overview Section -->
-            <div class="text-center mb-5 mt-4">
-                <h2 class="text-white font-weight-bold display-6">
-                    A dedicated exhibition hall will feature:
-                </h2>
-            </div>
-
             <div class="pavilion-grid">
-                <!-- Pavilion 01 -->
                 <div class="pavilion-card">
-                    <div class="pavilion-icon-box"><i class="bi bi-globe"></i></div>
+                    <div class="pavilion-icon-box"><i class="bi bi-globe" aria-hidden="true"></i></div>
                     <div>
-                        <span class="pavilion-badge">SECTOR 01</span>
-                        <h3 class="pavilion-title">International AI &amp; Radiology Companies</h3>
-                        <p class="pavilion-desc">Global leaders showcasing cutting-edge diagnostic algorithms, modality hardware, and AI workflow suites.</p>
+                        <h3 class="pavilion-title">AI &amp; Radiology Companies</h3>
+                        <p class="pavilion-desc">Diagnostic software, imaging equipment and workflow tools.</p>
                     </div>
                 </div>
-
-                <!-- Pavilion 02 -->
                 <div class="pavilion-card">
-                    <div class="pavilion-icon-box"><i class="bi bi-rocket-takeoff"></i></div>
+                    <div class="pavilion-icon-box"><i class="bi bi-rocket-takeoff" aria-hidden="true"></i></div>
                     <div>
-                        <span class="pavilion-badge">SECTOR 02</span>
                         <h3 class="pavilion-title">Digital Health Startups</h3>
-                        <p class="pavilion-desc">High-growth health tech ventures presenting disruptive solutions in medical imaging automation.</p>
+                        <p class="pavilion-desc">New products for medical imaging and patient care.</p>
                     </div>
                 </div>
-
-                <!-- Pavilion 03 -->
                 <div class="pavilion-card">
-                    <div class="pavilion-icon-box"><i class="bi bi-mortarboard"></i></div>
+                    <div class="pavilion-icon-box"><i class="bi bi-mortarboard" aria-hidden="true"></i></div>
                     <div>
-                        <span class="pavilion-badge">SECTOR 03</span>
                         <h3 class="pavilion-title">Universities &amp; Research Centers</h3>
-                        <p class="pavilion-desc">Academic powerhouses presenting breakthrough medical research, peer-reviewed clinical data, and pilot trials.</p>
+                        <p class="pavilion-desc">Research projects, clinical data and pilot studies.</p>
                     </div>
                 </div>
-
-                <!-- Pavilion 04 -->
                 <div class="pavilion-card">
-                    <div class="pavilion-icon-box"><i class="bi bi-bank"></i></div>
+                    <div class="pavilion-icon-box"><i class="bi bi-bank" aria-hidden="true"></i></div>
                     <div>
-                        <span class="pavilion-badge">SECTOR 04</span>
                         <h3 class="pavilion-title">National Organizations</h3>
-                        <p class="pavilion-desc">Strategic regulatory and national entities: SDAIA, Aramco Digital, Ministry of Health (MOH), and SFDA.</p>
+                        <p class="pavilion-desc">Government and regulatory bodies working in health, data and artificial intelligence.</p>
                     </div>
                 </div>
-
-                <!-- Pavilion 05 -->
                 <div class="pavilion-card">
-                    <div class="pavilion-icon-box"><i class="bi bi-lightbulb"></i></div>
+                    <div class="pavilion-icon-box"><i class="bi bi-lightbulb" aria-hidden="true"></i></div>
                     <div>
-                        <span class="pavilion-badge">SECTOR 05</span>
                         <h3 class="pavilion-title">Healthcare Innovators</h3>
-                        <p class="pavilion-desc">Visionary clinical practitioners, biomedical engineers, and radiologic data pioneers driving healthcare transformation.</p>
+                        <p class="pavilion-desc">Clinicians, biomedical engineers and data scientists with ideas for radiology.</p>
                     </div>
                 </div>
-
-                <!-- Pavilion 06 -->
                 <div class="pavilion-card">
-                    <div class="pavilion-icon-box"><i class="bi bi-heart-pulse"></i></div>
+                    <div class="pavilion-icon-box"><i class="bi bi-heart-pulse" aria-hidden="true"></i></div>
                     <div>
-                        <span class="pavilion-badge">SECTOR 06</span>
                         <h3 class="pavilion-title">Non-Profit Organizations</h3>
-                        <p class="pavilion-desc">Societies, medical foundations, and non-profit healthcare bodies dedicated to patient safety and quality standards.</p>
+                        <p class="pavilion-desc">Scientific societies and foundations focused on patient safety and quality of care.</p>
                     </div>
                 </div>
+            </div>
+
+            <div class="pw-role">
+                <h3>Exhibit at the summit</h3>
+                <p>Tell us about your organization and what you would like to show.</p>
+                <a class="pw-cta" href="ContactUs">Ask about exhibiting <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
             </div>
         </div>
     </section>
 
-    <!-- Detail Modal Dialog -->
-    <div class="booth-modal-backdrop" id="boothModal" data-backdrop="closeModal">
-        <div class="booth-modal-box">
-            <div class="d-flex justify-content-between align-items-start mb-3">
-                <div>
-                    <span class="booth-modal-badge" id="modalBadge">Hall Badge</span>
-                    <h3 class="font-weight-bold m-0 text-white" id="modalTitle">Booth Code</h3>
-                    <div class="text-info small font-weight-bold mt-1" id="modalOrg">Organization</div>
-                </div>
-                <button type="button" class="close text-secondary" style="font-size: 1.8rem; cursor:pointer; opacity: 0.8; transition: opacity 0.2s;" data-act="closeModal" aria-label="Close">
-                    &times;
-                </button>
-            </div>
-
-            <div class="mb-3">
-                <div class="text-secondary small font-weight-bold mb-1"><i class="bi bi-tags text-info mr-1"></i> Focus Categories:</div>
-                <div class="text-light small mb-0 d-flex flex-wrap" id="modalCategories" style="line-height: 1.5; gap: 4px;"></div>
-            </div>
-
-            <div class="text-secondary small"><i class="bi bi-phone mr-1 text-info"></i> Collect this booth's stamp in the SAIRH app.</div>
-        </div>
-    </div>
-
-    <!-- Interactive SiteMap Script -->
-    <script src="<%= ResolveUrl("~/Content/js/expo-map.js?v=20261223") %>"></script>
-    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20261223") %>" defer></script>
-    <script src="<%= ResolveUrl("~/Content/js/map-gestures.js?v=20261223") %>" defer></script>
+    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20261225") %>" defer></script>
 </asp:Content>

@@ -29,29 +29,29 @@
   },
   {
     "categoryId": "partners_and_sponsors",
-    "categoryNameAr": "الرعاة والجهات الشريكة",
-    "categoryNameEn": "Partners and Sponsors",
+    "categoryNameAr": "الشركاء والمعرض",
+    "categoryNameEn": "Partners and Exhibition",
     "questions": [
       {
-        "id": "government_and_national_entities",
-        "questionAr": "ما أبرز الجهات الحكومية والوطنية المشاركة والداعمة للقمة؟",
-        "questionEn": "What are the most prominent governmental and national entities participating in and supporting the summit?",
-        "answerAr": "تشمل الجهات الحكومية والوطنية الرئيسية: سدايا، وزارة الصحة، هيئة البحث والتطوير والابتكار (RDIA)، هيئة الحكومة الرقمية، هيئة تطوير المنطقة الشرقية، الهيئة الوطنية للأمن السيبراني، هيئة الغذاء والدواء (SFDA)، والهيئة السعودية للمواصفات والمقاييس والجودة (SASO).",
-        "answerEn": "The main governmental and national entities include: SDAIA, Ministry of Health, Research, Development and Innovation Authority (RDIA), Digital Government Authority, Eastern Province Development Authority, National Cybersecurity Authority, Saudi Food and Drug Authority (SFDA), and the Saudi Standards, Metrology and Quality Organization (SASO)."
+        "id": "partners",
+        "questionAr": "من هم شركاء القمة؟",
+        "questionEn": "Who are the summit's partners?",
+        "answerAr": "سيُعلن عن الشركاء، وتُنشر أسماؤهم في صفحة الشركاء بعد اعتمادها.",
+        "answerEn": "Partners will be announced. Their names will appear on the Partners page once agreements are confirmed."
       },
       {
-        "id": "strategic_and_technical_partners",
-        "questionAr": "من هم الشركاء الاستراتيجيون والتقنيون للقمة؟",
-        "questionEn": "Who are the strategic and technical partners of the summit?",
-        "answerAr": "من أبرز الشركاء التقنيين والاستراتيجيين: أرامكو ديجيتال (Aramco Digital)، وادي الدمام، مدينة الملك عبد العزيز للعلوم والتقنية (KACST)، وغرفة الشرقية.",
-        "answerEn": "Prominent technical and strategic partners include: Aramco Digital, Dammam Valley, King Abdulaziz City for Science and Technology (KACST), and the Eastern Province Chamber."
+        "id": "exhibitors",
+        "questionAr": "من هم العارضون في المعرض المصاحب؟",
+        "questionEn": "Who is exhibiting at the summit?",
+        "answerAr": "ستُعلن تفاصيل العارضين والبوثات، وتُنشر في صفحة المعرض بعد اعتمادها.",
+        "answerEn": "Exhibitor and booth details will be announced. They will appear on the Exhibition page once confirmed."
       },
       {
-        "id": "global_companies",
-        "questionAr": "ما هي الشركات العالمية الكبرى المشاركة في المعرض المصاحب؟",
-        "questionEn": "What major global companies are participating in the accompanying exhibition?",
-        "answerAr": "تشمل الشركات العالمية: Microsoft، Google Cloud، NVIDIA، Oracle Health، Amazon Web Services (AWS)، Siemens Healthineers، GE HealthCare، وPhilips Healthcare.",
-        "answerEn": "Global companies include: Microsoft, Google Cloud, NVIDIA, Oracle Health, Amazon Web Services (AWS), Siemens Healthineers, GE HealthCare, and Philips Healthcare."
+        "id": "take_part",
+        "questionAr": "كيف يمكن لجهتي أن تصبح شريكًا أو تشارك في المعرض؟",
+        "questionEn": "How can my organization become a partner or exhibit?",
+        "answerAr": "أرسل رسالة من صفحة «تواصل معنا»، أو راسل Rad-AI@iau.edu.sa مع نبذة عن جهتك.",
+        "answerEn": "Send a message from the Contact page, or email Rad-AI@iau.edu.sa with a few lines about your organization."
       }
     ]
   },
@@ -70,16 +70,16 @@
       {
         "id": "agenda",
         "questionAr": "ما هو برنامج القمة على مدى اليومين؟",
-        "questionEn": "What is the summit's programme over the two days?",
-        "answerAr": "اليوم الأول، الأحد 28 مارس 2027: التسجيل 08:00–09:00، والجلسات العلمية في ثلاث قاعات 09:00–12:30، واستراحة وغداء 12:30–13:30، واستكمال الجلسات 13:30–16:30، ثم جلسة Innovation & Networking من 16:30 إلى 17:00. اليوم الثاني، الاثنين 29 مارس: جولة راعي الحفل وافتتاح المعرض 08:30–09:20، والحفل الرسمي 09:30–10:45، واستراحة 10:45–11:15، وجلسات المسارات 11:15–13:00، والغداء 13:00–14:00، والجلسات الختامية 14:00–16:00، والحفل الختامي 16:00–16:30. أوقات المحاضرات تُعلن لاحقاً.",
-        "answerEn": "Day 1, Sunday 28 March 2027: registration 08:00–09:00, scientific sessions in three halls 09:00–12:30, lunch and break 12:30–13:30, sessions continue 13:30–16:30, then the Innovation & Networking Session 16:30–17:00. Day 2, Monday 29 March: the patron's tour and exhibition opening 08:30–09:20, official ceremony 09:30–10:45, break 10:45–11:15, track sessions 11:15–13:00, lunch 13:00–14:00, closing sessions 14:00–16:00, closing ceremony 16:00–16:30. The times of the individual talks will be announced."
+        "questionEn": "What is the program over the two days?",
+        "answerAr": "البرنامج مبدئي وقابل للتعديل. اليوم الأول، الأحد 28 مارس 2027: الجلسات العلمية 09:00–10:30، واستراحة قهوة 10:30–11:00، والجلسات العلمية 11:00–12:00، والغداء والصلاة 12:00–13:00، والنقاشات العلمية والملصقات البحثية والمعرض 13:00–15:00، والتواصل وعرض الابتكارات 15:00–16:00. اليوم الثاني، الاثنين 29 مارس: جولة في المعرض 09:00–09:25، والحفل الرسمي 09:30–10:45، واستراحة قهوة 10:45–11:15، والجلسات العلمية 11:15–12:45، والغداء والصلاة 12:45–13:45، وورش العمل والملصقات وعرض الابتكارات 13:45–15:00، والختام والتواصل 15:00–16:00. جميع الأوقات بتوقيت الرياض، وتجد في صفحة البرنامج كل محاضرة وقاعتها.",
+        "answerEn": "The program is preliminary and subject to change. Day 1, Sunday 28 March 2027: scientific sessions 09:00–10:30, coffee break 10:30–11:00, scientific sessions 11:00–12:00, lunch and prayer 12:00–13:00, scientific discussions, research posters and exhibition 13:00–15:00, networking and innovation showcase 15:00–16:00. Day 2, Monday 29 March: tour of the exhibition 09:00–09:25, official ceremony 09:30–10:45, coffee break 10:45–11:15, scientific sessions 11:15–12:45, lunch and prayer 12:45–13:45, workshops, posters and innovation showcase 13:45–15:00, closing and networking 15:00–16:00. All times are Riyadh time. The Program page has each talk and its hall."
       },
       {
         "id": "speakers",
-        "questionAr": "من أبرز المتحدثين المحليين والدوليين المشاركين في القمة؟",
-        "questionEn": "Who are the prominent local and international speakers participating in the summit?",
-        "answerAr": "محلياً: د. إيمان الشهري (جامعة الإمام عبدالرحمن بن فيصل)، ود. آمنة كاشقري (مدينة الملك عبدالعزيز الطبية بالحرس الوطني)، ود. عبدالعزيز الملحم (تجمع الأحساء الصحي). دولياً: بروفيسور مارك ماكنتي ود. أندرو إنغلاند من كلية جامعة كورك في إيرلندا.",
-        "answerEn": "Locally: Dr. Eman Alshehri (Imam Abdulrahman Bin Faisal University), Dr. Amna Kashgari (King Abdulaziz Medical City, MNGHA) and Dr. Abdulaziz Almulhim (Alahsa Health Cluster). Internationally: Prof. Mark McEntee and Dr. Andrew England of University College Cork, Ireland."
+        "questionAr": "من هم المتحدثون في القمة؟",
+        "questionEn": "Who is speaking at the summit?",
+        "answerAr": "واحد وعشرون متحدثًا في المسارات الثلاثة، من داخل المملكة وخارجها. تجد في صفحة المتحدثين نبذة عن كل متحدث. البرنامج مبدئي وقابل للتعديل.",
+        "answerEn": "Twenty-one speakers across the three tracks, from the Kingdom and abroad. The Speakers page has each speaker's profile. The program is preliminary and subject to change."
       }
     ]
   },
@@ -97,10 +97,10 @@
       },
       {
         "id": "registration_and_participation",
-        "questionAr": "كيف يمكن للمهتمين التسجيل أو المشاركة في فعاليات القمة؟",
-        "questionEn": "How can interested individuals register or participate in the summit activities?",
-        "answerAr": "يمكن التسجيل ومتابعة تفاصيل أوراق العمل وحضور الجلسات من خلال المنصة الرقمية الرسمية الخاصة بالقمة أو عبر التنسيق مع لجان التنظيم بالجامعة.",
-        "answerEn": "You can register and follow the details of working papers and attend sessions through the official digital platform of the summit or by coordinating with the university's organizing committees."
+        "questionAr": "كيف أسجّل في القمة؟",
+        "questionEn": "How can I register for the summit?",
+        "answerAr": "لم يُفتح التسجيل بعد، وستُعلن تفاصيله في هذا الموقع وفي تطبيق SAIRH. للاستفسار راسل Rad-AI@iau.edu.sa.",
+        "answerEn": "Registration has not opened yet. Details will be announced on this website and in the SAIRH app. For questions, email Rad-AI@iau.edu.sa."
       }
     ]
   }

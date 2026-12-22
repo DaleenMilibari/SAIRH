@@ -48,6 +48,11 @@ namespace AIE {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox TxtMessage;
+
+        /// <summary>
+        /// ChkNews control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.CheckBox ChkNews;
         
         /// <summary>
         /// BtnSubmit control.

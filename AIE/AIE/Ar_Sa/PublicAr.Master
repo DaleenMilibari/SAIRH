@@ -3,32 +3,41 @@
 <html lang="ar" dir="rtl">
 <head runat="server">
     <meta charset="utf-8" />
-    <title>القمة السعودية للذكاء الاصطناعي في الاشعة والابتكار الصحي</title>
+    <title>القمة السعودية للذكاء الاصطناعي في الأشعة والابتكار الصحي</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta name="theme-color" content="#0a1433" />
-    <script src="<%= ResolveUrl("~/Content/js/theme-init.js?v=20261224") %>"></script>
+    <script src="<%= ResolveUrl("~/Content/js/theme-init.js?v=20261225") %>"></script>
     <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/Admin/*"}},{"not":{"selector_matches":"[target=_blank], [href^='#']"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"selector_matches":"#mainmenu a[href]:not([target=_blank])"},"eagerness":"eager"}]}</script>
-    <script src="<%= ResolveUrl("~/Content/js/instant-nav.js?v=20261223") %>" defer></script>
-    <meta content="القمة السعودية للذكاء الاصطناعي في الأشعة والابتكار الصحي" name="description" />
+    <script src="<%= ResolveUrl("~/Content/js/instant-nav.js?v=20261225") %>" defer></script>
+    <meta content="القمة السعودية للذكاء الاصطناعي في الأشعة والابتكار الصحي، 28–29 مارس 2027، جراند حياة الخبر." name="description" />
     <meta content="الذكاء الاصطناعي، الأشعة، الابتكار الصحي، السعودية، 2027" name="keywords" />
     <meta content="SAIRH" name="author" />
+    <%= SeoTags() %>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SAIRH 2027" />
+    <meta property="og:locale" content="ar_SA" />
+    <meta property="og:description" content="القمة السعودية للذكاء الاصطناعي في الأشعة والابتكار الصحي، 28–29 مارس 2027، جراند حياة الخبر." />
+    <meta property="og:image" content="https://www.sairh.ruaahealth.sa/Content/images/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Core Stylesheets -->
-    <link id="bootstrap" href="<%= ResolveUrl("~/Content/css/bootstrap-rtl.min.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <link id="bootstrapgrid" href="<%= ResolveUrl("~/Content/css/bootstrap-grid-rtl.min.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <link id="bootstrapreboot" href="<%= ResolveUrl("~/Content/css/bootstrap-reboot-rtl.min.css?v=20261223") %>" rel="stylesheet" type="text/css" />
+    <link id="bootstrap" href="<%= ResolveUrl("~/Content/css/bootstrap-rtl.min.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <link id="bootstrapgrid" href="<%= ResolveUrl("~/Content/css/bootstrap-grid-rtl.min.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <link id="bootstrapreboot" href="<%= ResolveUrl("~/Content/css/bootstrap-reboot-rtl.min.css?v=20261225") %>" rel="stylesheet" type="text/css" />
     <link rel="preload" href="<%= ResolveUrl("~/Content/fonts/Cairo-SAIRH.woff2") %>" as="font" type="font/woff2" crossorigin />
-    <link href="<%= ResolveUrl("~/Content/css/bootstrap-icons-sairh.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/sairh-tokens.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/style.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/live-dashboard.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/liquid-glass-theme.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/chat.css?v=20261224") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/sairh-light.css?v=20261224") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/pages.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/agenda.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/page-tops.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/shell.css?v=20261224") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/bootstrap-icons-sairh.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/sairh-tokens.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/style.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/live-dashboard.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/liquid-glass-theme.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/chat.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/sairh-light.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/pages.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/agenda.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/page-tops.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/shell.css?v=20261225") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/images/favicon-16.png?v=2") %>" rel="icon" type="image/png" sizes="16x16" />
     <link href="<%= ResolveUrl("~/Content/images/favicon-32.png?v=2") %>" rel="icon" type="image/png" sizes="32x32" />
     <link href="<%= ResolveUrl("~/Content/images/favicon-192.png?v=2") %>" rel="icon" type="image/png" sizes="192x192" />
@@ -60,8 +69,8 @@
                                 <li><a href="Ceremony" runat="server" id="linkCeremonyAr"><i class="bi bi-calendar2-check"></i> <span>البرنامج والمسارات</span></a></li>
                                 <li><a href="Schedules" runat="server" id="linkSchedulesAr"><i class="bi bi-buildings"></i> <span>المعرض</span></a></li>
                                 <li><a href="Speakers" runat="server" id="linkSpeakersAr"><i class="bi bi-people"></i> <span>المتحدثون</span></a></li>
-                                <li><a href="Sponsors" runat="server" id="linkSponsorsAr"><i class="bi bi-award"></i> <span>الرعاة</span></a></li>
-                                <li><a href="ContactUs" runat="server" id="linkContactUsAr"><i class="bi bi-envelope"></i> <span>اتصل بنا</span></a></li>
+                                <li><a href="Sponsors" runat="server" id="linkSponsorsAr"><i class="bi bi-award"></i> <span>الشركاء</span></a></li>
+                                <li><a href="ContactUs" runat="server" id="linkContactUsAr"><i class="bi bi-envelope"></i> <span>تواصل معنا</span></a></li>
                             </ul>
 
                             <!-- Account & Language Switcher Group -->
@@ -79,7 +88,7 @@
 
                         <!-- أدوات نهاية الترويسة: زر القائمة المتنقلة وشعار عام الذكاء الاصطناعي 2026 (على اليسار في الواجهة العربية) -->
                         <div class="header-end-controls">
-                            <span id="menu-btn" role="button" aria-label="Toggle navigation"></span>
+                            <span id="menu-btn" role="button" aria-label="فتح القائمة"></span>
                             <div class="header-partner-logo">
                                 <a href="https://sdaia.gov.sa" target="_blank" rel="noopener noreferrer" title="عام الذكاء الاصطناعي 2026">
                                     <img alt="عام الذكاء الاصطناعي 2026" class="year-of-ai-logo only-dark" src="<%= ResolveUrl("~/Content/images/year-of-ai-2026-logo-white.png") %>" /><img alt="عام الذكاء الاصطناعي 2026" class="year-of-ai-logo only-light" src="<%= ResolveUrl("~/Content/images/brand/year-of-ai-2026-logo-navy.png") %>" />
@@ -116,10 +125,10 @@
                             <ul>
                                 <li><a href="<%= ResolveUrl("~/Ar_Sa/Ceremony") %>">البرنامج والمسارات</a></li>
                                 <li><a href="<%= ResolveUrl("~/Ar_Sa/Speakers") %>">المتحدثون</a></li>
-                                <li><a href="<%= ResolveUrl("~/Ar_Sa/Sponsors") %>">الرعاة</a></li>
+                                <li><a href="<%= ResolveUrl("~/Ar_Sa/Sponsors") %>">الشركاء</a></li>
                                 <li><a href="<%= ResolveUrl("~/Ar_Sa/Schedules") %>">المعرض</a></li>
-                                <li><a href="<%= ResolveUrl("~/Ar_Sa/Publication") %>">نظرة على المسارات</a></li>
-                                <li><a href="<%= ResolveUrl("~/Ar_Sa/ContactUs") %>">اتصل بنا</a></li>
+                                
+                                <li><a href="<%= ResolveUrl("~/Ar_Sa/ContactUs") %>">تواصل معنا</a></li>
                             </ul>
                         </nav>
                         <div class="sx-foot-contact">
@@ -136,7 +145,7 @@
                             </a>
                         </div>
                     </div>
-                    <p class="sx-foot-copy">&copy; 2027 القمة السعودية للذكاء الاصطناعي في الأشعة والابتكار الصحي</p>
+                    <p class="sx-foot-copy">&copy; 2027 القمة السعودية للذكاء الاصطناعي في الأشعة والابتكار الصحي<a class="sx-foot-legal" href="<%= ResolveUrl("~/Ar_Sa/Privacy") %>">إشعار الخصوصية</a></p>
                 </div>
             </footer>
 
@@ -144,24 +153,24 @@
         </div>
 
         <!-- Core JavaScript Files -->
-        <script src="<%= ResolveUrl("~/Content/js/jquery.min.js?v=20261223") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/popper.min.js?v=20261223") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/bootstrap.min.js?v=20261223") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/easing.js?v=20261223") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/compat-stubs.js?v=20261223") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/validation.js?v=20261223") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/enquire.min.js?v=20261223") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/jquery.plugin.js?v=20261223") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/jquery.countTo.js?v=20261223") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/jquery.countdown.js?v=20261223") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/designesia_ar.js?v=20261223") %>"></script>
-        <script src="<%= ResolveUrl("~/Content/js/site-shell.js?v=20261223") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/jquery.min.js?v=20261225") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/popper.min.js?v=20261225") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/bootstrap.min.js?v=20261225") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/easing.js?v=20261225") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/compat-stubs.js?v=20261225") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/validation.js?v=20261225") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/enquire.min.js?v=20261225") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/jquery.plugin.js?v=20261225") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/jquery.countTo.js?v=20261225") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/jquery.countdown.js?v=20261225") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/designesia_ar.js?v=20261225") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/site-shell.js?v=20261225") %>"></script>
 
 
         <!-- Live Dashboard & Scroll Reveal Scripts -->
-        <script src="<%= ResolveUrl("~/Scripts/dashboard.js?v=20261223") %>"></script>
-        <script src="<%= ResolveUrl("~/Scripts/scroll-reveal.js?v=20261223") %>"></script>
-        <script src="<%= ResolveUrl("~/Scripts/hero-slider.js?v=20261223") %>"></script>
+        <script src="<%= ResolveUrl("~/Scripts/dashboard.js?v=20261225") %>"></script>
+        <script src="<%= ResolveUrl("~/Scripts/scroll-reveal.js?v=20261225") %>"></script>
+        <script src="<%= ResolveUrl("~/Scripts/hero-slider.js?v=20261225") %>"></script>
 
         <!-- SAIRH AI Chatbot Interactive Floating Action Button & Window -->
         <div id="sairh-chat-fab-container" class="sairh-chat-fab-wrap">
@@ -206,10 +215,11 @@
                         <i class="bi bi-send-fill"></i>
                     </button>
                 </div>
+                <p class="sairh-chat-note"><span id="chat-note">لا تشارك بيانات شخصية أو صحية.</span> <a id="chat-note-link" href="<%= ResolveUrl("~/Ar_Sa/Privacy") %>" data-en="<%= ResolveUrl("~/Privacy") %>" data-ar="<%= ResolveUrl("~/Ar_Sa/Privacy") %>">إشعار الخصوصية</a></p>
             </div>
         </div>
 
-        <script src="<%= ResolveUrl("~/Scripts/chat.js?v=20261223") %>"></script>
+        <script src="<%= ResolveUrl("~/Scripts/chat.js?v=20261225") %>"></script>
     </form>
 </body>
 </html>

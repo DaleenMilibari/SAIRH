@@ -153,12 +153,12 @@ body:has(#program-schedule) { overflow: visible !important; }
 @keyframes agFade { from { opacity: 0; } }
 /* centred by what is drawn, measured on screen: these fonts leave more room above letters than below, Arabic most */
 .ag .ag-day { padding: 10px 20px 14px; }
-html[dir="rtl"] .ag .ag-track { padding-block: 1px 7px; }
+html[dir="rtl"] .ag .ag-track { padding-block: 2px 6px; }
 @media (max-width: 767px) {
   .ag .ag-day { padding: 8px 8px 14px; }
   html[dir="rtl"] .ag .ag-day { padding: 6px 8px 15px; }
   html[dir="rtl"] .ag .ag-track { padding-block: 7px; }
-  .ag .ag-track { padding-block: 9px 5px; }
+  .ag .ag-track { padding-block: 8px 6px; }
 }
 
 /* ==== 2027 identity: no coloured edge lines. Hall = gradient tile with fading stripes; talk = quiet tint of its hall ==== */
