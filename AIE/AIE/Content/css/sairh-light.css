@@ -31,7 +31,7 @@ html[data-theme="light"] #content a.btn:not(.btn-outline-info):not(.btn-info) { 
 html[data-theme="light"] #content .pillar-number { color: var(--accent-ink) !important; }
 html[data-theme="light"] #content .btn-outline-info { color: var(--accent-ink) !important; border-color: var(--accent-ink) !important; }
 html[data-theme="light"] .simpler-main-bg, html[data-theme="light"] .fluted-wave-bg { background: radial-gradient(circle at 50% 0%, rgba(2, 132, 199, .16) 0%, var(--bg) 75%) !important; }
-html[data-theme="light"] #content input, html[data-theme="light"] #content select, html[data-theme="light"] #content textarea, html[data-theme="light"] #content .form-control {
+html[data-theme="light"] #content input:not([type="submit"]), html[data-theme="light"] #content select, html[data-theme="light"] #content textarea, html[data-theme="light"] #content .form-control {
   background: #fff !important; color: var(--text) !important; border-color: var(--line) !important; }
 html[data-theme="light"] #content ::placeholder { color: var(--muted) !important; opacity: 1; }
 
