@@ -414,7 +414,7 @@
     <Content Include="Content\css\jquery.countdown.css" />
     <Content Include="Content\css\live-dashboard.css" />
     <Content Include="Content\css\liquid-glass-theme.css" />
-    <Content Include="Database\SAIRH_Auth_Account_Management.sql" />
+    <None Include="Database\SAIRH_Auth_Account_Management.sql" />
     <Content Include="Content\css\chat.css" />
     <Content Include="Content\css\magnific-popup.css" />
     <Content Include="Content\css\owl.carousel.css" />
