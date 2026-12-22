@@ -16,7 +16,7 @@ using System.Web.Security;
 namespace AIE
 {
     /// <summary>
-    /// Comprehensive Enterprise Authentication and Account Management for SAIRH 2026.
+    /// Comprehensive Enterprise Authentication and Account Management for SAIRH 2027.
     ///
     /// Security Standards:
     ///  - Passwords hashed with PBKDF2-HMAC-SHA512 (210,000 iterations, random 16-byte cryptographic salt per user),
@@ -1578,7 +1578,7 @@ namespace AIE
             { "CurrentPasswordWrong",  new[] { "Your current password is incorrect.",                                   "كلمة المرور الحالية غير صحيحة." } },
             { "ProfileSaved",          new[] { "Your profile has been updated.",                                        "تم تحديث بياناتك بنجاح." } },
             { "PasswordChanged",       new[] { "Your password has been changed.",                                       "تم تغيير كلمة المرور بنجاح." } },
-            { "Welcome",               new[] { "Your account has been created. Welcome to SAIRH 2026!",                 "تم إنشاء حسابك بنجاح. مرحباً بك في SAIRH 2026!" } },
+            { "Welcome",               new[] { "Your account has been created. Welcome to SAIRH 2027!",                 "تم إنشاء حسابك بنجاح. مرحباً بك في SAIRH 2027!" } },
             { "ResetLinkSent",         new[] { "A password reset link has been generated. Please check the instructions below to reset your password.", "تم إنشاء رابط إعادة تعيين كلمة المرور. يرجى اتباع التعليمات أدناه لتعيين كلمة مرور جديدة." } },
             { "ResetTokenInvalid",     new[] { "This password reset link is invalid or has expired. Please request a new one.", "رابط إعادة تعيين كلمة المرور غير صالح أو منتهي الصلاحية. يرجى طلب رابط جديد." } },
             { "PasswordResetSuccess",  new[] { "Your password has been reset successfully! You can now sign in.", "تمت إعادة تعيين كلمة المرور بنجاح! يمكنك الآن تسجيل الدخول." } },

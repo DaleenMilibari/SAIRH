@@ -1,0 +1,513 @@
+{
+  "source": "SAIRH_2027 Two Day Program.docx (organisers' draft, received 17 Dec 2026). Draft for comment: dates, ceremony programme, patron and VIP route are provisional.",
+  "dates": {
+    "1": "2027-03-28",
+    "2": "2027-03-29"
+  },
+  "halls": {
+    "A": {
+      "en": "Hall 1A",
+      "ar": "القاعة 1A"
+    },
+    "B": {
+      "en": "Hall 2B",
+      "ar": "القاعة 2B"
+    },
+    "C": {
+      "en": "Hall 3C",
+      "ar": "القاعة 3C"
+    }
+  },
+  "newSpeakers": {
+    "31": {
+      "fullNameEn": "Dr. Ibrahim Khormi",
+      "fullNameAr": "د. إبراهيم خرمي",
+      "initials": "IK"
+    },
+    "33": {
+      "fullNameEn": "Dr. Abdullah Aljughaiman",
+      "fullNameAr": "د. عبدالله الجغيمان",
+      "initials": "AA"
+    },
+    "34": {
+      "fullNameEn": "Dr. Qurain Alqurain",
+      "fullNameAr": "د. قرين القرين",
+      "initials": "QA",
+      "jobTitleEn": "Associate Professor of Magnetic Resonance Imaging",
+      "jobTitleAr": "أستاذ مشارك في أشعة الرنين المغناطيسي",
+      "organizationEn": "University of Hail",
+      "organizationAr": "جامعة حائل",
+      "sector": "academic",
+      "sectorNameEn": "Academic & Universities",
+      "sectorNameAr": "أكاديمي وجامعي",
+      "image": "/Content/images/speakers/Qurain-Alqurain-Photo.png",
+      "cv": "/Content/docs/speakers/Qurain-Alqurain-CV.pdf"
+    },
+    "35": {
+      "fullNameEn": "Dr. Hussain Alarfaj",
+      "fullNameAr": "د. حسين العرفج",
+      "initials": "HA",
+      "jobTitleEn": "Neuroradiology and Head & Neck Imaging Consultant",
+      "jobTitleAr": "استشاري الأشعة العصبية وأشعة الرأس والعنق",
+      "organizationEn": "King Fahad Specialist Hospital - Dammam",
+      "organizationAr": "مستشفى الملك فهد التخصصي - الدمام",
+      "sector": "clinical",
+      "sectorNameEn": "Hospitals & Healthcare",
+      "sectorNameAr": "رعاية صحية ومستشفيات",
+      "image": "/Content/images/speakers/Hussain-Alarfaj-Photo.jpg",
+      "cv": "/Content/docs/speakers/Hussain-Alarfaj-CV.pdf"
+    },
+    "36": {
+      "fullNameEn": "Dr. Maram Algarni",
+      "fullNameAr": "د. مرام القرني",
+      "initials": "MA"
+    }
+  },
+  "sessions": [
+    {
+      "day": 1,
+      "track": "A",
+      "start": "09:00",
+      "end": "09:30",
+      "speakerId": 2,
+      "titleEn": "Artificial Intelligence in Medical Imaging: From Data-Driven Insights to Clinical Impact",
+      "titleAr": null,
+      "confirm": null
+    },
+    {
+      "day": 1,
+      "track": "A",
+      "start": "09:30",
+      "end": "10:00",
+      "speakerId": 5,
+      "titleEn": "Transforming Radiology with AI and Agentic AI",
+      "titleAr": null,
+      "confirm": null
+    },
+    {
+      "day": 1,
+      "track": "A",
+      "start": "10:00",
+      "end": "10:30",
+      "speakerId": 31,
+      "titleEn": "Artificial Intelligence in Radiology: From Image Acquisition to Clinical Decision-Making",
+      "titleAr": "الذكاء الاصطناعي في الأشعة: من اكتساب الصور إلى اتخاذ القرار السريري",
+      "confirm": null
+    },
+    {
+      "day": 1,
+      "track": "A",
+      "start": "11:00",
+      "end": "11:30",
+      "speakerId": 4,
+      "titleEn": "From AI Pilots to Clinical Impact",
+      "titleAr": null,
+      "confirm": null
+    },
+    {
+      "day": 1,
+      "track": "B",
+      "start": "09:00",
+      "end": "09:30",
+      "speakerId": 16,
+      "titleEn": "The Smart Angio Suite with AI for Interventional Radiologists",
+      "titleAr": null,
+      "confirm": null
+    },
+    {
+      "day": 1,
+      "track": "B",
+      "start": "09:30",
+      "end": "10:00",
+      "speakerId": 10,
+      "titleEn": "Beyond Diagnosis: How AI Is Reaching Into Interventional Radiology",
+      "titleAr": "ما بعد التشخيص: كيف يصل الذكاء الاصطناعي إلى الأشعة التداخلية",
+      "confirm": null
+    },
+    {
+      "day": 1,
+      "track": "B",
+      "start": "10:00",
+      "end": "10:30",
+      "speakerId": 33,
+      "titleEn": "AI in the NICU: Linking Neonatal Imaging to Clinical Decision-Making",
+      "titleAr": "الذكاء الاصطناعي في وحدة العناية المركزة لحديثي الولادة: ربط تصوير حديثي الولادة بالقرار السريري",
+      "confirm": null
+    },
+    {
+      "day": 1,
+      "track": "B",
+      "start": "11:00",
+      "end": "11:30",
+      "speakerId": 26,
+      "titleEn": "Functional and Radiomic Biomarkers in Virtual Colonoscopy",
+      "titleAr": null,
+      "confirm": null
+    },
+    {
+      "day": 1,
+      "track": "B",
+      "start": "11:30",
+      "end": "12:00",
+      "speakerId": 13,
+      "titleEn": "Advanced Ultrasound Applications in Bone Health Assessment",
+      "titleAr": null,
+      "confirm": null
+    },
+    {
+      "day": 1,
+      "track": "C",
+      "start": "09:00",
+      "end": "09:30",
+      "speakerId": 28,
+      "titleEn": "AI and the Future Challenges for Medical Imaging Education",
+      "titleAr": null,
+      "confirm": null
+    },
+    {
+      "day": 1,
+      "track": "C",
+      "start": "09:30",
+      "end": "10:00",
+      "speakerId": 30,
+      "titleEn": "Grant Writing, Publishing & Research Innovation",
+      "titleAr": null,
+      "confirm": null
+    },
+    {
+      "day": 1,
+      "track": "C",
+      "start": "10:00",
+      "end": "10:30",
+      "speakerId": 25,
+      "titleEn": "The Role of AI in Dental Imaging in Education",
+      "titleAr": null,
+      "confirm": null
+    },
+    {
+      "day": 2,
+      "track": "A",
+      "start": "11:15",
+      "end": "11:45",
+      "speakerId": 3,
+      "titleEn": "AI vs. The Human Eye: Spotting Hidden Fractures",
+      "titleAr": null,
+      "confirm": null
+    },
+    {
+      "day": 2,
+      "track": "A",
+      "start": "11:45",
+      "end": "12:15",
+      "speakerId": 34,
+      "titleEn": "Artificial Intelligence in MRI: Clinical Application and Emerging Trends",
+      "titleAr": "الذكاء الاصطناعي في التصوير بالرنين المغناطيسي: التطبيقات السريرية والاتجاهات الناشئة",
+      "confirm": "confirm"
+    },
+    {
+      "day": 2,
+      "track": "A",
+      "start": "12:15",
+      "end": "12:45",
+      "speakerId": 11,
+      "titleEn": "Radiology AI Adaptations: From Dependency to Empowerment",
+      "titleAr": null,
+      "confirm": null
+    },
+    {
+      "day": 2,
+      "track": "B",
+      "start": "11:15",
+      "end": "11:45",
+      "speakerId": 15,
+      "titleEn": "The Future of AI-Driven Ultrasound",
+      "titleAr": null,
+      "confirm": null
+    },
+    {
+      "day": 2,
+      "track": "B",
+      "start": "11:45",
+      "end": "12:15",
+      "speakerId": 35,
+      "titleEn": "Artificial Intelligence in Neuroradiology",
+      "titleAr": "الذكاء الاصطناعي في الأشعة العصبية",
+      "confirm": "confirm"
+    },
+    {
+      "day": 2,
+      "track": "B",
+      "start": "12:15",
+      "end": "12:45",
+      "speakerId": 22,
+      "titleEn": "Updates in Emergency Ultrasound",
+      "titleAr": null,
+      "confirm": null
+    },
+    {
+      "day": 2,
+      "track": "C",
+      "start": "11:15",
+      "end": "11:45",
+      "speakerId": 24,
+      "titleEn": "Evaluation of the Face Validity of a Smart MRI Simulator",
+      "titleAr": null,
+      "confirm": null
+    },
+    {
+      "day": 2,
+      "track": "C",
+      "start": "11:45",
+      "end": "12:15",
+      "speakerId": 36,
+      "titleEn": "Title to be announced",
+      "titleAr": "سيُعلن عنوان المحاضرة لاحقًا",
+      "confirm": "tba"
+    },
+    {
+      "day": 2,
+      "track": "C",
+      "start": "12:15",
+      "end": "12:45",
+      "speakerId": 23,
+      "titleEn": "Multi-Modal MRI Post-Processing for AI-Driven Prediction of Multiple Sclerosis Progression",
+      "titleAr": null,
+      "confirm": null
+    }
+  ],
+  "days": [
+    {
+      "day": 1,
+      "blocks": [
+        {
+          "start": "09:00",
+          "end": "10:30",
+          "kind": "tracks",
+          "title": {
+            "en": "Scientific sessions",
+            "ar": "الجلسات العلمية"
+          }
+        },
+        {
+          "start": "10:30",
+          "end": "11:00",
+          "kind": "break",
+          "title": {
+            "en": "Coffee break",
+            "ar": "استراحة قهوة"
+          }
+        },
+        {
+          "start": "11:00",
+          "end": "12:00",
+          "kind": "tracks",
+          "title": {
+            "en": "Scientific sessions",
+            "ar": "الجلسات العلمية"
+          }
+        },
+        {
+          "start": "12:00",
+          "end": "13:00",
+          "kind": "break",
+          "title": {
+            "en": "Lunch and prayer",
+            "ar": "الغداء والصلاة"
+          }
+        },
+        {
+          "start": "13:00",
+          "end": "15:00",
+          "kind": "showcase",
+          "title": {
+            "en": "Scientific discussions, research posters and exhibition",
+            "ar": "نقاشات علمية وملصقات بحثية ومعرض"
+          }
+        },
+        {
+          "start": "15:00",
+          "end": "16:00",
+          "kind": "networking",
+          "title": {
+            "en": "Networking and innovation showcase",
+            "ar": "التواصل وعرض الابتكارات"
+          }
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "blocks": [
+        {
+          "start": "09:00",
+          "end": "09:25",
+          "kind": "tour",
+          "title": {
+            "en": "VIP tour of the exhibition: radiology achievements and AI demonstrations",
+            "ar": "جولة كبار الضيوف في المعرض: إنجازات الأشعة وعروض الذكاء الاصطناعي"
+          },
+          "groups": [
+            {
+              "items": [
+                {
+                  "en": "Opening of the accompanying exhibition",
+                  "ar": "افتتاح المعرض المصاحب"
+                },
+                {
+                  "en": "The achievements of the Radiology Department",
+                  "ar": "الاطلاع على إنجازات قسم الأشعة"
+                },
+                {
+                  "en": "Health projects and innovations",
+                  "ar": "عرض المشاريع والابتكارات الصحية"
+                },
+                {
+                  "en": "Models of AI applications",
+                  "ar": "نماذج تطبيقات الذكاء الاصطناعي"
+                },
+                {
+                  "en": "Participating startups",
+                  "ar": "مشاركة الشركات الناشئة"
+                },
+                {
+                  "en": "Visit to the partners’ and sponsors’ booths",
+                  "ar": "زيارة أجنحة الشركاء والرعاة"
+                }
+              ]
+            }
+          ],
+          "note": {
+            "en": "The VIP route and protocol are subject to approval.",
+            "ar": "مسار الجولة والبروتوكول بانتظار الاعتماد."
+          }
+        },
+        {
+          "start": "09:30",
+          "end": "10:45",
+          "kind": "ceremony",
+          "title": {
+            "en": "Official ceremony",
+            "ar": "الحفل الرسمي"
+          },
+          "groups": [
+            {
+              "title": {
+                "en": "Programme",
+                "ar": "البرنامج"
+              },
+              "items": [
+                {
+                  "en": "Recitation from the Holy Quran",
+                  "ar": "تلاوة من القرآن الكريم"
+                },
+                {
+                  "en": "National anthem",
+                  "ar": "النشيد الوطني"
+                },
+                {
+                  "en": "The summit film",
+                  "ar": "الفيلم التعريفي بالقمة"
+                },
+                {
+                  "en": "Remarks by the Summit Director and the university’s leadership",
+                  "ar": "كلمات مدير القمة وقيادات الجامعة"
+                },
+                {
+                  "en": "Address by the patron (to be confirmed)",
+                  "ar": "كلمة راعي الحفل (بانتظار التأكيد)"
+                },
+                {
+                  "en": "Launch of health innovations",
+                  "ar": "تدشين الابتكارات الصحية"
+                },
+                {
+                  "en": "Recognition",
+                  "ar": "التكريم"
+                }
+              ]
+            }
+          ],
+          "note": {
+            "en": "All halls are paused. The programme is subject to confirmation.",
+            "ar": "تتوقف جميع القاعات. البرنامج بانتظار التأكيد."
+          }
+        },
+        {
+          "start": "10:45",
+          "end": "11:15",
+          "kind": "break",
+          "title": {
+            "en": "Coffee break",
+            "ar": "استراحة قهوة"
+          }
+        },
+        {
+          "start": "11:15",
+          "end": "12:45",
+          "kind": "tracks",
+          "title": {
+            "en": "Scientific sessions",
+            "ar": "الجلسات العلمية"
+          }
+        },
+        {
+          "start": "12:45",
+          "end": "13:45",
+          "kind": "break",
+          "title": {
+            "en": "Lunch and prayer",
+            "ar": "الغداء والصلاة"
+          }
+        },
+        {
+          "start": "13:45",
+          "end": "15:00",
+          "kind": "showcase",
+          "title": {
+            "en": "Workshops, posters and innovation showcase",
+            "ar": "ورش عمل وملصقات وعرض للابتكارات"
+          }
+        },
+        {
+          "start": "15:00",
+          "end": "16:00",
+          "kind": "closing",
+          "title": {
+            "en": "Closing and networking",
+            "ar": "الختام والتواصل"
+          }
+        }
+      ]
+    }
+  ],
+  "dayNames": {
+    "1": {
+      "en": "Scientific and Innovation Day",
+      "ar": "اليوم العلمي والابتكاري"
+    },
+    "2": {
+      "en": "Official Opening Day",
+      "ar": "يوم الافتتاح الرسمي"
+    }
+  },
+  "removed": [
+    "Dr. Fahad Almsned",
+    "Mr. Yazeed Alsudays, MBA",
+    "Dr. Abeer Alalmaie",
+    "Dr. Clare Rainey",
+    "Dr. Rebecca Vaz",
+    "Prof. Karen Knapp",
+    "Dr. Yasser Hadi",
+    "Dr. Sonyia McFadden",
+    "Dr. Raid Alshinibr",
+    "Dr. Minyar Sassi",
+    "Dr. Hairil Abdul Razak",
+    "Dr. Abdulaziz M. Al-Sharydah",
+    "Mr. Fahad Alsadan, MSc",
+    "Dr. Laura McLaughlin"
+  ],
+  "renamed": [
+    "Mr. Muaaz Amir",
+    "Prof. Grain AlGrain"
+  ]
+}

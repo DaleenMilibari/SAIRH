@@ -1,0 +1,44 @@
+/* Light theme. The header and footer are styled in shell.css; everything between them takes the light values. Loaded after liquid-glass-theme.css, which is full of !important. */
+html[data-theme="light"] body { background: var(--bg) !important; color: var(--text) !important; }
+html[data-theme="light"] #content .text-white,
+html[data-theme="light"] #content .text-light,
+html[data-theme="light"] #content h1, html[data-theme="light"] #content h2, html[data-theme="light"] #content h3,
+html[data-theme="light"] #content h4, html[data-theme="light"] #content h5 { color: var(--text) !important; text-shadow: none !important; }
+html[data-theme="light"] #content p, html[data-theme="light"] #content li, html[data-theme="light"] #content .lead { color: var(--text-2); }
+html[data-theme="light"] #content .text-info { color: var(--accent-ink) !important; }
+html[data-theme="light"] #content .text-muted { color: var(--muted) !important; }
+html[data-theme="light"] .hero-countdown-num { color: var(--text) !important; text-shadow: none !important; }
+html[data-theme="light"] .hero-countdown-label { color: var(--accent-ink) !important; }
+html[data-theme="light"] .sx-count .hero-countdown-label { color: var(--muted) !important; }
+html[data-theme="light"] .royal-quote-text { color: var(--text) !important; text-shadow: none !important; }
+html[data-theme="light"] .royal-author-name { color: var(--text) !important; }
+html[data-theme="light"] .royal-quote-icon { color: var(--accent-ink) !important; }
+
+/* A panel that stays deep navy in Light: it takes the dark values back. */
+html[data-theme="light"] .sairh-live-widget {
+  --lg-bg: #040816; --lg-bg-deep: #02050e; --lg-bg-secondary: #08112d;
+  --lg-surface: #0d1936; --lg-surface-hover: #12224d; --lg-surface-elevated: #101e45;
+  --lg-glass-border: rgba(255, 255, 255, .12); --lg-glass-border-hover: rgba(56, 189, 248, .45); --lg-glass-border-cyan: rgba(56, 189, 248, .25);
+  --lg-cyan: #38bdf8; --lg-cyan-bright: #67e8f9; --lg-cyan-deep: #0284c7; --lg-blue: #2563eb;
+  --lg-text-primary: #ffffff; --lg-text-secondary: #cbd5e1; --lg-text-muted: #94a3b8; --lg-text-dim: #64748b;
+  --text: #f8fafc; --text-2: #cbd5e1; --muted: #94a3b8; --accent-ink: #38bdf8; --line: rgba(255, 255, 255, .12); --glass: rgba(12, 22, 52, .65);
+  color: #f8fafc;
+}
+html[data-theme="light"] .sairh-live-widget h1, html[data-theme="light"] .sairh-live-widget h2, html[data-theme="light"] .sairh-live-widget h3,
+html[data-theme="light"] .sairh-live-widget p, html[data-theme="light"] .sairh-live-widget li, html[data-theme="light"] .sairh-live-widget strong { color: inherit !important; }
+html[data-theme="light"] .sairh-live-widget { background-color: #08112d; }
+html[data-theme="light"] #content a.btn:not(.btn-outline-info):not(.btn-info) { background: #0b1630 !important; color: #fff !important; border-color: transparent !important; }
+html[data-theme="light"] #content .pillar-number { color: var(--accent-ink) !important; }
+html[data-theme="light"] #content .btn-outline-info { color: var(--accent-ink) !important; border-color: var(--accent-ink) !important; }
+html[data-theme="light"] .simpler-main-bg, html[data-theme="light"] .fluted-wave-bg { background: radial-gradient(circle at 50% 0%, rgba(2, 132, 199, .16) 0%, var(--bg) 75%) !important; }
+html[data-theme="light"] #content input, html[data-theme="light"] #content select, html[data-theme="light"] #content textarea, html[data-theme="light"] #content .form-control {
+  background: #fff !important; color: var(--text) !important; border-color: var(--line) !important; }
+html[data-theme="light"] #content ::placeholder { color: var(--muted) !important; opacity: 1; }
+
+
+/* WEB-11 round 2: small labels that measured under 4.5:1 in Light (tools/audit-contrast.page.js) */
+html[data-theme="light"] .track-filter-pill:hover, html[data-theme="light"] .track-filter-pill.active { color: #075985 !important; }
+html[data-theme="light"] .track-tab-btn:not(.active) .tab-count { background: #1e293b; color: #fff; }
+html[data-theme="light"] .pavilion-badge { color: #075985 !important; }
+html[data-theme="light"] .royal-blessing { color: #8a5a00 !important; }
+html[data-theme="light"] .royal-author-title { color: var(--text-2) !important; }

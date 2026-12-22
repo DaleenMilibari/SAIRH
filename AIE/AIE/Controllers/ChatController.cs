@@ -23,6 +23,22 @@ namespace AIE.Controllers
     public class ChatController : ApiController
     {
         private const int MaxMessageLength = 500;
+        // At most 12 questions a minute from one address (the paid AI service sits behind this endpoint).
+        private const int MaxAsksPerMinute = 12;
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Queue<DateTime>> _asks = new System.Collections.Concurrent.ConcurrentDictionary<string, Queue<DateTime>>();
+
+        private static bool OverLimit(string who)
+        {
+            var now = DateTime.UtcNow;
+            var q = _asks.GetOrAdd(who ?? "?", _ => new Queue<DateTime>());
+            lock (q)
+            {
+                while (q.Count > 0 && (now - q.Peek()).TotalSeconds > 60) q.Dequeue();
+                if (q.Count >= MaxAsksPerMinute) return true;
+                q.Enqueue(now);
+                return false;
+            }
+        }
         private static string _faqsCache = null;
         private static DateTime _faqsCacheTime = DateTime.MinValue;
         private static readonly HttpClient _httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
@@ -39,7 +55,7 @@ namespace AIE.Controllers
             }
             catch (Exception ex)
             {
-                return InternalServerError(ex);
+                return InternalServerError();
             }
         }
 
@@ -54,6 +70,8 @@ namespace AIE.Controllers
                 return BadRequest($"Message is too long (max {MaxMessageLength} characters).");
 
             var language = request.Language == "ar" ? "ar" : "en";
+            if (OverLimit(HttpContext.Current?.Request?.UserHostAddress))
+                return Content((System.Net.HttpStatusCode)429, "Too many questions. Please wait a minute and try again.");
             var normalized = Normalize(request.Message);
 
             // 1. Check exact FAQ match first
@@ -192,7 +210,7 @@ namespace AIE.Controllers
         private string BuildSystemPrompt()
         {
             var sb = new StringBuilder();
-            sb.AppendLine("You are the AI assistant for SAIRH (the Saudi 1st AI Summit in Radiology & Health Innovation, 2026).");
+            sb.AppendLine("You are the AI assistant for SAIRH (the Saudi 1st AI Summit in Radiology & Health Innovation, 2027).");
             sb.AppendLine("Answer concisely and professionally. Use ONLY the summit information below.");
             sb.AppendLine("If the answer is not covered by it, say you do not have that information and suggest contacting the summit organizers. Do not invent dates, names, prices or links.");
             sb.AppendLine("Always reply in the same language as the user's question (Arabic or English).");

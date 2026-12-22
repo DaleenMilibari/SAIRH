@@ -1,20 +1,18 @@
-<%@ Page Title="Contact Us - SAIRH 2026" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="ContactUs.aspx.cs" Inherits="AIE.ContactUs" %>
+<%@ Page Title="Contact Us - SAIRH 2027" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="ContactUs.aspx.cs" Inherits="AIE.ContactUs" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Header -->
-    <section class="py-5 simpler-main-bg" aria-label="Contact Header">
-        <div class="container text-center pt-4 pb-2">
-            <h1 class="text-white font-weight-bold display-4 mb-3">
-                Get in touch
-            </h1>
-            <div style="width: 80px; height: 3px; background: linear-gradient(90deg, #38bdf8, #2563eb); margin: 0 auto; border-radius: 2px;"></div>
-            
-            <p class="text-secondary mx-auto mt-4" style="max-width: 800px; font-size: 1.2rem; line-height: 1.8;">
-                For more information about Saudi First AI Summit in Radiology and Health Innovation, including details on participation, sponsorship opportunities, and general inquiries, please contact us:
-            </p>
+    <section class="py-5 simpler-main-bg pt-top" aria-label="Contact Header">
+        <div class="container pt-wrap">
+            <div class="pt-text">
+                <span class="pt-label"><i class="bi bi-envelope" aria-hidden="true"></i> We are happy to help</span>
+                <h1 class="text-white">Get in touch</h1>
+                <p class="text-secondary">For more information about Saudi AI Summit in Radiology and Health Innovation, including details on participation, sponsorship opportunities, and general inquiries, please contact us:</p>
+            </div>
+            <div class="pt-art pt-venue" aria-hidden="true"><div class="pt-card" style="--i:0"><svg viewBox="0 0 320 112" preserveAspectRatio="xMidYMid slice" direction="ltr"><path class="sea" d="M236 0C222 34 262 58 244 112H320V0Z"/><path class="road" d="M-10 78C70 70 120 96 236 62M84 -8L120 120M-10 26H232M180 -8L164 120"/><g class="pin"><path d="M150 26c-12 0-21 9-21 20 0 15 21 34 21 34s21-19 21-34c0-11-9-20-21-20z"/><circle cx="150" cy="46" r="7"/></g></svg><span><b>Grand Hyatt Alkhobar</b><small>28–29 March 2027</small></span></div></div>
         </div>
     </section>
 
@@ -23,7 +21,7 @@
         <div class="container">
             <div class="row g-4 justify-content-center">
                 <!-- Left Column: Contact Channels -->
-                <div class="col-lg-5 mb-4 mb-lg-0">
+                <div class="col-lg-6 mb-4 mb-lg-0">
                     <div class="contact-info-card">
                         <h3 class="text-white font-weight-bold mb-4" style="font-size: 1.35rem;">
                             Summit Coordination Office
@@ -33,7 +31,15 @@
                             <div class="contact-channel-icon"><i class="bi bi-envelope"></i></div>
                             <div>
                                 <div class="contact-channel-label">Official Inquiries Email</div>
-                                <div class="contact-channel-val"><a href="mailto:iie@iau.edu.sa">iie@iau.edu.sa</a></div>
+                                <div class="contact-channel-val"><a href="mailto:Rad-AI@iau.edu.sa">Rad-AI@iau.edu.sa</a></div>
+                            </div>
+                        </div>
+
+                        <div class="contact-channel-item">
+                            <div class="contact-channel-icon"><i class="bi bi-telephone"></i></div>
+                            <div>
+                                <div class="contact-channel-label">Phone</div>
+                                <div class="contact-channel-val"><a href="tel:0569791093">0569791093</a></div>
                             </div>
                         </div>
 
@@ -57,7 +63,7 @@
                             <div class="contact-channel-icon"><i class="bi bi-phone"></i></div>
                             <div>
                                 <div class="contact-channel-label">Official Apps</div>
-                                <div class="contact-channel-val">SRAS-IAU (iOS &amp; Android)</div>
+                                <div class="contact-channel-val">Coming soon for iOS and Android</div>
                             </div>
                         </div>
                     </div>
@@ -144,7 +150,7 @@
     <section class="py-5" aria-label="Closing Statement">
         <div class="container text-center">
             <div class="row justify-content-center">
-                <div class="col-lg-9">
+                <div class="col-12">
                     <div class="glass-card p-4" style="border-radius: 20px;">
                         <p class="text-light mb-0" style="font-size: 1.15rem; line-height: 1.8;">
                             We encourage all interested parties to reach out with questions or requests for further
@@ -157,4 +163,5 @@
             </div>
         </div>
     </section>
+    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20270207") %>" defer></script>
 </asp:Content>

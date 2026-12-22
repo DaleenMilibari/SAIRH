@@ -49,3 +49,13 @@ logs/
 
 # Package manager artifacts 
 node_modules/
+
+# Local sign-in data of the Node stand-in (server.js); contains test accounts, never commit
+AIE/AIE/mock_users.json
+
+# Browser profiles, certificates and keys never go in the repo (found by the 21 Dec 2026 security check)
+AIE/AIE/chrome-data/
+AIE/AIE/.certs/
+*.pem
+*.key
+*.pfx

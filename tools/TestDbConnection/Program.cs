@@ -11,7 +11,7 @@ namespace SAIRH.Tools
         static int Main(string[] args)
         {
             Console.WriteLine("==================================================================");
-            Console.WriteLine("   SAIRH 2026 - Database Connection & Speakers Diagnostic Tool   ");
+            Console.WriteLine("   SAIRH 2027 - Database Connection & Speakers Diagnostic Tool   ");
             Console.WriteLine("==================================================================");
 
             // 1. Locate Web.config

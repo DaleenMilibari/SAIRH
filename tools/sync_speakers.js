@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * SAIRH 2026 - Standalone Node.js Database Speakers Synchronizer
+ * SAIRH 2027 - Standalone Node.js Database Speakers Synchronizer
  * Connects directly to SQL Server database 'SAIRH', queries [dbo].[vw_SummitSpeakers],
  * and writes the active speakers to Content/data/speakers.json.
  */
@@ -14,7 +14,7 @@ const SPEAKERS_JSON = path.join(BASE_DIR, 'Content', 'data', 'speakers.json');
 
 async function syncSpeakers() {
   console.log('==================================================================');
-  console.log('   SAIRH 2026 - Database Speakers Synchronizer (Node.js)         ');
+  console.log('   SAIRH 2027 - Database Speakers Synchronizer (Node.js)         ');
   console.log('==================================================================');
 
   let sql;

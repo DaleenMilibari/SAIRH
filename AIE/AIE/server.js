@@ -23,6 +23,7 @@ const MIME_TYPES = {
   '.js': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
+  '.webp': 'image/webp',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.svg': 'image/svg+xml',
@@ -125,7 +126,51 @@ function computeInitials(name) {
   return 'SP';
 }
 
+// One dataset row per SESSION comes from the DB / speakers.json. A speaker with several
+// lectures must appear once, with all of their lectures, so group rows by speaker.
+function groupSpeakerSessions(list) {
+  const groups = new Map();
+  (list || []).forEach(row => {
+    const key = (row.SpeakerID !== undefined && row.SpeakerID !== null && row.SpeakerID !== '')
+      ? 'id:' + row.SpeakerID
+      : 'nm:' + String(row.FullNameEn || row.Name || '').trim().toLowerCase();
+    const sess = {
+      SessionID: row.SessionID,
+      LectureTitleEn: row.LectureTitleEn, LectureTitleAr: row.LectureTitleAr, LectureTitle: row.LectureTitle,
+      Track: row.Track, TrackNameEn: row.TrackNameEn, TrackNameAr: row.TrackNameAr, TrackName: row.TrackName,
+      RoomEn: row.RoomEn, RoomAr: row.RoomAr, DayNumber: row.DayNumber,
+      StartTime: row.StartTime, EndTime: row.EndTime, StartDateTime: row.StartDateTime,
+      SessionRoleEn: row.SessionRoleEn, SessionRoleAr: row.SessionRoleAr
+    };
+    const hasLecture = !!(sess.LectureTitleEn || sess.LectureTitleAr || sess.LectureTitle);
+    let g = groups.get(key);
+    if (!g) {
+      g = Object.assign({}, row, { Sessions: [] });
+      groups.set(key, g);
+    }
+    const dup = g.Sessions.some(x =>
+      (x.SessionID !== undefined && x.SessionID !== null && x.SessionID === sess.SessionID) ||
+      ((x.LectureTitleEn || '') === (sess.LectureTitleEn || '') && (x.LectureTitleAr || '') === (sess.LectureTitleAr || '') && (x.StartDateTime || '') === (sess.StartDateTime || '')));
+    if (hasLecture && !dup) g.Sessions.push(sess);
+  });
+  return Array.from(groups.values()).map(g => {
+    g.Sessions.sort((a, b) => String(a.StartDateTime || a.DayNumber || '').localeCompare(String(b.StartDateTime || b.DayNumber || '')) ||
+                              String(a.StartTime || '').localeCompare(String(b.StartTime || '')));
+    return g;
+  });
+}
+
+// Sessions of a (grouped) speaker; falls back to the row itself when it carries no Sessions list.
+function speakerSessionsOf(sp) {
+  return (Array.isArray(sp.Sessions) && sp.Sessions.length) ? sp.Sessions : [sp];
+}
+
 async function getLiveSpeakersDataset() {
+  const ds = await getLiveSpeakersDatasetRaw();
+  return Object.assign({}, ds, { speakers: groupSpeakerSessions(ds.speakers) });
+}
+
+async function getLiveSpeakersDatasetRaw() {
   const pool = await getDbPool();
   if (pool && sql) {
     try {
@@ -272,7 +317,7 @@ function seedDefaultAccounts() {
     },
     {
       email: 'speaker@sairh.com',
-      fullName: 'Dr. Fahad Almsned PhD',
+      fullName: 'Dr. Test Speaker',
       mobile: '+966 50 999 8888',
       organization: 'King Fahad Specialist Hospital Dammam',
       jobTitle: 'Executive Director of Health Informatics',
@@ -403,8 +448,8 @@ const BOOTH_VISITS_LOG = [];
 let SUMMIT_SETTINGS = {
   titleEn: "Saudi AI in Radiology & Healthcare Summit 2026",
   titleAr: "ملتقى الذكاء الاصطناعي في الأشعة والرعاية الصحية 2026",
-  startDate: "2026-12-12",
-  endDate: "2026-12-13",
+  startDate: "2027-03-28",
+  endDate: "2027-03-29",
   venueEn: "Crowne Plaza RDC Hotel & Convention, Riyadh",
   venueAr: "فندق كراون بلازا آر دي سي ومركز المؤتمرات، الرياض"
 };
@@ -1088,7 +1133,9 @@ async function parseAspx(aspxPath, relativeUrl, options = {}) {
 
   rendered = rendered.replace(/<%=\s*ResolveUrl\(["']~?\/([^"']+)["']\)\s*%>/g, '/$1');
   rendered = rendered.replace(/<%=\s*ResolveUrl\(["']([^"']+)["']\)\s*%>/g, '/$1');
+  rendered = rendered.replace(/<%=\s*HttpUtility\.JavaScriptStringEncode\([^%]*\)\s*%>/g, ''); // no database here, so no database error
   rendered = rendered.replace(/<%=\s*DateTime\.Now\.Year\.ToString\(\)\s*%>/g, String(year));
+  rendered = rendered.replace(/<%=\s*IsLoadedFromDatabase\s*\?\s*"true"\s*:\s*"false"\s*%>/g, 'false'); // the stand-in reads the JSON file, not the database
   rendered = rendered.replace(/<%=\s*DateTime\.Today\.ToString\([^)]*\)\s*%>/gi, todayIso);
   rendered = rendered.replace(/<%=\s*DateTime\.Now\.ToString\([^)]*\)\s*%>/gi, todayIso);
   rendered = rendered.replace(/<%=\s*DateTime\.(?:Today|Now)(?:\.ToString\([^)]*\))?\s*%>/gi, todayIso);
@@ -1392,24 +1439,43 @@ async function parseAspx(aspxPath, relativeUrl, options = {}) {
       const sIcon = sectorIcons[sector] || 'bi bi-hospital';
 
       const lecLabel = isArPage ? 'عنوان المحاضرة' : 'Lecture Presentation';
+      const lecLabelMulti = isArPage ? 'المحاضرات' : 'Lecture Presentations';
+
+      // All sessions of this speaker (one card per speaker, every lecture listed on it)
+      const sessList = speakerSessionsOf(s).map(x => ({
+        lecture: isArPage && x.LectureTitleAr ? x.LectureTitleAr : (x.LectureTitleEn || x.LectureTitle || ''),
+        track: (x.Track || s.Track || 'track-a').toLowerCase().trim(),
+        trackName: isArPage && x.TrackNameAr ? x.TrackNameAr : (x.TrackNameEn || x.TrackName || ''),
+        room: isArPage ? (x.RoomAr || x.RoomEn || '') : (x.RoomEn || x.RoomAr || ''),
+        day: String(x.DayNumber || 1),
+        time: (x.StartTime && x.EndTime) ? `${x.StartTime} - ${x.EndTime}` : (x.StartTime || ''),
+        role: isArPage ? (x.SessionRoleAr || 'متحدث') : (x.SessionRoleEn || 'Speaker')
+      }));
+      const lectures = sessList.map(x => x.lecture).filter(Boolean);
+      const allTracks = Array.from(new Set(sessList.map(x => x.track)));
+      const trackBadgeOf = t => isArPage ? (t === 'track-a' ? 'المسار أ' : t === 'track-b' ? 'المسار ب' : 'المسار ج') : (t === 'track-a' ? 'Track A' : t === 'track-b' ? 'Track B' : 'Track C');
+      const trackTagsHtml = allTracks.map(t => `<span class="speaker-track-tag tag-${t}" onclick="filterToTrack('${t}')" style="cursor:pointer;"><i class="${trackIcons[t] || 'bi bi-cpu'}"></i> ${trackBadgeOf(t)}</span>`).join('');
+      const trackNameAll = escapeHtml(Array.from(new Set(sessList.map(x => x.trackName).filter(Boolean))).join(' | '));
       const quickBtn = isArPage ? 'نظرة سريعة' : 'Quick Overview';
 
-      const lecHtml = lecture ? `<div class="speaker-lecture-card">
-          <div class="speaker-lecture-label"><i class="bi bi-mic-fill"></i> ${lecLabel}</div>
-          <p class="speaker-lecture-title">${lecture}</p>
+      const lecHtml = lectures.length ? `<div class="speaker-lecture-card">
+          <div class="speaker-lecture-label"><i class="bi bi-mic-fill"></i> ${lectures.length > 1 ? lecLabelMulti : lecLabel}</div>
+          ${lectures.map((t, i) => `<p class="speaker-lecture-title"${i ? ' style="margin-top:10px;"' : ''}>${escapeHtml(t)}</p>`).join('')}
       </div>` : '';
 
       return `<article class="speaker-card ${track}"
                data-photo="${photo}"
                data-cv="${cv}"
                data-track="${track}"
+               data-tracks="${allTracks.join(' ')}"
+               data-sessions="${escapeHtml(JSON.stringify(sessList))}"
                data-sector="${sector}"
                data-region="${region}"
                data-name="${name}"
                data-role="${role}"
                data-org="${org}"
-               data-lecture="${lecture}"
-               data-track-name="${trackName}"
+               data-lecture="${escapeHtml(lectures.join(' | '))}"
+               data-track-name="${trackNameAll || trackName}"
                data-sector-name="${sectorName}"
                data-region-name="${regionName}"
                data-flag="${flag}"
@@ -1419,15 +1485,13 @@ async function parseAspx(aspxPath, relativeUrl, options = {}) {
                data-day="${day}"
                data-session-role="${sessionRole}">
           <div class="speaker-card-header">
-              <span class="speaker-track-tag tag-${track}" onclick="filterToTrack('${track}')" style="cursor:pointer;">
-                  <i class="${tIcon}"></i> ${tBadge}
-              </span>
+              <span style="display:inline-flex;gap:6px;flex-wrap:wrap;">${trackTagsHtml}</span>
               <span class="speaker-sector-tag">
                   <i class="${sIcon}"></i> ${sBadge}
               </span>
           </div>
           <div class="speaker-avatar-wrap">
-              <img src="${photo}" alt="${name}" class="speaker-avatar-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <img src="${photo}" alt="${name}" class="speaker-avatar-img" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
               <div class="speaker-monogram" style="display:none;">${initials}</div>
               <span class="speaker-badge-flag" title="${regionName}">${flag}</span>
           </div>
@@ -1450,9 +1514,9 @@ async function parseAspx(aspxPath, relativeUrl, options = {}) {
 
     // Update tab counts and total counts in HTML
     const totalCnt = spList.length;
-    const trackACnt = spList.filter(s => (s.Track || '').toLowerCase().trim() === 'track-a').length;
-    const trackBCnt = spList.filter(s => (s.Track || '').toLowerCase().trim() === 'track-b').length;
-    const trackCCnt = spList.filter(s => (s.Track || '').toLowerCase().trim() === 'track-c').length;
+    const trackACnt = spList.filter(s => speakerSessionsOf(s).some(x => (x.Track || s.Track || '').toLowerCase().trim() === 'track-a')).length;
+    const trackBCnt = spList.filter(s => speakerSessionsOf(s).some(x => (x.Track || s.Track || '').toLowerCase().trim() === 'track-b')).length;
+    const trackCCnt = spList.filter(s => speakerSessionsOf(s).some(x => (x.Track || s.Track || '').toLowerCase().trim() === 'track-c')).length;
 
     rendered = rendered.replace(/(data-track="all"[^>]*>[\s\S]*?<span class="tab-count">)[^<]*(<\/span>)/gi, `$1${totalCnt}$2`);
     rendered = rendered.replace(/(data-track="track-a"[^>]*>[\s\S]*?<span class="tab-count">)[^<]*(<\/span>)/gi, `$1${trackACnt}$2`);
@@ -1599,6 +1663,8 @@ async function parseAspx(aspxPath, relativeUrl, options = {}) {
     }
   }
 
+  // anything the page leaves at visible="false" stays off screen, as ASP.NET leaves it out
+  rendered = rendered.replace(/<(div|p|span)\b([^>]*)\brunat=["']server["']([^>]*)\bvisible=["']false["']/gi, '<$1$2runat="server"$3hidden style="display:none"');
   return rendered;
 }
 
@@ -1637,428 +1703,6 @@ function readRequestBody(req, callback) {
   });
 }
 
-function handleAuthApi(req, res, pathname, currentUser) {
-  const method = req.method.toUpperCase();
-  const endpoint = pathname.toLowerCase();
-
-  res.setHeader('Content-Type', 'application/json; charset=utf-8');
-
-  // GET /api/auth/status
-  if (endpoint === 'api/auth/status' && method === 'GET') {
-    if (!currentUser) {
-      res.writeHead(200);
-      return res.end(JSON.stringify({ isAuthenticated: false }));
-    }
-    return res.end(JSON.stringify({ isAuthenticated: true, user: currentUser }));
-  }
-
-  // GET /api/auth/profile
-  if (endpoint === 'api/auth/profile' && method === 'GET') {
-    if (!currentUser) {
-      res.writeHead(401);
-      return res.end(JSON.stringify({ error: 'Authentication required.' }));
-    }
-    res.writeHead(200);
-    return res.end(JSON.stringify(currentUser));
-  }
-
-  readRequestBody(req, async payload => {
-    // POST /api/auth/logout
-    if (endpoint === 'api/auth/logout' && method === 'POST') {
-      res.writeHead(200, {
-        'Set-Cookie': buildClearSessionCookieHeader(req)
-      });
-      return res.end(JSON.stringify({ success: true, message: 'Successfully logged out.' }));
-    }
-
-    // POST /api/auth/register
-    if (endpoint === 'api/auth/register' && method === 'POST') {
-      const fullName = sanitizeLettersOnly(payload.FullName || payload.fullName || '', 100);
-      const email = (payload.Email || payload.email || '').trim().toLowerCase().slice(0, 100);
-      const mobile = (payload.MobileNo || payload.mobile || payload.mobileNo || '').trim().slice(0, 25);
-      const organization = sanitizeLettersOnly(payload.Organization || payload.organization || '', 150);
-      const jobTitle = sanitizeLettersOnly(payload.JobTitle || payload.jobTitle || '', 100);
-      const specialty = sanitizeLettersOnly(payload.Specialty || payload.specialty || '', 100);
-      const rawLinkedIn = (payload.LinkedInUrl || payload.linkedIn || payload.linkedInUrl || '').trim().slice(0, 300);
-      const password = payload.Password || payload.password || '';
-      const confirmPassword = payload.ConfirmPassword || payload.confirmPassword || '';
-
-      const errors = [];
-      if (!fullName || fullName.length < 2) errors.push('Please enter your full name (at least 2 characters).');
-      else if (!validateLettersOnly(fullName, 2, 100)) errors.push('Full name must contain letters only (uppercase and lowercase).');
-
-      if (!validateEmailAddress(email)) errors.push('Please enter a valid email address.');
-
-      if (payload.Organization && !validateLettersOnly(payload.Organization, 1, 150)) {
-        errors.push('Organization must contain letters only (uppercase and lowercase).');
-      }
-
-      if (payload.JobTitle && !validateLettersOnly(payload.JobTitle, 1, 100)) {
-        errors.push('Position / Job title must contain letters only (uppercase and lowercase).');
-      }
-
-      if (payload.Specialty && !validateLettersOnly(payload.Specialty, 1, 100)) {
-        errors.push('Field / Specialty must contain letters only (uppercase and lowercase).');
-      }
-
-      let linkedIn = '';
-      if (rawLinkedIn) {
-        const linkRes = validateLinkedInUrl(rawLinkedIn);
-        if (!linkRes.valid) {
-          errors.push('Please enter a valid LinkedIn URL.');
-        } else {
-          linkedIn = linkRes.url;
-        }
-      }
-
-      errors.push(...validatePasswordStrength(password, email, fullName, false));
-      if (password && password !== confirmPassword) errors.push('Passwords do not match.');
-
-      if (errors.length > 0) {
-        res.writeHead(400);
-        return res.end(JSON.stringify({ success: false, errors }));
-      }
-
-      if (DEV_USERS[email]) {
-        res.writeHead(409);
-        return res.end(JSON.stringify({ success: false, error: 'This email is already registered.', code: 'EmailTaken' }));
-      }
-
-      const pHash = hashPassword(password);
-      const newUser = {
-        fullName,
-        email,
-        mobile,
-        organization,
-        jobTitle,
-        specialty,
-        linkedIn,
-        role: 'Attendee',
-        passwordHash: pHash,
-        passwordHistory: [pHash],
-        failedAttempts: 0,
-        lockoutUntil: null,
-        lastLogin: new Date().toISOString(),
-        passwordChangedDate: new Date().toISOString(),
-        hasCompletedSurvey: false,
-        surveyRoadmap: []
-      };
-      DEV_USERS[email] = newUser;
-      saveUsers();
-
-      // Persist directly into SQL Server
-      if (dbPool && sql) {
-        try {
-          const passCode = 'PASS-' + Math.floor(100000 + Math.random() * 900000);
-          await dbPool.request()
-            .input('FullName', sql.NVarChar, fullName)
-            .input('Email', sql.VarChar, email)
-            .input('MobileNo', sql.VarChar, mobile)
-            .input('PasswordHash', sql.NVarChar, pHash)
-            .input('Organization', sql.NVarChar, organization)
-            .input('JobTitle', sql.NVarChar, jobTitle)
-            .input('Specialty', sql.NVarChar, specialty)
-            .input('LinkedInUrl', sql.VarChar, linkedIn)
-            .input('PassCode', sql.VarChar, passCode)
-            .query(`
-              IF NOT EXISTS (SELECT 1 FROM dbo.Attendees WHERE Email = @Email)
-              BEGIN
-                INSERT INTO dbo.Attendees (
-                  FullName, Email, MobileNo, PasswordHash, Organization, JobTitle,
-                  Specialty, LinkedInUrl, UserLevel, PassCode, IsBlocked, IsEmailVerified, SecurityStamp, RegisteredAt, UpdatedAtUtc
-                ) VALUES (
-                  @FullName, @Email, @MobileNo, @PasswordHash, @Organization, @JobTitle,
-                  @Specialty, @LinkedInUrl, 'User', @PassCode, 0, 1, NEWID(), GETDATE(), SYSUTCDATETIME()
-                );
-              END
-            `);
-          console.log(`[SAIRH DB] Live SQL Server: Saved attendee '${email}' via API into dbo.Attendees!`);
-        } catch (dbErr) {
-          console.error('[SAIRH DB] Error inserting attendee via API into SQL Server:', dbErr.message);
-        }
-      }
-
-      res.writeHead(201, {
-        'Set-Cookie': buildSessionCookieHeader(req, email, false)
-      });
-      return res.end(JSON.stringify({ success: true, message: 'Welcome to SAIRH!', user: newUser }));
-    }
-
-    // POST /api/auth/login
-    if (endpoint === 'api/auth/login' && method === 'POST') {
-      const email = (payload.Email || payload.email || '').trim().toLowerCase();
-      const password = payload.Password || payload.password || '';
-      const rememberMe = payload.RememberMe === true || payload.rememberMe === true;
-
-      if (!email || !password) {
-        res.writeHead(400);
-        return res.end(JSON.stringify({ success: false, error: 'Please enter both your email address and password.' }));
-      }
-
-      if (!validateEmailAddress(email)) {
-        res.writeHead(400);
-        return res.end(JSON.stringify({ success: false, error: 'Please enter a valid email address.', code: 'EmailInvalid' }));
-      }
-
-      const user = DEV_USERS[email];
-      if (!user) {
-        verifyPassword(password, DUMMY_HASH);
-        res.writeHead(401);
-        return res.end(JSON.stringify({ success: false, error: 'Incorrect email or password.', code: 'InvalidCredentials' }));
-      }
-
-      if (user.lockoutUntil && Date.now() < user.lockoutUntil) {
-        const remainingMinutes = Math.ceil((user.lockoutUntil - Date.now()) / 60000);
-        res.writeHead(403);
-        return res.end(JSON.stringify({
-          success: false,
-          error: `Account is temporarily locked due to multiple failed login attempts. Please try again in ${remainingMinutes} minute(s).`,
-          code: 'LockedOut'
-        }));
-      }
-
-      if (!verifyPassword(password, user.passwordHash)) {
-        user.failedAttempts = (user.failedAttempts || 0) + 1;
-        if (user.failedAttempts >= 5) {
-          user.lockoutUntil = Date.now() + 15 * 60 * 1000;
-          saveUsers();
-          res.writeHead(403);
-          return res.end(JSON.stringify({
-            success: false,
-            error: 'Account locked for 15 minutes due to 5 consecutive failed login attempts.',
-            code: 'LockedOut'
-          }));
-        }
-        saveUsers();
-        res.writeHead(401);
-        return res.end(JSON.stringify({
-          success: false,
-          error: 'Incorrect email or password.',
-          code: 'InvalidCredentials'
-        }));
-      }
-
-      // Success
-      user.failedAttempts = 0;
-      user.lockoutUntil = null;
-      user.lastLogin = new Date().toISOString();
-      saveUsers();
-
-      const cookieHeader = buildSessionCookieHeader(req, email, rememberMe);
-      res.writeHead(200, { 'Set-Cookie': cookieHeader });
-      return res.end(JSON.stringify({ success: true, message: 'Sign in successful.', user }));
-    }
-
-    // POST or PUT /api/auth/profile
-    if (endpoint === 'api/auth/profile' && (method === 'POST' || method === 'PUT')) {
-      if (!currentUser) {
-        res.writeHead(401);
-        return res.end(JSON.stringify({ error: 'Authentication required.' }));
-      }
-
-      const rawName = (payload.FullName || payload.fullName || '').trim();
-      const mobile = (payload.MobileNo || payload.mobile || payload.mobileNo || '').trim();
-      const rawOrg = (payload.Organization || payload.organization || '').trim();
-      const rawJob = (payload.JobTitle || payload.jobTitle || '').trim();
-      const rawSpec = (payload.Specialty || payload.specialty || '').trim();
-      const rawLinkedIn = (payload.LinkedInUrl || payload.linkedIn || payload.linkedInUrl || '').trim();
-
-      if (rawName) {
-        if (rawName.length < 2) {
-          res.writeHead(400);
-          return res.end(JSON.stringify({ error: 'Please enter your full name (at least 2 characters).' }));
-        }
-        if (!validateLettersOnly(rawName, 2, 100)) {
-          res.writeHead(400);
-          return res.end(JSON.stringify({ error: 'Full name must contain letters only (uppercase and lowercase).' }));
-        }
-        currentUser.fullName = sanitizeLettersOnly(rawName, 100);
-      }
-
-      if (rawOrg) {
-        if (!validateLettersOnly(rawOrg, 1, 150)) {
-          res.writeHead(400);
-          return res.end(JSON.stringify({ error: 'Organization must contain letters only (uppercase and lowercase).' }));
-        }
-        currentUser.organization = sanitizeLettersOnly(rawOrg, 150);
-      } else if (payload.Organization !== undefined || payload.organization !== undefined) {
-        currentUser.organization = '';
-      }
-
-      if (rawJob) {
-        if (!validateLettersOnly(rawJob, 1, 100)) {
-          res.writeHead(400);
-          return res.end(JSON.stringify({ error: 'Position / Job title must contain letters only (uppercase and lowercase).' }));
-        }
-        currentUser.jobTitle = sanitizeLettersOnly(rawJob, 100);
-      } else if (payload.JobTitle !== undefined || payload.jobTitle !== undefined) {
-        currentUser.jobTitle = '';
-      }
-
-      if (rawSpec) {
-        if (!validateLettersOnly(rawSpec, 1, 100)) {
-          res.writeHead(400);
-          return res.end(JSON.stringify({ error: 'Field / Specialty must contain letters only (uppercase and lowercase).' }));
-        }
-        currentUser.specialty = sanitizeLettersOnly(rawSpec, 100);
-      } else if (payload.Specialty !== undefined || payload.specialty !== undefined) {
-        currentUser.specialty = '';
-      }
-
-      if (rawLinkedIn) {
-        const linkRes = validateLinkedInUrl(rawLinkedIn);
-        if (!linkRes.valid) {
-          res.writeHead(400);
-          return res.end(JSON.stringify({ error: 'Please enter a valid LinkedIn URL.' }));
-        }
-        currentUser.linkedIn = linkRes.url;
-      } else if (payload.LinkedInUrl !== undefined || payload.linkedIn !== undefined || payload.linkedInUrl !== undefined) {
-        currentUser.linkedIn = '';
-      }
-
-      if (mobile !== undefined) currentUser.mobile = mobile.slice(0, 25);
-
-      DEV_USERS[currentUser.email.toLowerCase()] = currentUser;
-      saveUsers();
-
-      res.writeHead(200);
-      return res.end(JSON.stringify({ success: true, message: 'Profile saved successfully.', user: currentUser }));
-    }
-
-    // POST /api/auth/change-password
-    if (endpoint === 'api/auth/change-password' && method === 'POST') {
-      if (!currentUser) {
-        res.writeHead(401);
-        return res.end(JSON.stringify({ error: 'Authentication required.' }));
-      }
-
-      const currentPassword = payload.CurrentPassword || payload.currentPassword || '';
-      const newPassword = payload.NewPassword || payload.newPassword || '';
-      const confirmPassword = payload.ConfirmPassword || payload.confirmPassword || '';
-
-      const errors = [];
-      if (!currentPassword) errors.push('Please enter your current password.');
-      else if (currentUser.passwordHash && !verifyPassword(currentPassword, currentUser.passwordHash)) {
-        errors.push('Your current password is incorrect.');
-      }
-
-      if (isPasswordInHistory(newPassword, currentUser.passwordHistory)) {
-        errors.push('You cannot reuse any of your last 3 passwords.');
-      }
-
-      errors.push(...validatePasswordStrength(newPassword, currentUser.email, currentUser.fullName, false));
-      if (newPassword && newPassword !== confirmPassword) errors.push('Passwords do not match.');
-
-      if (errors.length > 0) {
-        res.writeHead(400);
-        return res.end(JSON.stringify({ success: false, errors }));
-      }
-
-      const newHash = hashPassword(newPassword);
-      currentUser.passwordHash = newHash;
-      if (!currentUser.passwordHistory) currentUser.passwordHistory = [];
-      currentUser.passwordHistory.unshift(newHash);
-      if (currentUser.passwordHistory.length > 5) currentUser.passwordHistory = currentUser.passwordHistory.slice(0, 5);
-      currentUser.passwordChangedDate = new Date().toISOString();
-      DEV_USERS[currentUser.email.toLowerCase()] = currentUser;
-      saveUsers();
-
-      // Update in live SQL Server
-      if (dbPool && sql) {
-        try {
-          await dbPool.request()
-            .input('Email', sql.VarChar, currentUser.email.toLowerCase())
-            .input('PasswordHash', sql.NVarChar, newHash)
-            .query(`
-              UPDATE dbo.Attendees
-              SET PasswordHash = @PasswordHash, PasswordChangedAtUtc = SYSUTCDATETIME(), UpdatedAtUtc = SYSUTCDATETIME()
-              WHERE Email = @Email;
-            `);
-          console.log(`[SAIRH DB] Live SQL Server: Updated password for '${currentUser.email}' in dbo.Attendees!`);
-        } catch (dbErr) {
-          console.error('[SAIRH DB] Error updating password in SQL Server:', dbErr.message);
-        }
-      }
-
-      res.writeHead(200);
-      return res.end(JSON.stringify({ success: true, message: 'Password has been successfully changed.' }));
-    }
-
-    // POST /api/auth/forgot-password
-    if (endpoint === 'api/auth/forgot-password' && method === 'POST') {
-      const email = (payload.Email || payload.email || '').trim().toLowerCase();
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        res.writeHead(400);
-        return res.end(JSON.stringify({ error: 'Please enter a valid email address.' }));
-      }
-
-      let resetUrl = null;
-      let token = null;
-      if (DEV_USERS[email]) {
-        token = crypto.randomBytes(24).toString('hex');
-        RESET_TOKENS[token] = {
-          email,
-          expires: Date.now() + 3600 * 1000,
-          used: false
-        };
-        resetUrl = `/ResetPassword?token=${token}`;
-      }
-      res.writeHead(200);
-      return res.end(JSON.stringify({ success: true, message: 'If that email address exists in our system, we have sent instructions to reset your password.', token, resetUrl }));
-    }
-
-    // POST /api/auth/reset-password
-    if (endpoint === 'api/auth/reset-password' && method === 'POST') {
-      const token = (payload.Token || payload.token || '').trim();
-      const newPassword = payload.NewPassword || payload.newPassword || '';
-      const confirmPassword = payload.ConfirmPassword || payload.confirmPassword || '';
-
-      const tokenInfo = RESET_TOKENS[token];
-      if (!tokenInfo || tokenInfo.used || tokenInfo.expires < Date.now()) {
-        res.writeHead(400);
-        return res.end(JSON.stringify({ success: false, error: 'Password reset link is invalid or has expired.' }));
-      }
-
-      const targetEmail = tokenInfo.email;
-      const userObj = DEV_USERS[targetEmail.toLowerCase()];
-      if (!userObj) {
-        res.writeHead(400);
-        return res.end(JSON.stringify({ success: false, error: 'Password reset link is invalid or has expired.' }));
-      }
-
-      const errors = [];
-      if (isPasswordInHistory(newPassword, userObj.passwordHistory)) {
-        errors.push('You cannot reuse any of your last 3 passwords.');
-      }
-      errors.push(...validatePasswordStrength(newPassword, targetEmail, userObj.fullName || '', false));
-      if (newPassword && newPassword !== confirmPassword) errors.push('Passwords do not match.');
-
-      if (errors.length > 0) {
-        res.writeHead(400);
-        return res.end(JSON.stringify({ success: false, errors }));
-      }
-
-      tokenInfo.used = true;
-      const newHash = hashPassword(newPassword);
-      if (!userObj.passwordHistory) userObj.passwordHistory = [];
-      userObj.passwordHistory.unshift(newHash);
-      if (userObj.passwordHistory.length > 5) userObj.passwordHistory = userObj.passwordHistory.slice(0, 5);
-      userObj.passwordHash = newHash;
-      userObj.passwordChangedDate = new Date().toISOString();
-      userObj.failedAttempts = 0;
-      userObj.lockoutUntil = null;
-      DEV_USERS[targetEmail.toLowerCase()] = userObj;
-      saveUsers();
-
-      res.writeHead(200);
-      return res.end(JSON.stringify({ success: true, message: 'Password has been reset successfully.' }));
-    }
-
-    res.writeHead(404);
-    res.end(JSON.stringify({ error: 'Endpoint not found.' }));
-  });
-}
-
 async function handleRequest(req, res) {
   const parsed = url.parse(req.url, true);
   let pathname = decodeURIComponent(parsed.pathname).replace(/^\/+/, '');
@@ -2070,6 +1714,24 @@ async function handleRequest(req, res) {
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+
+  // Registration, sign-in, profile, survey, booth visit, QR pass and the account dashboard live only in the app now.
+  // Old links go to the Home page's "download the app" section (the same as LegacyAppRedirect.cs on the real site).
+  {
+    const lp = pathname.toLowerCase().replace(/\.aspx$/, '').replace(/\/+$/, '');
+    const isArPath = lp.startsWith('ar_sa/');
+    const slug = isArPath ? lp.slice(6) : lp;
+    if (['login', 'register', 'profile', 'forgotpassword', 'resetpassword', 'survey', 'boothvisit', 'qrcode', 'dashboard'].includes(slug)) {
+      res.writeHead(302, { 'Location': (isArPath ? '/Ar_Sa/' : '/') + '#qr-section' });
+      return res.end();
+    }
+    const retired = { judges_m: 'Speakers', publication_m: 'Publication', schedules_m: 'Schedules' };
+    if (retired[lp]) { res.writeHead(301, { 'Location': '/' + retired[lp] }); return res.end(); }     // the phone-only pages were retired (RouteConfig.cs does the same on IIS)
+    if (lp.startsWith('api/auth/')) {
+      res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+      return res.end(JSON.stringify({ success: false, message: 'Not found' }));
+    }
+  }
 
   // Handle Logout
   if (parsed.query.logout) {
@@ -2090,7 +1752,11 @@ async function handleRequest(req, res) {
   // Check static asset
   const ext = path.extname(pathname).toLowerCase();
   if (MIME_TYPES[ext] && ext !== '.html') {
-    const filePath = path.join(BASE_DIR, pathname);
+    // Stay inside the site folder and never serve the server's own files, secrets or tools (found by the 21 Dec security check).
+    const filePath = path.resolve(BASE_DIR, pathname);
+    const inside = filePath === BASE_DIR || filePath.startsWith(BASE_DIR + path.sep);
+    const secret = /(^|[\\/])(\.|server\.js|server\.js\.backup|mock_users\.json|appsettings[^\\/]*\.json|web\.config|package(-lock)?\.json|dev_server\.py|database[\\/]|chrome-data[\\/])/i.test(path.relative(BASE_DIR, filePath));
+    if (!inside || secret) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); return res.end('Not found'); }
     if (fs.existsSync(filePath)) {
       const stream = fs.createReadStream(filePath);
       res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] });
@@ -2153,7 +1819,16 @@ async function handleRequest(req, res) {
         sessionRole,
         photo,
         cvPdfPath: cv,
-        sorting: s.Sorting
+        sorting: s.Sorting,
+        sessions: speakerSessionsOf(s).map(x => ({
+          lectureTitle: isAr && x.LectureTitleAr ? x.LectureTitleAr : (x.LectureTitleEn || x.LectureTitle || ''),
+          track: (x.Track || s.Track || 'track-a').toLowerCase().trim(),
+          trackName: isAr && x.TrackNameAr ? x.TrackNameAr : (x.TrackNameEn || x.TrackName || ''),
+          room: isAr ? (x.RoomAr || x.RoomEn || '') : (x.RoomEn || x.RoomAr || ''),
+          day: x.DayNumber || 1,
+          time: (x.StartTime && x.EndTime) ? `${x.StartTime} - ${x.EndTime}` : (x.StartTime || ''),
+          sessionRole: isAr ? (x.SessionRoleAr || 'متحدث') : (x.SessionRoleEn || 'Speaker')
+        }))
       };
     });
 
@@ -2184,116 +1859,6 @@ async function handleRequest(req, res) {
       fromDb: dataset.fromDb,
       count: dataset.speakers.length
     }));
-  }
-
-  // Handle Auth RESTful API
-  if (pathname.toLowerCase().startsWith('api/auth/')) {
-    return handleAuthApi(req, res, pathname, currentUser);
-  }
-
-  // Handle Interactive Map Status API (Sponsor & Research Booths)
-  if (pathname.toLowerCase() === 'api/map/status') {
-    const isAr = (parsed.query.lang || '').toLowerCase() === 'ar' || req.url.toLowerCase().includes('/ar_sa');
-    const userEmail = currentUser ? currentUser.email : '';
-    const statusList = getMapStatus(userEmail, isAr);
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    return res.end(JSON.stringify(statusList));
-  }
-
-  // Handle NFC / Map Scan API
-  if (pathname.toLowerCase() === 'api/map/scan') {
-    let boothCode = (parsed.query.boothCode || '').trim().toUpperCase();
-    let body = '';
-    req.on('data', chunk => {
-      body += chunk;
-      if (body.length > 1e6) req.connection.destroy();
-    });
-    req.on('end', () => {
-      if (body) {
-        try {
-          const payload = JSON.parse(body);
-          if (payload.boothCode) boothCode = payload.boothCode.trim().toUpperCase();
-        } catch (e) {
-          const parsedForm = querystring.parse(body);
-          if (parsedForm.boothCode) boothCode = parsedForm.boothCode.trim().toUpperCase();
-        }
-      }
-      if (boothCode) {
-        registerScan(boothCode, currentUser ? currentUser.email : null);
-      }
-      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({ success: true, boothCode }));
-    });
-    return;
-  }
-
-  // Handle NFC Booth Visit Logging & Projected Average Timer API
-  if (pathname.toLowerCase() === 'api/booth/visit') {
-    let body = '';
-    req.on('data', chunk => {
-      body += chunk;
-      if (body.length > 1e6) req.connection.destroy();
-    });
-    req.on('end', () => {
-      let payload = {};
-      try {
-        payload = JSON.parse(body);
-      } catch (e) {
-        payload = querystring.parse(body);
-      }
-
-      const boothCode = (payload.boothCode || parsed.query.code || '').trim().toUpperCase();
-      const action = (payload.action || 'start').toLowerCase();
-      const email = currentUser ? currentUser.email : (payload.userEmail || 'guest@sairh.com');
-
-      const booth = ALL_BOOTHS.find(b => b.boothCode === boothCode) || {
-        boothCode,
-        nameEn: `Summit Exhibition ${boothCode}`,
-        nameAr: `معرض الملتقى ${boothCode}`,
-        type: boothCode.startsWith('S') ? 'SponsorBooth' : 'ResearchScreen',
-        projectedAvgMinutes: 5
-      };
-
-      if (action === 'start') {
-        registerScan(boothCode, email);
-        const visitRecord = {
-          visitId: Date.now(),
-          userEmail: email,
-          boothCode,
-          boothType: booth.type,
-          boothName: booth.nameEn,
-          projectedAvgMinutes: booth.projectedAvgMinutes || 5,
-          startedAt: new Date().toISOString(),
-          completedAt: null,
-          status: 'Active'
-        };
-        BOOTH_VISITS_LOG.push(visitRecord);
-
-        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-        return res.end(JSON.stringify({
-          success: true,
-          action: 'start',
-          visit: visitRecord
-        }));
-      } else if (action === 'complete') {
-        const existing = [...BOOTH_VISITS_LOG].reverse().find(v => v.userEmail === email && v.boothCode === boothCode && v.status === 'Active');
-        if (existing) {
-          existing.status = 'Completed';
-          existing.completedAt = new Date().toISOString();
-        }
-        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-        return res.end(JSON.stringify({
-          success: true,
-          action: 'complete',
-          boothCode,
-          status: 'Completed'
-        }));
-      }
-
-      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({ success: true, boothCode, booth }));
-    });
-    return;
   }
 
   // Handle Admin Summit Settings API (Enforces OWASP BAC server-side)
@@ -2344,6 +1909,15 @@ async function handleRequest(req, res) {
       }
     });
     return;
+  }
+
+  // The chat's FAQ buttons: the real server answers api/chat/faqs from the same file (ChatController.GetFaqs)
+  if (pathname.toLowerCase() === 'api/chat/faqs' && req.method === 'GET') {
+    try {
+      const body = fs.readFileSync(path.join(BASE_DIR, 'Content/data/faqs.json'));
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      return res.end(body);
+    } catch (e) { res.writeHead(404); return res.end(); }
   }
 
   // Handle Chatbot ask API
@@ -2431,571 +2005,6 @@ async function handlePostRequest(req, res, pathname, post, currentUser) {
   const sub = isArabic ? pathname.slice(5).replace(/^\/+/, '') : pathname;
   const page = sub.toLowerCase();
 
-  // Registration POST
-  if (['register', 'register.aspx'].includes(page)) {
-    const rawFullName = (post.TxtFullName || '').trim();
-    const fullName = sanitizeLettersOnly(post.TxtFullName || '', 100);
-    const email = (post.TxtEmail || '').trim().toLowerCase().slice(0, 100);
-    const countryCode = (post.DdlCountryCode || '+966').trim();
-    const rawMobile = (post.TxtMobile || '').trim().slice(0, 25);
-    const rawOrg = (post.TxtOrganization || '').trim();
-    const organization = sanitizeLettersOnly(post.TxtOrganization || '', 150);
-    const rawJobTitle = (post.TxtJobTitle || '').trim();
-    const jobTitle = sanitizeLettersOnly(post.TxtJobTitle || '', 100);
-    const password = (post.TxtPassword || '').slice(0, 128);
-    const passwordAgain = (post.TxtPasswordAgain || '').slice(0, 128);
-
-    const validationErrors = [];
-    if (!rawFullName || rawFullName.length < 2) {
-      validationErrors.push(isArabic ? 'يرجى إدخال الاسم الكامل (حرفين على الأقل).' : 'Please enter your full name (at least 2 characters).');
-    } else if (!validateLettersOnly(rawFullName, 2, 100)) {
-      validationErrors.push(isArabic ? 'يجب أن يحتوي الاسم الكامل على أحرف فقط (كبيرة وصغيرة).' : 'Full name must contain letters only (uppercase and lowercase).');
-    }
-
-    if (!validateEmailAddress(email)) {
-      validationErrors.push(isArabic ? 'يرجى إدخال بريد إلكتروني صالح.' : 'Please enter a valid email address.');
-    }
-
-    if (rawOrg && !validateLettersOnly(rawOrg, 1, 150)) {
-      validationErrors.push(isArabic ? 'يجب أن يحتوي اسم جهة العمل / المنظمة على أحرف فقط (كبيرة وصغيرة).' : 'Organization must contain letters only (uppercase and lowercase).');
-    }
-
-    if (rawJobTitle && !validateLettersOnly(rawJobTitle, 1, 100)) {
-      validationErrors.push(isArabic ? 'يجب أن يحتوي المسمى الوظيفي / التخصص على أحرف فقط (كبيرة وصغيرة).' : 'Position / Field must contain letters only (uppercase and lowercase).');
-    }
-
-    if (DEV_USERS[email]) {
-      validationErrors.push(isArabic ? 'هذا البريد الإلكتروني مسجل بالفعل. يرجى تسجيل الدخول أو استعادة كلمة المرور.' : 'This email is already registered. Please sign in or reset your password.');
-    }
-
-    // Check duplicate in live SQL Server if connected
-    if (dbPool && sql && !DEV_USERS[email]) {
-      try {
-        const dupCheck = await dbPool.request()
-          .input('Email', sql.VarChar, email)
-          .query('SELECT COUNT(1) AS cnt FROM dbo.Attendees WHERE Email = @Email');
-        if (dupCheck.recordset[0].cnt > 0) {
-          validationErrors.push(isArabic ? 'هذا البريد الإلكتروني مسجل بالفعل في قاعدة البيانات.' : 'This email is already registered in the database.');
-        }
-      } catch (err) {
-        // ignore check error, fallback to memory
-      }
-    }
-
-    // Validate phone number if provided
-    let finalMobile = '';
-    if (rawMobile) {
-      const phoneRes = normalizeAndValidatePhone(countryCode, rawMobile, isArabic);
-      if (!phoneRes.valid) {
-        validationErrors.push(phoneRes.error);
-      } else {
-        finalMobile = phoneRes.fullPhone;
-      }
-    }
-
-    // Enforce stronger password scheme
-    const pwdErrors = validatePasswordStrength(password, email, fullName, isArabic);
-    validationErrors.push(...pwdErrors);
-
-    if (password && password !== passwordAgain) {
-      validationErrors.push(isArabic ? 'كلمتا المرور غير متطابقتين.' : 'Passwords do not match.');
-    }
-
-    if (validationErrors.length > 0) {
-      const template = isArabic ? 'Ar_Sa/Register.aspx' : 'Register.aspx';
-      const html = await parseAspx(path.join(BASE_DIR, template), req.url, { errorAlert: renderErrorList(validationErrors), formData: post });
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end(html);
-    }
-
-    // Success: store password as PBKDF2 hash, redirect first-time attendee to Survey
-    const pHash = hashPassword(password);
-    DEV_USERS[email] = {
-      fullName,
-      email,
-      mobile: finalMobile,
-      organization,
-      jobTitle,
-      specialty: '',
-      linkedIn: '',
-      role: 'Attendee',
-      passwordHash: pHash,
-      passwordHistory: [pHash],
-      failedAttempts: 0,
-      lockoutUntil: null,
-      lastLogin: new Date().toISOString(),
-      passwordChangedDate: new Date().toISOString(),
-      hasCompletedSurvey: false,
-      surveyRoadmap: []
-    };
-    saveUsers();
-
-    // Persist directly into SQL Server dbo.Attendees
-    if (dbPool && sql) {
-      try {
-        const passCode = 'PASS-' + Math.floor(100000 + Math.random() * 900000);
-        await dbPool.request()
-          .input('FullName', sql.NVarChar, fullName)
-          .input('Email', sql.VarChar, email)
-          .input('MobileNo', sql.VarChar, finalMobile)
-          .input('PasswordHash', sql.NVarChar, pHash)
-          .input('Organization', sql.NVarChar, organization)
-          .input('JobTitle', sql.NVarChar, jobTitle)
-          .input('PassCode', sql.VarChar, passCode)
-          .query(`
-            IF NOT EXISTS (SELECT 1 FROM dbo.Attendees WHERE Email = @Email)
-            BEGIN
-              INSERT INTO dbo.Attendees (
-                FullName, Email, MobileNo, PasswordHash, Organization, JobTitle,
-                UserLevel, PassCode, IsBlocked, IsEmailVerified, SecurityStamp, RegisteredAt, UpdatedAtUtc
-              ) VALUES (
-                @FullName, @Email, @MobileNo, @PasswordHash, @Organization, @JobTitle,
-                'User', @PassCode, 0, 1, NEWID(), GETDATE(), SYSUTCDATETIME()
-              );
-            END
-          `);
-        console.log(`[SAIRH DB] Live SQL Server: Saved attendee '${email}' into dbo.Attendees!`);
-      } catch (dbErr) {
-        console.error('[SAIRH DB] Error inserting attendee into SQL Server:', dbErr.message);
-      }
-    }
-
-    const redirectPath = isArabic ? '/Ar_Sa/Profile' : '/Profile';
-    res.writeHead(302, {
-      'Set-Cookie': buildSessionCookieHeader(req, email, false),
-      'Location': redirectPath
-    });
-    return res.end();
-  }
-
-  // Survey POST
-  if (['survey', 'survey.aspx'].includes(page)) {
-    const interests = post.interests || [];
-    const boothTypes = post.boothTypes || [];
-    const goals = post.goals || [];
-    const boothCount = parseInt(post.boothCount, 10) || 5;
-
-    const recommended = calculateRecommendations(interests, boothTypes, goals, boothCount);
-    const recCodes = recommended.map(b => b.boothCode);
-
-    if (currentUser) {
-      currentUser.hasCompletedSurvey = true;
-      currentUser.surveyRoadmap = recCodes;
-      DEV_USERS[currentUser.email.toLowerCase()] = currentUser;
-      saveUsers();
-    }
-
-    const redirectPath = isArabic ? '/Ar_Sa/Schedules?survey=completed' : '/Schedules?survey=completed';
-    res.writeHead(302, { 'Location': redirectPath });
-    return res.end();
-  }
-
-  // ForgotPassword POST
-  if (['forgotpassword', 'forgotpassword.aspx'].includes(page)) {
-    const email = (post.TxtEmail || '').trim().toLowerCase();
-    if (!validateEmailAddress(email)) {
-      const err = isArabic ? 'يرجى إدخال بريد إلكتروني صالح.' : 'Please enter a valid email address.';
-      const template = isArabic ? 'Ar_Sa/ForgotPassword.aspx' : 'ForgotPassword.aspx';
-      const html = await parseAspx(path.join(BASE_DIR, template), req.url, { errorAlert: err, formData: post });
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end(html);
-    }
-
-    let resetUrl = null;
-    if (DEV_USERS[email]) {
-      const token = crypto.randomBytes(24).toString('hex');
-      RESET_TOKENS[token] = {
-        email,
-        expires: Date.now() + 3600 * 1000,
-        used: false
-      };
-      resetUrl = isArabic ? `/Ar_Sa/ResetPassword?token=${token}` : `/ResetPassword?token=${token}`;
-    }
-    const template = isArabic ? 'Ar_Sa/ForgotPassword.aspx' : 'ForgotPassword.aspx';
-    const html = await parseAspx(path.join(BASE_DIR, template), req.url, { resetSuccessUrl: resetUrl });
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    return res.end(html);
-  }
-
-  // ResetPassword POST
-  if (['resetpassword', 'resetpassword.aspx'].includes(page)) {
-    const parsedReq = url.parse(req.url, true);
-    const token = (parsedReq.query.token || post.token || '').trim();
-    const tokenInfo = RESET_TOKENS[token];
-
-    if (!tokenInfo || tokenInfo.used || tokenInfo.expires < Date.now()) {
-      const template = isArabic ? 'Ar_Sa/ResetPassword.aspx' : 'ResetPassword.aspx';
-      const html = await parseAspx(path.join(BASE_DIR, template), req.url, { invalidToken: true });
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end(html);
-    }
-
-    const targetEmail = tokenInfo.email;
-    if (!DEV_USERS[targetEmail.toLowerCase()]) {
-      const template = isArabic ? 'Ar_Sa/ResetPassword.aspx' : 'ResetPassword.aspx';
-      const html = await parseAspx(path.join(BASE_DIR, template), req.url, { invalidToken: true });
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end(html);
-    }
-
-    const pwd = post.TxtPassword || '';
-    const pwdAgain = post.TxtPasswordAgain || '';
-    const userObj = DEV_USERS[targetEmail.toLowerCase()];
-
-    const valErrors = validatePasswordStrength(pwd, targetEmail, userObj.fullName || '', isArabic);
-    if (pwd && pwd !== pwdAgain) {
-      valErrors.push(isArabic ? 'كلمتا المرور غير متطابقتين.' : 'Passwords do not match.');
-    }
-
-    if (isPasswordInHistory(pwd, userObj.passwordHistory)) {
-      valErrors.push(isArabic ? 'لا يمكن إعادة استخدام أي من كلمات المرور الـ 3 الأخيرة الخاصة بك.' : 'You cannot reuse any of your last 3 passwords.');
-    }
-
-    if (valErrors.length > 0) {
-      const template = isArabic ? 'Ar_Sa/ResetPassword.aspx' : 'ResetPassword.aspx';
-      const html = await parseAspx(path.join(BASE_DIR, template), req.url, { errorAlert: renderErrorList(valErrors), formData: post });
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end(html);
-    }
-
-    // Success
-    tokenInfo.used = true;
-    const newHash = hashPassword(pwd);
-    userObj.passwordHash = newHash;
-    if (!userObj.passwordHistory) userObj.passwordHistory = [];
-    userObj.passwordHistory.unshift(newHash);
-    if (userObj.passwordHistory.length > 5) userObj.passwordHistory = userObj.passwordHistory.slice(0, 5);
-    userObj.passwordChangedDate = new Date().toISOString();
-    userObj.failedAttempts = 0;
-    userObj.lockoutUntil = null;
-    DEV_USERS[targetEmail.toLowerCase()] = userObj;
-    saveUsers();
-
-    const template = isArabic ? 'Ar_Sa/ResetPassword.aspx' : 'ResetPassword.aspx';
-    const html = await parseAspx(path.join(BASE_DIR, template), req.url, { resetDone: true });
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    return res.end(html);
-  }
-
-  // Login POST
-  if (['login', 'login.aspx'].includes(page)) {
-    const email = (post.TxtEmail || '').trim().toLowerCase();
-    const password = post.TxtPassword || '';
-    const rememberMe = post.ChkRememberMe === 'true' || post.ChkRememberMe === 'on';
-
-    let error = null;
-
-    if (!email || !password) {
-      error = isArabic ? 'يرجى إدخال البريد الإلكتروني وكلمة المرور.' : 'Please enter both your email address and password.';
-    } else if (!validateEmailAddress(email)) {
-      error = isArabic ? 'يرجى إدخال بريد إلكتروني صالح.' : 'Please enter a valid email address.';
-    }
-
-    let user = (!error && email) ? DEV_USERS[email] : null;
-
-    // Check live SQL Server if connected and user not found locally
-    if (dbPool && sql && !user && email && !error) {
-      try {
-        const dbRes = await dbPool.request()
-          .input('Email', sql.VarChar, email)
-          .query('SELECT * FROM dbo.Attendees WHERE Email = @Email AND IsBlocked = 0');
-        if (dbRes.recordset && dbRes.recordset.length > 0) {
-          const dbRow = dbRes.recordset[0];
-          user = {
-            fullName: dbRow.FullName,
-            email: dbRow.Email,
-            mobile: dbRow.MobileNo || '',
-            organization: dbRow.Organization || '',
-            jobTitle: dbRow.JobTitle || '',
-            role: dbRow.UserLevel === 'Admin' ? 'Administrator' : 'Attendee',
-            passwordHash: dbRow.PasswordHash,
-            failedAttempts: dbRow.FailedLoginCount || 0,
-            hasCompletedSurvey: !!dbRow.HasCompletedSurvey
-          };
-          DEV_USERS[email] = user;
-        }
-      } catch (err) {
-        // fallback
-      }
-    }
-
-    if (!email || !password) {
-      error = isArabic ? 'يرجى إدخال البريد الإلكتروني وكلمة المرور.' : 'Please enter both your email address and password.';
-    } else if (user) {
-      if (user.lockoutUntil && Date.now() < user.lockoutUntil) {
-        const remainingMinutes = Math.ceil((user.lockoutUntil - Date.now()) / 60000);
-        error = isArabic
-          ? `الحساب مغلق مؤقتاً لحمايته بسبب تكرار المحاولات الخاطئة. يرجى الانتظار لمدة ${remainingMinutes} دقيقة.`
-          : `Account is temporarily locked due to multiple failed login attempts. Please try again in ${remainingMinutes} minute(s).`;
-      } else {
-        if (!verifyPassword(password, user.passwordHash)) {
-          user.failedAttempts = (user.failedAttempts || 0) + 1;
-          if (user.failedAttempts >= 5) {
-            user.lockoutUntil = Date.now() + 15 * 60 * 1000;
-            error = isArabic
-              ? 'تم قفل الحساب لمدة 15 دقيقة بعد 5 محاولات تسجيل دخول غير صحيحة.'
-              : 'Account locked for 15 minutes due to 5 consecutive failed login attempts.';
-          } else {
-            const left = 5 - user.failedAttempts;
-            error = isArabic
-              ? `البريد الإلكتروني أو كلمة المرور غير صحيحة. يتبقى لديك ${left} محاولات قبل قفل الحساب.`
-              : `Incorrect email or password. You have ${left} attempt(s) remaining before account lockout.`;
-          }
-          saveUsers();
-        } else {
-          // Success
-          user.failedAttempts = 0;
-          user.lockoutUntil = null;
-          user.lastLogin = new Date().toISOString();
-          saveUsers();
-        }
-      }
-    } else {
-      // Unknown email: run constant-time dummy verification to mitigate timing attacks
-      verifyPassword(password, DUMMY_HASH);
-      error = isArabic
-        ? 'البريد الإلكتروني أو كلمة المرور غير صحيحة.'
-        : 'Incorrect email or password.';
-    }
-
-    if (error) {
-      const template = isArabic ? 'Ar_Sa/Login.aspx' : 'Login.aspx';
-      const html = await parseAspx(path.join(BASE_DIR, template), req.url, { errorAlert: error, formData: post });
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end(html);
-    }
-
-    const parsedReq = url.parse(req.url, true);
-    const returnUrlParam = parsedReq.query.ReturnUrl || parsedReq.query.returnUrl || post.ReturnUrl || post.returnUrl;
-    const defaultRedirect = isArabic ? '/Ar_Sa/Profile' : '/Profile';
-    const redirectPath = getSafeReturnUrl(returnUrlParam, defaultRedirect);
-    const cookieHeader = buildSessionCookieHeader(req, email, rememberMe);
-
-    res.writeHead(302, {
-      'Set-Cookie': cookieHeader,
-      'Location': redirectPath
-    });
-    return res.end();
-  }
-
-  // Profile POST (Edit Profile or Change Password)
-  if (['profile', 'profile.aspx'].includes(page)) {
-    if (!currentUser) {
-      res.writeHead(302, { 'Location': isArabic ? '/Ar_Sa/Login' : '/Login' });
-      return res.end();
-    }
-
-    const template = isArabic ? 'Ar_Sa/Profile.aspx' : 'Profile.aspx';
-
-    // Update Profile Info
-    if (post.BtnPudateProfile !== undefined || post.TxtEditFullName || post.TxtEditOrg !== undefined) {
-      const isAjax = req.headers['x-requested-with'] === 'XMLHttpRequest' || (req.headers['accept'] && req.headers['accept'].includes('application/json'));
-
-      const rawName = (post.TxtEditFullName || '').trim();
-      let name = sanitizeLettersOnly(rawName, 100);
-      let countryCode = (post.DdlEditCountryCode || '+966').trim();
-      let rawMobile = (post.TxtEditMobile || '').trim().slice(0, 25);
-      const rawOrg = (post.TxtEditOrg || '').trim();
-      const org = sanitizeLettersOnly(rawOrg, 150);
-      const rawJobTitle = (post.TxtJobTitle || post.TxtEditJobTitle || '').trim();
-      const jobTitle = sanitizeLettersOnly(rawJobTitle, 100);
-      const rawSpecialty = (post.TxtEditSpecialty || '').trim();
-      const specialty = sanitizeLettersOnly(rawSpecialty, 100);
-      let rawLinkedIn = (post.TxtEditLinkedIn || '').trim().slice(0, 300);
-
-      if (!rawName || rawName.length < 2) {
-        const errorMsg = isArabic ? 'يرجى إدخال اسم كامل صحيح (حرفين على الأقل).' : 'Please enter a valid full name (at least 2 characters).';
-        if (isAjax) {
-          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
-          return res.end(JSON.stringify({ success: false, error: errorMsg }));
-        }
-        const html = await parseAspx(path.join(BASE_DIR, template), req.url, { user: currentUser, activeTab: 'profile', profileErrorAlert: errorMsg, formData: post });
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        return res.end(html);
-      }
-
-      if (!validateLettersOnly(rawName, 2, 100)) {
-        const errorMsg = isArabic ? 'يجب أن يحتوي الاسم الكامل على أحرف فقط (كبيرة وصغيرة).' : 'Full name must contain letters only (uppercase and lowercase).';
-        if (isAjax) {
-          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
-          return res.end(JSON.stringify({ success: false, error: errorMsg }));
-        }
-        const html = await parseAspx(path.join(BASE_DIR, template), req.url, { user: currentUser, activeTab: 'profile', profileErrorAlert: errorMsg, formData: post });
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        return res.end(html);
-      }
-
-      if (rawOrg && !validateLettersOnly(rawOrg, 1, 150)) {
-        const errorMsg = isArabic ? 'يجب أن يحتوي اسم جهة العمل / المنظمة على أحرف فقط (كبيرة وصغيرة).' : 'Organization must contain letters only (uppercase and lowercase).';
-        if (isAjax) {
-          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
-          return res.end(JSON.stringify({ success: false, error: errorMsg }));
-        }
-        const html = await parseAspx(path.join(BASE_DIR, template), req.url, { user: currentUser, activeTab: 'profile', profileErrorAlert: errorMsg, formData: post });
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        return res.end(html);
-      }
-
-      if (rawJobTitle && !validateLettersOnly(rawJobTitle, 1, 100)) {
-        const errorMsg = isArabic ? 'يجب أن يحتوي المسمى الوظيفي على أحرف فقط (كبيرة وصغيرة).' : 'Position must contain letters only (uppercase and lowercase).';
-        if (isAjax) {
-          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
-          return res.end(JSON.stringify({ success: false, error: errorMsg }));
-        }
-        const html = await parseAspx(path.join(BASE_DIR, template), req.url, { user: currentUser, activeTab: 'profile', profileErrorAlert: errorMsg, formData: post });
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        return res.end(html);
-      }
-
-      if (rawSpecialty && !validateLettersOnly(rawSpecialty, 1, 100)) {
-        const errorMsg = isArabic ? 'يجب أن يحتوي مجال التخصص على أحرف فقط (كبيرة وصغيرة).' : 'Field must contain letters only (uppercase and lowercase).';
-        if (isAjax) {
-          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
-          return res.end(JSON.stringify({ success: false, error: errorMsg }));
-        }
-        const html = await parseAspx(path.join(BASE_DIR, template), req.url, { user: currentUser, activeTab: 'profile', profileErrorAlert: errorMsg, formData: post });
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        return res.end(html);
-      }
-
-      let finalMobile = '';
-      if (rawMobile) {
-        const phoneRes = normalizeAndValidatePhone(countryCode, rawMobile, isArabic);
-        if (!phoneRes.valid) {
-          if (isAjax) {
-            res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
-            return res.end(JSON.stringify({ success: false, error: phoneRes.error }));
-          }
-          const html = await parseAspx(path.join(BASE_DIR, template), req.url, { user: currentUser, activeTab: 'profile', profileErrorAlert: phoneRes.error, formData: post });
-          res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-          return res.end(html);
-        }
-        finalMobile = phoneRes.fullPhone;
-      }
-
-      let finalLinkedIn = '';
-      if (rawLinkedIn) {
-        const linkRes = validateLinkedInUrl(rawLinkedIn);
-        if (!linkRes.valid) {
-          const errorMsg = isArabic ? 'يرجى إدخال رابط لينكد إن صالح (مثال: https://linkedin.com/in/username).' : 'Please enter a valid LinkedIn URL (e.g. https://linkedin.com/in/username).';
-          if (isAjax) {
-            res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
-            return res.end(JSON.stringify({ success: false, error: errorMsg }));
-          }
-          const html = await parseAspx(path.join(BASE_DIR, template), req.url, { user: currentUser, activeTab: 'profile', profileErrorAlert: errorMsg, formData: post });
-          res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-          return res.end(html);
-        }
-        finalLinkedIn = linkRes.url;
-      }
-
-      currentUser.fullName = name;
-      currentUser.mobile = finalMobile;
-      currentUser.organization = org;
-      currentUser.jobTitle = jobTitle;
-      currentUser.specialty = specialty;
-      currentUser.linkedIn = finalLinkedIn;
-      DEV_USERS[currentUser.email.toLowerCase()] = currentUser;
-      saveUsers();
-
-      // Update in live SQL Server
-      if (dbPool && sql) {
-        try {
-          await dbPool.request()
-            .input('Email', sql.VarChar, currentUser.email.toLowerCase())
-            .input('FullName', sql.NVarChar, name)
-            .input('MobileNo', sql.VarChar, finalMobile)
-            .input('Organization', sql.NVarChar, org)
-            .input('JobTitle', sql.NVarChar, jobTitle)
-            .input('Specialty', sql.NVarChar, specialty)
-            .input('LinkedInUrl', sql.VarChar, finalLinkedIn)
-            .query(`
-              UPDATE dbo.Attendees
-              SET FullName = @FullName, MobileNo = @MobileNo, Organization = @Organization,
-                  JobTitle = @JobTitle, Specialty = @Specialty, LinkedInUrl = @LinkedInUrl,
-                  UpdatedAtUtc = SYSUTCDATETIME()
-              WHERE Email = @Email;
-            `);
-          console.log(`[SAIRH DB] Live SQL Server: Updated profile for '${currentUser.email}' in dbo.Attendees!`);
-        } catch (dbErr) {
-          console.error('[SAIRH DB] Error updating profile in SQL Server:', dbErr.message);
-        }
-      }
-
-      const successMsg = isArabic ? 'تم حفظ التعديلات بنجاح!' : 'Your profile changes have been saved successfully!';
-      if (isAjax) {
-        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-        return res.end(JSON.stringify({ success: true, message: successMsg, user: currentUser }));
-      }
-      const html = await parseAspx(path.join(BASE_DIR, template), req.url, { user: currentUser, activeTab: 'profile', profileSuccessAlert: successMsg });
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end(html);
-    }
-
-    // Change Password
-    if (post.BtnUpdate !== undefined || post.TxtPass) {
-      const curPass = post.TxtPassCurrent || '';
-      const newPass = post.TxtPass || '';
-      const newPassRe = post.TxtPassRe || '';
-
-      const errors = [];
-      if (!curPass) {
-        errors.push(isArabic ? 'يرجى إدخال كلمة المرور الحالية.' : 'Please enter your current password.');
-      } else if (currentUser.passwordHash && !verifyPassword(curPass, currentUser.passwordHash)) {
-        errors.push(isArabic ? 'كلمة المرور الحالية غير صحيحة.' : 'Your current password is incorrect.');
-      }
-
-      if (isPasswordInHistory(newPass, currentUser.passwordHistory)) {
-        errors.push(isArabic ? 'لا يمكن إعادة استخدام أي من كلمات المرور الـ 3 الأخيرة الخاصة بك.' : 'You cannot reuse any of your last 3 passwords.');
-      }
-
-      const strErrors = validatePasswordStrength(newPass, currentUser.email, currentUser.fullName, isArabic);
-      errors.push(...strErrors);
-
-      if (newPass && newPass !== newPassRe) {
-        errors.push(isArabic ? 'كلمتا المرور غير متطابقتين.' : 'The passwords do not match.');
-      }
-
-      if (errors.length > 0) {
-        const html = await parseAspx(path.join(BASE_DIR, template), req.url, { user: currentUser, activeTab: 'password', passwordErrorAlert: renderErrorList(errors) });
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        return res.end(html);
-      }
-
-      // Update password hash and history
-      const newHash = hashPassword(newPass);
-      currentUser.passwordHash = newHash;
-      if (!currentUser.passwordHistory) currentUser.passwordHistory = [];
-      currentUser.passwordHistory.unshift(newHash);
-      if (currentUser.passwordHistory.length > 5) currentUser.passwordHistory = currentUser.passwordHistory.slice(0, 5);
-      currentUser.passwordChangedDate = new Date().toISOString();
-      DEV_USERS[currentUser.email.toLowerCase()] = currentUser;
-      saveUsers();
-
-      // Update in live SQL Server
-      if (dbPool && sql) {
-        try {
-          await dbPool.request()
-            .input('Email', sql.VarChar, currentUser.email.toLowerCase())
-            .input('PasswordHash', sql.NVarChar, newHash)
-            .query(`
-              UPDATE dbo.Attendees
-              SET PasswordHash = @PasswordHash, PasswordChangedAtUtc = SYSUTCDATETIME(), UpdatedAtUtc = SYSUTCDATETIME()
-              WHERE Email = @Email;
-            `);
-          console.log(`[SAIRH DB] Live SQL Server: Updated password for '${currentUser.email}' in dbo.Attendees!`);
-        } catch (dbErr) {
-          console.error('[SAIRH DB] Error updating password in SQL Server:', dbErr.message);
-        }
-      }
-
-      const successMsg = isArabic ? 'تم تغيير كلمة المرور بنجاح!' : 'Your password has been changed successfully!';
-      const html = await parseAspx(path.join(BASE_DIR, template), req.url, { user: currentUser, activeTab: 'password', passwordSuccessAlert: successMsg });
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      return res.end(html);
-    }
-  }
-
   // ContactUs POST
   if (['contactus', 'contactus.aspx'].includes(page)) {
     const isAjax = req.headers['x-requested-with'] === 'XMLHttpRequest' || (req.headers['accept'] && req.headers['accept'].includes('application/json'));
@@ -3060,8 +2069,8 @@ async function handlePostRequest(req, res, pathname, post, currentUser) {
     }
 
     const successMsg = isArabic
-      ? 'تم إرسال رسالتك بنجاح! شكراً لتواصلك مع فريق SAIRH 2026.'
-      : 'Your message has been submitted successfully! Thank you for contacting SAIRH 2026.';
+      ? 'تم إرسال رسالتك بنجاح! شكراً لتواصلك مع فريق SAIRH 2027.'
+      : 'Your message has been submitted successfully! Thank you for contacting SAIRH 2027.';
 
     if (isAjax) {
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -3211,21 +2220,22 @@ if (require.main === module) {
     });
   };
 
+  // Only this computer by default; set HOST=0.0.0.0 on purpose to share it on the network.
+  const HOST = process.env.HOST || '127.0.0.1';
   // Start HTTP Server
-  http.createServer(requestListener).listen(httpPort, '0.0.0.0', () => {
+  http.createServer(requestListener).listen(httpPort, HOST, () => {
     console.log(`[*] SAIRH HTTP Server active on http://localhost:${httpPort}`);
   });
 
-  // Start HTTPS Server, only with this PC's own development certificate (never kept in git, see SECRETS.md)
-  const keyFile = path.join(BASE_DIR, '.certs/key.pem');
-  const certFile = path.join(BASE_DIR, '.certs/cert.pem');
-  if (fs.existsSync(keyFile) && fs.existsSync(certFile)) {
-    const sslOptions = { key: fs.readFileSync(keyFile), cert: fs.readFileSync(certFile) };
-    https.createServer(sslOptions, requestListener).listen(httpsPort, '0.0.0.0', () => {
+  // Start HTTPS Server only when a local certificate exists (it is no longer kept in git: make one with mkcert or openssl in .certs/).
+  const keyPath = path.join(BASE_DIR, '.certs/key.pem'), certPath = path.join(BASE_DIR, '.certs/cert.pem');
+  if (fs.existsSync(keyPath) && fs.existsSync(certPath)) {
+    const sslOptions = { key: fs.readFileSync(keyPath), cert: fs.readFileSync(certPath) };
+    https.createServer(sslOptions, requestListener).listen(httpsPort, HOST, () => {
       console.log(`[*] SAIRH HTTPS Server active on https://localhost:${httpsPort}`);
     });
   } else {
-    console.log('[*] No .certs/cert.pem and key.pem on this PC, so HTTPS is off (see SECRETS.md to make your own). HTTP only.');
+    console.log('[i] No .certs/key.pem and cert.pem found: HTTPS is off, HTTP only.');
   }
 
   console.log('==========================================================');

@@ -61,7 +61,7 @@ namespace AIE
             Ado.ContactUsInsert(HttpUtility.HtmlEncode(name), email, mobile, HttpUtility.HtmlEncode(message));
             divError.Visible = true;
             divError.Attributes["class"] = "alert alert-success";
-            divError.InnerHtml = "Your message has been submitted successfully! Thank you for contacting SAIRH 2026.";
+            divError.InnerHtml = "Your message has been submitted successfully! Thank you for contacting SAIRH 2027.";
 
             TxtName.Text = "";
             TxtMobile.Text = "";

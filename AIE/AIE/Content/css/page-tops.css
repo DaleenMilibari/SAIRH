@@ -1,0 +1,142 @@
+/* Every inner page's top: one layout (bold label, title, short text at one height and one pair of edges) and one object of its own. */
+#content section.simpler-main-bg.pt-top > .container.pt-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 22.5rem; align-items: center; gap: 48px; min-height: 216px; text-align: start !important; }
+.pt-wrap::before, .pt-wrap::after { content: none !important; }
+#content section.pt-top .pt-text { min-width: 0; margin: 0; }
+#content section.pt-top .pt-label { display: inline-flex; align-items: center; justify-content: center; gap: 9px; box-sizing: border-box; min-height: 36px; margin: 0 0 14px; padding: 3px 18px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--cyan) 45%, transparent); background: color-mix(in srgb, var(--cyan) 14%, transparent); font-size: .9375rem; font-weight: 800; line-height: 1.3; color: var(--accent-ink); }
+.pt-label i { line-height: 1; }
+.pt-label i::before { vertical-align: 0; }
+
+.pt-art { position: relative; width: 22.5rem; height: 210px; justify-self: end; pointer-events: none; }
+.pt-art img { display: block; }
+.pt-faces span, .pt-leaf, .pt-orbit span, .pt-card, .pt-rings g, .pt-floor .booth { animation: ptIn .7s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes ptIn { from { opacity: 0; translate: 0 10px; } }
+
+/* speakers: real faces, each ringed in its track's colour */
+.pt-faces span { --c: var(--summit-track-a); position: absolute; width: var(--d); height: var(--d); inset-inline-start: var(--x); inset-block-start: var(--y); box-sizing: border-box; padding: 3px; border-radius: 50%; border: 3px solid var(--c); background: var(--bg); }
+.pt-faces span[data-t="B"] { --c: var(--summit-track-b); }
+.pt-faces span[data-t="C"] { --c: var(--summit-track-c); }
+.pt-faces img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 18%; background: #dbe7f5; }
+.pt-faces span:nth-child(1) { --d: 96px; --x: 128px; --y: 58px; }
+.pt-faces span:nth-child(2) { --d: 76px; --x: 40px; --y: 20px; }
+.pt-faces span:nth-child(3) { --d: 80px; --x: 232px; --y: 14px; }
+.pt-faces span:nth-child(4) { --d: 62px; --x: 4px; --y: 114px; }
+.pt-faces span:nth-child(5) { --d: 68px; --x: 70px; --y: 136px; }
+.pt-faces span:nth-child(6) { --d: 72px; --x: 232px; --y: 124px; }
+.pt-faces span:nth-child(7) { --d: 54px; --x: 306px; --y: 80px; }
+
+/* program: the two calendar leaves, each showing the shape of its day */
+.pt-leaves { display: flex; justify-content: flex-end; gap: 22px; }
+.pt-leaf { display: grid; grid-template-rows: auto auto 1fr; justify-items: center; box-sizing: border-box; width: 128px; height: 210px; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: rgba(14, 28, 66, .7); box-shadow: 0 24px 40px -30px rgba(2, 8, 30, .8); rotate: -4deg; }
+.pt-leaf + .pt-leaf { rotate: 4deg; margin-block-start: 0; }
+:root[data-theme="light"] .pt-leaf { background: #fff; }
+.pt-month { justify-self: stretch; padding: 5px 0; text-align: center; font-size: .8125rem; font-weight: 800; line-height: 1.3; background: #0369a1; color: #fff; }
+.pt-leaf b { margin: 6px 0 4px; font-size: 2.5rem; font-weight: 800; line-height: 1; color: var(--text); }
+.pt-shape { display: flex; flex-direction: column; gap: 3px; width: 82px; }
+.pt-shape i { display: flex; gap: 3px; height: var(--h); border-radius: 4px; background: color-mix(in srgb, var(--cyan) 70%, transparent); }
+.pt-shape i.break { height: 4px; background: var(--line); }
+.pt-shape i.show { height: 14px; background: color-mix(in srgb, var(--summit-track-c) 45%, transparent); }
+.pt-shape i.tracks { background: none; }
+.pt-shape u { flex: 1; border-radius: 4px; background: var(--summit-track-a); }
+.pt-shape u:nth-child(2) { background: var(--summit-track-b); }
+.pt-shape u:nth-child(3) { background: var(--summit-track-c); }
+
+/* track overview: three rings that meet */
+.pt-rings svg, .pt-floor svg, .pt-orbit svg { display: block; width: 100%; height: 100%; }
+.pt-rings g { --c: var(--summit-track-a); }
+.pt-rings .r-b { --c: var(--summit-track-b); }
+.pt-rings .r-c { --c: var(--summit-track-c); }
+.pt-rings circle { fill: color-mix(in srgb, var(--c) 14%, transparent); stroke: var(--c); stroke-width: 7; }
+.pt-rings text { font-size: 30px; font-weight: 800; fill: var(--text); text-anchor: middle; }
+
+/* exhibition: the hall's floor, tilted */
+.pt-floor { perspective: 700px; }
+.pt-floor svg { transform: rotateX(46deg) rotateZ(-14deg) scale(1.02); transform-origin: 50% 50%; overflow: visible; filter: drop-shadow(0 18px 18px rgba(2, 8, 30, .28)); }
+.pt-floor .hall { fill: rgba(14, 28, 66, .75); stroke: var(--line); stroke-width: 2; }
+:root[data-theme="light"] .pt-floor .hall { fill: #fff; }
+.pt-floor .walk { fill: none; stroke: var(--line); stroke-width: 3; stroke-dasharray: 8 8; }
+.pt-floor .booth { --c: var(--summit-track-a); fill: color-mix(in srgb, var(--c) 32%, transparent); stroke: var(--c); stroke-width: 2; }
+.pt-floor .booth.g { --c: #10b981; }
+.pt-floor .booth.c { --c: var(--cyan); }
+.pt-floor .booth.p { --c: var(--summit-track-c); }
+.pt-floor .booth.s { --c: var(--summit-track-b); }
+.pt-floor .here { fill: var(--cyan); stroke: #fff; stroke-width: 4; }
+
+/* sponsors: the partners around the summit's mark */
+.pt-orbit > svg { position: absolute; inset: 0; }
+.pt-orbit path { fill: none; stroke: color-mix(in srgb, var(--cyan) 45%, transparent); stroke-width: 2; stroke-dasharray: 3 6; }
+.pt-orbit span { position: absolute; display: grid; place-items: center; box-sizing: border-box; background: #fff; border: 1px solid rgba(8, 17, 45, .12); box-shadow: 0 18px 28px -22px rgba(2, 8, 30, .7); }
+.pt-orbit .pt-hub { inset-inline-start: calc(50% - 44px); inset-block-start: 61px; width: 88px; height: 88px; border-radius: 26px; background: #071d3d; border-color: color-mix(in srgb, var(--cyan) 55%, transparent); }
+.pt-orbit .pt-logo { width: 94px; height: 50px; border-radius: 14px; padding: 4px; }
+.pt-logo img { width: 100%; height: 100%; object-fit: contain; }
+.pt-logo.p0 { inset-inline-start: 14px; inset-block-start: 8px; }
+.pt-logo.p1 { inset-inline-end: 14px; inset-block-start: 8px; }
+.pt-logo.p2 { inset-inline-start: 0; inset-block-start: 80px; }
+.pt-logo.p3 { inset-inline-end: 0; inset-block-start: 80px; }
+.pt-logo.p4 { inset-inline-start: 14px; inset-block-start: 152px; }
+.pt-logo.p5 { inset-inline-end: 14px; inset-block-start: 152px; }
+
+/* contact: where it happens */
+.pt-card { display: grid; grid-template-rows: 1fr auto; height: 210px; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: rgba(14, 28, 66, .7); }
+:root[data-theme="light"] .pt-card { background: #fff; }
+.pt-card svg { display: block; width: 100%; height: 130px; background: color-mix(in srgb, var(--cyan) 8%, transparent); }
+.pt-card .sea { fill: color-mix(in srgb, var(--cyan) 28%, transparent); }
+.pt-card .road { fill: none; stroke: color-mix(in srgb, var(--muted) 45%, transparent); stroke-width: 6; stroke-linecap: round; }
+.pt-card .pin path { fill: #0369a1; stroke: #fff; stroke-width: 3; }
+.pt-card .pin circle { fill: #fff; }
+.pt-card > span { display: grid; justify-items: center; gap: 2px; padding: 14px 16px 16px; text-align: center; }
+.pt-card b { font-size: 1.0625rem; font-weight: 800; line-height: 1.35; color: var(--text); }
+.pt-card small { font-size: .875rem; color: var(--muted); }
+
+@media (max-width: 1099px) {
+  #content section.simpler-main-bg.pt-top > .container.pt-wrap { grid-template-columns: minmax(0, 1fr) 17rem; gap: 28px; }
+  .pt-art { width: 22.5rem; zoom: .755; }
+}
+@media (max-width: 767px) {
+  #content section.simpler-main-bg.pt-top > .container.pt-wrap { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .pt-art { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-faces span, .pt-leaf, .pt-orbit span, .pt-card, .pt-rings g, .pt-floor .booth { animation-name: ptFade; animation-delay: 0ms; }
+}
+@keyframes ptFade { from { opacity: 0; } }
+
+/* ==== interactive: lean toward the pointer, parts lift and name themselves ==== */
+.pt-art { pointer-events: auto; --px: 0; --py: 0; cursor: default; touch-action: manipulation; }
+.pt-art > * { transition: transform .25s ease-out; transform: translate3d(calc(var(--px) * -5px), calc(var(--py) * -4px), 0); }
+.pt-faces span, .pt-leaf, .pt-rings g, .pt-floor .booth, .pt-orbit .pt-logo, .pt-card { cursor: pointer; }
+.pt-faces span { transition: transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s ease, z-index 0s; -webkit-tap-highlight-color: transparent; }
+.pt-faces span.is-on { z-index: 3; transform: scale(1.22) translateY(-4px); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 30%, transparent), 0 16px 30px -10px color-mix(in srgb, var(--c) 80%, #000); }
+.pt-faces span[data-name]::after, .pt-orbit .pt-logo[data-name]::after { content: attr(data-name); position: absolute; inset-inline-start: 50%; inset-block-start: calc(100% + 8px); translate: -50% 4px; z-index: 4; padding: 5px 12px; border-radius: 999px; font-size: .8125rem; font-weight: 700; line-height: 1.3; white-space: nowrap; color: #fff; background: linear-gradient(135deg, #1d3fb8, #0b1b5c); box-shadow: 0 10px 22px -8px rgba(0, 30, 140, .8); opacity: 0; pointer-events: none; transition: opacity .2s ease, translate .2s ease; }
+html[dir="rtl"] .pt-faces span[data-name]::after, html[dir="rtl"] .pt-orbit .pt-logo[data-name]::after { translate: 50% 4px; }
+.pt-faces span.is-on::after, .pt-orbit .pt-logo.is-on::after { opacity: 1; translate: -50% 0; }
+html[dir="rtl"] .pt-faces span.is-on::after, html[dir="rtl"] .pt-orbit .pt-logo.is-on::after { translate: 50% 0; }
+.pt-art.has-on .pt-faces span:not(.is-on), .pt-faces:has(.is-on) span:not(.is-on) { opacity: .55; }
+.pt-leaf { transition: transform .35s cubic-bezier(.16,1,.3,1), box-shadow .3s ease; transform-origin: 50% 100%; }
+.pt-leaf.is-on { transform: translateY(-8px) rotateX(8deg) rotateZ(-2deg); box-shadow: 0 26px 36px -22px rgba(0, 60, 220, .9); border-color: var(--cyan); }
+.pt-leaf + .pt-leaf.is-on { rotate: 4deg; transform: translateY(-8px) rotateX(8deg) rotateZ(2deg); }
+.pt-leaf.is-on .pt-month { background: linear-gradient(90deg, #0b2bb0, #1b8cf0); }
+.pt-rings g { transform-box: fill-box; transform-origin: center; transition: transform .3s cubic-bezier(.16,1,.3,1), opacity .25s ease; }
+.pt-rings g.is-on { transform: scale(1.1); }
+.pt-rings g.is-on circle { fill: color-mix(in srgb, var(--c) 32%, transparent); filter: drop-shadow(0 0 10px var(--c)); }
+.pt-rings:has(g.is-on) g:not(.is-on) { opacity: .5; }
+.pt-floor .booth { transition: fill .2s ease, stroke-width .2s ease, filter .2s ease; }
+.pt-floor .booth.is-on { fill: color-mix(in srgb, var(--c) 80%, transparent); stroke-width: 4; filter: drop-shadow(0 0 8px var(--c)); }
+.pt-orbit .pt-logo { transition: transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s ease; }
+.pt-orbit .pt-logo.is-on, .pt-orbit .pt-hub.is-on { z-index: 3; transform: scale(1.18); box-shadow: 0 0 0 4px rgba(0, 164, 255, .3), 0 18px 30px -12px rgba(0, 30, 140, .8); }
+.pt-card { transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s ease; }
+.pt-card.is-on { transform: translateY(-6px) rotate(-1.5deg); box-shadow: 0 26px 36px -22px rgba(0, 60, 220, .9); }
+.pt-card .pin { transform-box: fill-box; transform-origin: 50% 100%; }
+.pt-card.is-on .pin { animation: ptPin .7s cubic-bezier(.3, 1.6, .5, 1) 1; }
+@keyframes ptPin { 0% { transform: translateY(0); } 35% { transform: translateY(-14px); } 70% { transform: translateY(0); } 85% { transform: translateY(-4px); } 100% { transform: translateY(0); } }
+.pw-logos li.pt-ping { animation: ptPing 1.4s ease-out 1; }
+@keyframes ptPing { 0% { box-shadow: 0 0 0 0 rgba(0, 164, 255, .6); } 100% { box-shadow: 0 0 0 22px rgba(0, 164, 255, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .pt-art > * { transform: none; transition: none; }
+  .pt-faces span.is-on, .pt-leaf.is-on, .pt-leaf + .pt-leaf.is-on, .pt-card.is-on, .pt-orbit .pt-logo.is-on, .pt-orbit .pt-hub.is-on { transform: none; }
+  .pt-rings g.is-on { transform: none; }
+  .pt-card.is-on .pin, .pw-logos li.pt-ping { animation: none; }
+}
+/* the label, title and text start at one height on every page (nothing is centred on the object's height) */
+#content section.simpler-main-bg.pt-top > .container.pt-wrap { align-items: start; }
+#content section.pt-top .pt-text { align-self: start; }
+.pt-art { align-self: start; }

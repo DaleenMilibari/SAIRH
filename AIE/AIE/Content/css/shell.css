@@ -1,0 +1,96 @@
+/* The header's logos and the footer, in both themes. Loaded last: liquid-glass-theme.css is full of !important. */
+.only-light { display: none !important; }
+html[data-theme="light"] .only-dark { display: none !important; }
+html[data-theme="light"] .only-light { display: inline-block !important; }
+header.header-dark #logo img.only-light { display: none !important; }
+html[data-theme="light"] header.header-dark #logo img.only-dark { display: none !important; }
+html[data-theme="light"] header.header-dark #logo img.only-light { display: block !important; }
+/* the logos are drawn in their own colours (the theme used to force them white) */
+header.header-dark #logo img.logo, header.header-dark #logo a:hover img.logo { filter: none !important; height: 40px !important; max-width: 200px !important; }
+
+/* Footer */
+footer.sairh-footer { background: var(--deep) !important; color: var(--text-2) !important; border: 0 !important; border-top: 1px solid var(--line) !important; box-shadow: none !important; padding: 72px 0 36px !important; }
+.sx-foot { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.25fr) minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 56px; row-gap: 40px; align-items: start; text-align: start; }
+/* the old theme gives every nav a height of 0 */
+.sx-foot-pages { height: auto !important; }
+.sx-foot-brand .sx-foot-mark { height: 62px; width: auto; max-width: 100%; }
+.sx-foot .sx-foot-facts { display: grid; gap: 14px; margin-top: 26px; }
+:is(#content, body) .sx-foot-facts li { display: flex; align-items: center; gap: 14px; font-size: .9375rem; line-height: 1.5; color: var(--text-2); }
+.sx-foot-facts i, .sx-foot-contact li a i { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--cyan) 40%, transparent); background: color-mix(in srgb, var(--cyan) 12%, transparent); font-size: 1rem; line-height: 1; color: var(--accent-ink); }
+.sx-foot i::before { vertical-align: 0; }
+.sx-foot .sx-foot-h { margin: 0 0 20px; font-size: 1rem; font-weight: 800; line-height: 1.3; color: var(--text) !important; }
+.sx-foot .sx-foot-h::after { content: ""; display: block; width: 28px; height: 3px; margin-top: 10px; border-radius: 2px; background: var(--cyan); }
+.sx-foot ul { margin-block: 0; margin-inline: 0; padding: 0; list-style: none; }
+.sx-foot-pages ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 4px; }
+.sx-foot-contact ul { display: grid; gap: 14px; }
+.sx-foot li a { display: inline-flex; align-items: center; gap: 14px; min-height: 40px; font-size: .9375rem; font-weight: 600; color: var(--text) !important; text-decoration: none; overflow-wrap: anywhere; }
+.sx-foot li a:hover { color: var(--accent-ink) !important; text-decoration: underline; text-underline-offset: 5px; }
+.sx-foot a:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; border-radius: 4px; }
+.sx-foot-org a { display: block; }
+.sx-foot-org .sx-foot-iau { width: 100%; max-width: 260px; height: auto; }
+.sairh-footer .sx-foot-copy { margin: 56px 0 0; padding-top: 26px; border-top: 1px solid var(--line); font-size: .8125rem; text-align: center; color: var(--muted) !important; }
+@media (max-width: 991px) { .sx-foot { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 575px) {
+  .sx-foot { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .sx-foot li a { min-height: 44px; }
+}
+
+/* Light: a white header with navy text, navy logos. Dark is unchanged. */
+html[data-theme="light"] header.header-dark, html[data-theme="light"] header.header-dark.smaller {
+  background: rgba(255, 255, 255, .88) !important; border-top: 0 !important; border-bottom: 1px solid rgba(8, 17, 45, .1) !important;
+  box-shadow: 0 10px 26px -22px rgba(8, 17, 45, .5) !important; color: #0b1630; }
+html[data-theme="light"] header.header-dark::before { display: none; }
+html[data-theme="light"] header ul#mainmenu li > a:not(.action-pill):not(.user-dropdown-item) { color: #1e293b !important; text-shadow: none !important; }
+html[data-theme="light"] header ul#mainmenu li > a:not(.action-pill):not(.user-dropdown-item):hover { color: #075985 !important; background: rgba(2, 132, 199, .08) !important; border-color: rgba(2, 132, 199, .28) !important; }
+/* the English pages mark the current page on the li, the Arabic ones on the link */
+html[data-theme="light"] header ul#mainmenu li > a.active:not(.action-pill):not(.user-dropdown-item),
+html[data-theme="light"] header ul#mainmenu li.active > a:not(.action-pill):not(.user-dropdown-item) { color: #075985 !important; background: rgba(2, 132, 199, .1) !important; border-color: #0369a1 !important; box-shadow: none !important; }
+html[data-theme="light"] header .header-actions .action-pill:not(.action-pill-primary),
+html[data-theme="light"] header ul#mainmenu .action-pill:not(.action-pill-primary) { background: #fff !important; color: #0b1630 !important; border-color: rgba(8, 17, 45, .18) !important; box-shadow: none !important; text-shadow: none !important; }
+html[data-theme="light"] header .header-actions .action-pill:not(.action-pill-primary) i { color: #0369a1 !important; }
+html[data-theme="light"] header .header-actions .action-pill:not(.action-pill-primary):hover { background: #eaf4fb !important; border-color: #0369a1 !important; }
+html[data-theme="light"] header .header-partner-logo { border-color: rgba(8, 17, 45, .18) !important; }
+html[data-theme="light"] header #menu-btn { background: #fff !important; border-color: rgba(8, 17, 45, .18) !important; }
+html[data-theme="light"] header #menu-btn:before { color: #0369a1 !important; }
+html[data-theme="light"] header .user-dropdown-menu { background: #fff !important; border-color: rgba(8, 17, 45, .14) !important; box-shadow: 0 18px 40px -18px rgba(8, 17, 45, .35) !important; }
+html[data-theme="light"] header .user-dropdown-menu :is(a, span, strong, small, div, i) { color: #0b1630 !important; }
+@media (max-width: 1199.98px) {
+  html[data-theme="light"] header .header-nav-container { background: #fff !important; border-color: rgba(8, 17, 45, .14) !important; box-shadow: 0 24px 48px -20px rgba(8, 17, 45, .35) !important; }
+  html[data-theme="light"] header .header-nav-container .header-actions { border-top-color: rgba(8, 17, 45, .12) !important; }
+}
+
+/* narrow phones: the logo gives back its reserved width so the Year of AI mark stays on the screen */
+@media (max-width: 400px) { header.header-dark #logo, header.header-dark div#logo { min-width: 0 !important; } }
+html[data-theme="light"] header .action-pill:not(.action-pill-primary) span { color: inherit !important; }
+
+/* No dark box after a click or a tap: the browser's focus box is for the keyboard only, and then it is a soft ring in the theme colour. */
+a, button, [role="tab"], [role="button"], summary, label, .btn { -webkit-tap-highlight-color: transparent; }
+:is(a, button, [role="tab"], [role="button"], [tabindex], summary, input, select, textarea):focus:not(:focus-visible) { outline: none !important; box-shadow: none; }
+:is(a, button, [role="tab"], [role="button"], [tabindex], summary):focus-visible { outline: 2px solid var(--cyan) !important; outline-offset: 3px; box-shadow: 0 0 0 5px color-mix(in srgb, var(--cyan) 22%, transparent); }
+
+/* Header, 2027 identity: a floating pill of blue glass (navy to electric blue, soft fading stripes), no black line, no full-width bar. */
+html body header.header-dark, html body header.header-dark.smaller {
+  top: 12px !important; left: 50% !important; right: auto !important; width: min(1280px, calc(100% - 32px)) !important; transform: translateX(-50%) !important;
+  height: 64px !important; min-height: 64px !important; max-height: 64px !important; border-radius: 999px !important; overflow: hidden !important;
+  background: linear-gradient(115deg, rgba(0, 8, 117, .82) 0%, rgba(8, 52, 190, .66) 55%, rgba(0, 120, 235, .5) 100%) !important;
+  border: 1px solid rgba(160, 205, 255, .28) !important;
+  box-shadow: 0 14px 34px -14px rgba(0, 40, 160, .7), 0 0 0 1px rgba(2, 8, 40, .25), inset 0 1px 0 rgba(255, 255, 255, .22) !important;
+  backdrop-filter: blur(22px) saturate(170%) !important; -webkit-backdrop-filter: blur(22px) saturate(170%) !important;
+  transition: top .3s ease, height .3s ease, box-shadow .3s ease !important;
+}
+html body header.header-dark.smaller { top: 8px !important; height: 58px !important; min-height: 58px !important; max-height: 58px !important; }
+html body header.header-dark::before {
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .07) 0 2px, transparent 2px 14px) !important;
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent 60%); mask-image: linear-gradient(90deg, #000, transparent 60%);
+}
+html[dir="rtl"] body header.header-dark::before, html[dir="rtl"] header.header-dark::before { -webkit-mask-image: linear-gradient(270deg, #000, transparent 60%); mask-image: linear-gradient(270deg, #000, transparent 60%); }
+html[data-theme="light"] body header.header-dark, html[data-theme="light"] body header.header-dark.smaller {
+  background: linear-gradient(115deg, rgba(255, 255, 255, .92), rgba(232, 243, 255, .86)) !important;
+  border: 1px solid rgba(20, 70, 170, .14) !important;
+  box-shadow: 0 14px 34px -16px rgba(20, 70, 170, .45), inset 0 1px 0 #fff !important;
+}
+html[data-theme="light"] body header.header-dark::before { background: repeating-linear-gradient(90deg, rgba(20, 90, 220, .06) 0 2px, transparent 2px 14px) !important; }
+@media (max-width: 1199.98px) {
+  html body header.header-dark, html body header.header-dark.smaller { top: 8px !important; width: calc(100% - 16px) !important; height: 56px !important; min-height: 56px !important; max-height: 56px !important; border-radius: 28px !important; overflow: visible !important; }
+  html body header.header-dark.menu-open { border-radius: 28px 28px 22px 22px !important; }
+}

@@ -1354,8 +1354,6 @@
          load_owl();
          custom_elements();
          init();
-         //hide preloader after loaded
-         jQuery('#preloader').delay(500).fadeOut(500);
          // one page navigation
          /**
           * This part causes smooth scrolling using scrollto.js

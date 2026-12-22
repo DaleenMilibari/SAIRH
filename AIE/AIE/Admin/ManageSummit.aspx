@@ -1,4 +1,4 @@
-<%@ Page Title="Summit Management (Admin) | SAIRH 2026" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="ManageSummit.aspx.cs" Inherits="AIE.Admin.ManageSummit" %>
+<%@ Page Title="Summit Management (Admin) | SAIRH 2027" Language="C#" MasterPageFile="~/Public.Master" AutoEventWireup="true" CodeBehind="ManageSummit.aspx.cs" Inherits="AIE.Admin.ManageSummit" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <link href="<%= ResolveUrl("~/Content/css/admin.css") %>" rel="stylesheet" />
@@ -70,11 +70,11 @@
                         </div>
                         <div class="admin-form-group">
                             <label>Start Date</label>
-                            <input type="date" id="txtStartDate" class="admin-form-input" value="2026-12-12" />
+                            <input type="date" id="txtStartDate" class="admin-form-input" value="2027-03-28" />
                         </div>
                         <div class="admin-form-group">
                             <label>End Date</label>
-                            <input type="date" id="txtEndDate" class="admin-form-input" value="2026-12-13" />
+                            <input type="date" id="txtEndDate" class="admin-form-input" value="2027-03-29" />
                         </div>
                         <div class="admin-form-group">
                             <label>Venue (English)</label>
@@ -120,7 +120,7 @@
                                     <td>08:30 - 09:15</td>
                                     <td>Opening Keynote: Future of Medical AI in Radiology</td>
                                     <td><span class="badge badge-info">Main Auditorium</span></td>
-                                    <td>Dr. Fahad Almsned</td>
+                                    <td>Dr. Test Speaker</td>
                                     <td>
                                         <button type="button" class="admin-btn admin-btn-outline btn-sm mr-1" onclick="editSession(1)">Edit</button>
                                         <button type="button" class="admin-btn admin-btn-danger btn-sm" onclick="deleteSession(1)">Remove</button>
@@ -174,8 +174,8 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><strong>Dr. Fahad Almsned</strong></td>
-                                    <td>Director of Research, King Fahad Specialist Hospital</td>
+                                    <td><strong>Dr. Test Speaker</strong></td>
+                                    <td>Job title, organisation</td>
                                     <td>AI Diagnostics &amp; Radiology</td>
                                     <td>
                                         <button type="button" class="admin-btn admin-btn-outline btn-sm mr-1" onclick="editSpeaker(1)">Edit</button>

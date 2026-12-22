@@ -1,171 +1,71 @@
 /**
- * SAIRH - Summit Hero Carousel & Countdown System
- * Handles the 3-slide unified hero carousel with autoplay,
- * interaction-aware pausing, and live countdown to 12 December 2026 09:00 AM AST.
+ * SAIRH - live countdown in the home hero to 28 March 2027 09:00 AM AST.
+ * (The 3-slide carousel that used to live here was replaced by the glass hero: Content/js/hero-glass.js.)
  */
-(function ($) {
+(function () {
     'use strict';
 
-    // Target Date: 12 December 2026 09:00:00 AST (UTC+3 => 06:00:00 UTC)
-    var SUMMIT_TARGET_UTC = Date.UTC(2026, 11, 12, 6, 0, 0);
-    var AUTOPLAY_INTERVAL = 6000; // 6 seconds per slide
-    var autoplayTimer = null;
-    var isInteracting = false;
+    // Target Date: 28 March 2027 09:00:00 AST (UTC+3 => 06:00:00 UTC)
+    var SUMMIT_TARGET_UTC = Date.UTC(2027, 2, 28, 6, 0, 0);
+    var SUMMIT_DAY2_UTC = Date.UTC(2027, 2, 28, 21, 0, 0);   // 29 March 00:00 AST
+    var SUMMIT_END_UTC = Date.UTC(2027, 2, 29, 21, 0, 0);    // 30 March 00:00 AST: the summit is over
 
-    function padZero(num, length) {
-        length = length || 2;
-        var s = String(num);
-        while (s.length < length) {
-            s = '0' + s;
+    function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+    function init() {
+        var d = document.querySelector('.hero-countdown-days');
+        var h = document.querySelector('.hero-countdown-hours');
+        var m = document.querySelector('.hero-countdown-minutes');
+        var s = document.querySelector('.hero-countdown-seconds');
+        if (!d || !h || !m || !s) { return; }
+
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function put(el, v) {
+            if (el.textContent === v) { return; }
+            el.textContent = v;
+            if (!reduce && el.classList.contains('gl-n')) {
+                el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+            }
         }
-        return s;
+
+        var tiles = document.querySelector('.gl-tiles'), note = document.querySelector('.gl-liveNote'), cap = document.querySelector('.gl-clockCap');
+        var AR = document.documentElement.getAttribute('dir') === 'rtl' || /^ar/i.test(document.documentElement.lang || '');
+        /* ?at=2027-03-28T10:15 previews any moment (Riyadh time), the same as the live hub */
+        var atP = new URLSearchParams(location.search).get('at'), atMs = atP ? Date.parse(atP + '+03:00') : NaN;
+        function now() { return isNaN(atMs) ? Date.now() : atMs; }
+        var STR = {
+            live1: AR ? ['القمة جارية الآن', 'اليوم الأول · 28 مارس', 'شاهد ما يُعرض الآن', 'Ceremony'] : ['The summit is live', 'Day 1 · 28 March', "See what's on now", 'Ceremony'],
+            live2: AR ? ['القمة جارية الآن', 'اليوم الثاني · 29 مارس', 'شاهد ما يُعرض الآن', 'Ceremony'] : ['The summit is live', 'Day 2 · 29 March', "See what's on now", 'Ceremony'],
+            after: AR ? ['شكرًا لمشاركتكم في SAIRH 2027', 'تصفّحوا البرنامج والمتحدثين.', 'تعرّف على المتحدثين', 'Speakers'] : ['Thank you for joining SAIRH 2027', 'Look back at the program and the speakers.', 'Meet the speakers', 'Speakers']
+        };
+        var shownState = '';
+        function show(state) {
+            if (!note || shownState === state) { return; }
+            shownState = state;
+            var t = STR[state]; if (!t) { return; }
+            note.textContent = '';
+            var h = document.createElement('span'); h.className = 'gl-stateT'; h.textContent = t[0];
+            var sub = document.createElement('span'); sub.className = 'gl-stateS'; sub.textContent = t[1];
+            var go = document.createElement('a'); go.className = 'gl-stateGo'; go.href = t[3]; go.textContent = t[2];
+            if (state !== 'after') { var dot = document.createElement('i'); dot.className = 'gl-stateDot'; dot.setAttribute('aria-hidden', 'true'); h.insertBefore(dot, h.firstChild); }
+            note.appendChild(h); note.appendChild(sub); note.appendChild(go);
+        }
+        function tick() {
+            var t = now(), left = Math.max(0, SUMMIT_TARGET_UTC - t);
+            var live = left === 0, over = t >= SUMMIT_END_UTC;
+            if (note && tiles) {
+                note.hidden = !live; tiles.hidden = live; if (cap) { cap.hidden = live; }
+                if (live) { show(over ? 'after' : (t < SUMMIT_DAY2_UTC ? 'live1' : 'live2')); }
+            }
+            put(d, pad(Math.floor(left / 86400000)));
+            put(h, pad(Math.floor(left % 86400000 / 3600000)));
+            put(m, pad(Math.floor(left % 3600000 / 60000)));
+            put(s, pad(Math.floor(left % 60000 / 1000)));
+        }
+
+        tick();
+        setInterval(tick, 1000);
     }
 
-    function initCountdown() {
-        var $days = $('.hero-countdown-days');
-        var $hours = $('.hero-countdown-hours');
-        var $minutes = $('.hero-countdown-minutes');
-        var $seconds = $('.hero-countdown-seconds');
-
-        if (!$days.length) {
-            return;
-        }
-
-        function updateTimer() {
-            var now = new Date().getTime();
-            var distance = SUMMIT_TARGET_UTC - now;
-
-            if (distance <= 0) {
-                $days.text('00');
-                $hours.text('00');
-                $minutes.text('00');
-                $seconds.text('00');
-                return;
-            }
-
-            var days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            $days.text(padZero(days, 2));
-            $hours.text(padZero(hours, 2));
-            $minutes.text(padZero(minutes, 2));
-            $seconds.text(padZero(seconds, 2));
-        }
-
-        updateTimer();
-        setInterval(updateTimer, 1000);
-    }
-
-    function initHeroCarousel() {
-        var $carousel = $('#heroSummitCarousel');
-        var $section = $('.landing-hero-section');
-        if (!$carousel.length) {
-            return;
-        }
-
-        // Initialize Bootstrap Carousel without native timer to give full control to our robust controller
-        $carousel.carousel({
-            interval: false,
-            wrap: true,
-            touch: true
-        });
-
-        function startAutoplay() {
-            stopAutoplay();
-            if (!isInteracting) {
-                autoplayTimer = setInterval(function () {
-                    if (!isInteracting) {
-                        var isRtl = $('html').attr('dir') === 'rtl';
-                        $carousel.carousel(isRtl ? 'prev' : 'next');
-                    }
-                }, AUTOPLAY_INTERVAL);
-            }
-        }
-
-        function stopAutoplay() {
-            if (autoplayTimer) {
-                clearInterval(autoplayTimer);
-                autoplayTimer = null;
-            }
-        }
-
-        // Launch autoplay on page load
-        startAutoplay();
-
-        // Pause when interacting with hero section (mouse hover or keyboard focus)
-        $section.on('mouseenter focusin', function () {
-            isInteracting = true;
-            stopAutoplay();
-        });
-
-        // Resume when user interaction ends
-        $section.on('mouseleave focusout', function () {
-            isInteracting = false;
-            startAutoplay();
-        });
-
-        // Touch handling on mobile/tablet devices
-        var touchTimeout = null;
-        $section.on('touchstart', function () {
-            isInteracting = true;
-            stopAutoplay();
-            if (touchTimeout) {
-                clearTimeout(touchTimeout);
-            }
-        });
-
-        $section.on('touchend', function () {
-            // Give the user 4 seconds of reading time after touch before resuming
-            touchTimeout = setTimeout(function () {
-                isInteracting = false;
-                startAutoplay();
-            }, 4000);
-        });
-
-        // Synchronize bottom liquid-glass indicators on slide change
-        $carousel.on('slide.bs.carousel', function (e) {
-            var toIndex = e.to;
-            $('.hero-indicator-dot').removeClass('active');
-            $('.hero-indicator-dot[data-slide-to="' + toIndex + '"]').addClass('active');
-        });
-
-        // Bottom indicator click navigation
-        $('.hero-indicator-dot').on('click', function (e) {
-            e.preventDefault();
-            var slideIndex = parseInt($(this).attr('data-slide-to'), 10);
-            if (!isNaN(slideIndex)) {
-                $carousel.carousel(slideIndex);
-                if (!isInteracting) {
-                    startAutoplay();
-                }
-            }
-        });
-
-        // Extreme Left & Right Arrow Navigation
-        $('.hero-arrow-left').on('click', function (e) {
-            e.preventDefault();
-            var isRtl = $('html').attr('dir') === 'rtl';
-            $carousel.carousel(isRtl ? 'next' : 'prev');
-            if (!isInteracting) {
-                startAutoplay();
-            }
-        });
-
-        $('.hero-arrow-right').on('click', function (e) {
-            e.preventDefault();
-            var isRtl = $('html').attr('dir') === 'rtl';
-            $carousel.carousel(isRtl ? 'prev' : 'next');
-            if (!isInteracting) {
-                startAutoplay();
-            }
-        });
-    }
-
-    $(document).ready(function () {
-        initCountdown();
-        initHeroCarousel();
-    });
-
-})(jQuery);
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();

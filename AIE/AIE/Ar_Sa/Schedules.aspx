@@ -1,4 +1,4 @@
-<%@ Page Title="المعرض ومشاركة الشركاء - SAIRH 2026" Language="C#" MasterPageFile="~/Ar_Sa/PublicAr.Master" AutoEventWireup="true" CodeBehind="Schedules.aspx.cs" Inherits="AIE.Ar_Sa.Schedules" %>
+<%@ Page Title="المعرض ومشاركة الشركاء - SAIRH 2027" Language="C#" MasterPageFile="~/Ar_Sa/PublicAr.Master" AutoEventWireup="true" CodeBehind="Schedules.aspx.cs" Inherits="AIE.Ar_Sa.Schedules" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style>
@@ -8,34 +8,8 @@
             --research-stroke: rgba(56, 189, 248, 0.65);
             --sponsor-color: rgba(16, 185, 129, 0.22);
             --sponsor-stroke: rgba(52, 211, 153, 0.65);
-            --recommended-color: #0284c7;
-            --recommended-stroke: #38bdf8;
-            --visited-color: #10b981;
-            --visited-stroke: #34d399;
-            --busy-color: #f59e0b;
-            --busy-stroke: #fbbf24;
         }
 
-        .expo-roadmap-banner {
-            background: linear-gradient(135deg, rgba(2, 132, 199, 0.25), rgba(15, 23, 42, 0.85));
-            border: 1px solid rgba(56, 189, 248, 0.4);
-            border-radius: 18px;
-            padding: 20px 24px;
-            margin-bottom: 24px;
-            backdrop-filter: blur(14px);
-            text-align: right;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-        }
-
-        .roadmap-cta-banner {
-            background: rgba(15, 23, 42, 0.75);
-            border: 1px dashed rgba(56, 189, 248, 0.4);
-            border-radius: 18px;
-            padding: 24px 28px;
-            margin-bottom: 24px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-        }
 
         /* Remove double border from map search input and chat input bar */
         .expo-search-box input,
@@ -86,31 +60,8 @@
             transition: opacity 0.15s ease, transform 0.1s ease !important;
         }
 
-        .recommended-cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 14px;
-            margin-top: 14px;
-        }
 
-        .recommended-stop-card {
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            border-right: 4px solid #38bdf8;
-            border-left: 1px solid rgba(56, 189, 248, 0.25);
-            border-radius: 14px;
-            padding: 16px 18px;
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-            text-align: right;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-        }
 
-        .recommended-stop-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(56, 189, 248, 0.6);
-            box-shadow: 0 12px 30px -8px rgba(2, 132, 199, 0.4);
-            background: rgba(15, 23, 42, 0.95);
-        }
 
         /* Detail Modal */
         .booth-modal-backdrop {
@@ -134,40 +85,20 @@
 
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
     <!-- Header -->
-    <section class="py-5 simpler-main-bg" aria-label="Exhibition Header">
-        <div class="container text-center pt-4 pb-2">
-            <span class="badge badge-info rounded-pill px-3 py-2 text-uppercase mb-3 font-weight-bold" style="letter-spacing: 1px;">
-                المعرض وخريطة الأجنحة التفاعلية
-            </span>
-            <h1 class="text-white font-weight-bold display-4 mb-3">
-                المعرض ومشاركة الشركاء والرعاة
-            </h1>
-            <div style="width: 80px; height: 3px; background: linear-gradient(90deg, #38bdf8, #2563eb); margin: 0 auto; border-radius: 2px;"></div>
-            
-            <p class="text-secondary mx-auto mt-4" style="max-width: 800px; font-size: 1.15rem; line-height: 1.8;">
-                منصة عالمية رائدة تجمع نخبة مزودي تقنيات الذكاء الاصطناعي والتصوير الطبي، والشركات الناشئة المبتكرة، والمؤسسات البحثية والجهات الصحية الوطنية لعرض أحدث الابتكارات وبناء الشراكات الاستراتيجية.
-            </p>
+    <section class="py-5 simpler-main-bg pt-top" aria-label="Exhibition Header">
+        <div class="container pt-wrap">
+            <div class="pt-text">
+                <span class="pt-label"><i class="bi bi-map" aria-hidden="true"></i> المعرض وخريطة الأجنحة التفاعلية</span>
+                <h1 class="text-white">المعرض ومشاركة الشركاء والرعاة</h1>
+                <p class="text-secondary">منصة عالمية رائدة تجمع نخبة مزودي تقنيات الذكاء الاصطناعي والتصوير الطبي، والشركات الناشئة المبتكرة، والمؤسسات البحثية والجهات الصحية الوطنية لعرض أحدث الابتكارات وبناء الشراكات الاستراتيجية.</p>
+            </div>
+            <div class="pt-art pt-floor" aria-hidden="true"><svg viewBox="0 0 360 200" direction="ltr"><rect class="hall" x="2" y="2" width="356" height="196" rx="16"/><path class="walk" d="M14 75H346M14 137H346M180 75V198"/><rect class="booth g" style="--i:0" x="14" y="14" width="96" height="52" rx="8"/><rect class="booth b" style="--i:1" x="122" y="14" width="62" height="52" rx="8"/><rect class="booth b" style="--i:2" x="196" y="14" width="62" height="52" rx="8"/><rect class="booth g" style="--i:3" x="270" y="14" width="76" height="52" rx="8"/><rect class="booth c" style="--i:4" x="14" y="84" width="62" height="44" rx="8"/><rect class="booth c" style="--i:5" x="88" y="84" width="62" height="44" rx="8"/><rect class="booth p" style="--i:6" x="210" y="84" width="62" height="44" rx="8"/><rect class="booth p" style="--i:7" x="284" y="84" width="62" height="44" rx="8"/><rect class="booth s" style="--i:8" x="14" y="146" width="130" height="40" rx="8"/><rect class="booth b" style="--i:9" x="216" y="146" width="62" height="40" rx="8"/><rect class="booth g" style="--i:10" x="290" y="146" width="56" height="40" rx="8"/><circle class="here" cx="180" cy="107" r="9"/></svg></div>
         </div>
     </section>
 
     <!-- Main Exhibition Showcase & SiteMap -->
     <section class="py-5" aria-label="Exhibition Hall">
         <div class="container">
-            <!-- Build / Retake Roadmap Action (Prominently Placed Above Meta Banner) -->
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
-                <div class="d-flex align-items-center gap-2">
-                    <span class="badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.8rem; padding: 6px 14px; border-radius: 9999px;">
-                        <i class="bi bi-compass ml-1"></i> مسار المعرض المخصص
-                    </span>
-                    <span class="text-secondary small">جولة مخصصة لمعروضات الذكاء الاصطناعي بناءً على اهتماماتك</span>
-                </div>
-                <div>
-                    <a href="Survey" class="cyan-glow-btn d-inline-flex align-items-center px-4 py-2 text-white font-weight-bold text-decoration-none">
-                        <i class="bi bi-compass ml-2"></i> بناء / إعادة الاستبيان
-                    </a>
-                </div>
-            </div>
-
             <!-- Expo Meta Banner (3 Balanced Columns) -->
             <div class="expo-meta-banner mb-4">
                 <div class="expo-meta-item">
@@ -181,7 +112,7 @@
                     <div class="expo-meta-icon"><i class="bi bi-calendar3"></i></div>
                     <div>
                         <div class="text-white font-weight-bold">تواريخ القمة</div>
-                        <div class="text-secondary small">12 – 13 ديسمبر 2026 • 09:00 - 18:00</div>
+                        <div class="text-secondary small">28 – 29 مارس 2027 • 09:00 - 18:00</div>
                     </div>
                 </div>
                 <div class="expo-meta-item">
@@ -193,31 +124,6 @@
                 </div>
             </div>
 
-            <!-- Personalized Roadmap Section -->
-            <div class="expo-roadmap-banner" id="pnlRoadmap" runat="server" visible="false">
-                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-1">
-                    <div>
-                        <span class="badge badge-info px-3 py-1 rounded-pill mb-2"><i class="bi bi-stars ml-1"></i> مسارك الموصى به</span>
-                        <h3 class="text-white font-weight-bold mb-1">المحطات المقترحة لزيارتك</h3>
-                        <p class="text-light small mb-0" style="opacity: 0.9;">
-                            بناءً على إجاباتك في الاستبيان، تم تمييز المواقع أدناه باللون <strong>الأزرق الملكي (Royal Blue)</strong> على خريطة المعرض.
-                        </p>
-                    </div>
-                    <div>
-                        <span class="badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); padding: 6px 14px; border-radius: 9999px; font-size: 0.78rem;">
-                            <i class="bi bi-bookmark-star ml-1"></i> مسار منسق
-                        </span>
-                    </div>
-                </div>
-
-                <div class="recommended-cards-grid" id="recCardsContainer" runat="server">
-                    <!-- Recommended cards dynamically populated -->
-                </div>
-            </div>
-
-            <!-- Survey CTA Placeholder (Hidden to avoid duplication with top Build / Retake Roadmap action) -->
-            <div id="pnlSurveyCTA" runat="server" style="display:none;"></div>
-
             <!-- Map Header -->
             <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-3">
                 <div>
@@ -225,7 +131,7 @@
                         <i class="bi bi-map text-info ml-2"></i> خريطة المعرض التفاعلية
                     </h2>
                     <p class="text-secondary small mb-0">
-                        استكشف منصات الأبحاث، وأجنحة الرعاة، وفترات التوفر، ونقاط تفاعل NFC الذكية.
+                        استكشف منصات الأبحاث وأجنحة الرعاة. لجمع الأختام من الأجنحة، استخدم تطبيق SAIRH.
                     </p>
                 </div>
             </div>
@@ -246,47 +152,20 @@
                         <button type="button" class="expo-filter-pill active" id="fltAll" onclick="setMapFilter('all')">
                             <i class="bi bi-grid-fill ml-1"></i> الكل (<span id="cntAll">45</span>)
                         </button>
-                        <button type="button" class="expo-filter-pill" id="fltRoadmap" onclick="setMapFilter('recommended')">
-                            <span class="legend-swatch ml-1" style="background: var(--recommended-color); width: 8px; height: 8px; border-radius: 50%; display: inline-block;"></span> مساري المخصص (<span id="cntRecommended">0</span>)
-                        </button>
                         <button type="button" class="expo-filter-pill" id="fltSponsors" onclick="setMapFilter('sponsor')">
                             <span class="legend-swatch ml-1" style="background: var(--sponsor-color); border: 1px solid var(--sponsor-stroke); width: 8px; height: 8px; border-radius: 50%; display: inline-block;"></span> الرعاة (15)
                         </button>
                         <button type="button" class="expo-filter-pill" id="fltResearch" onclick="setMapFilter('research')">
                             <span class="legend-swatch ml-1" style="background: var(--research-color); border: 1px solid var(--research-stroke); width: 8px; height: 8px; border-radius: 50%; display: inline-block;"></span> الأبحاث (30)
                         </button>
-                        <button type="button" class="expo-filter-pill" id="fltVisited" onclick="setMapFilter('visited')">
-                            <span class="legend-swatch ml-1" style="background: var(--visited-color); width: 8px; height: 8px; border-radius: 50%; display: inline-block;"></span> تمت الزيارة (<span id="cntVisited">0</span>)
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Attendance Progress Bar, Live Cooldown Badge & Zoom -->
-                <div class="d-flex align-items-center justify-content-between mt-3 pt-3 flex-wrap gap-3" style="border-top: 1px solid rgba(255, 255, 255, 0.08);">
-                    <div class="d-flex align-items-center gap-2 flex-wrap">
-                        <span class="badge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); font-size: 0.75rem; padding: 4px 10px; border-radius: 9999px;">
-                            <i class="bi bi-broadcast ml-1"></i> مخطط مباشر
-                        </span>
-                        <span class="badge" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 0.75rem; padding: 4px 10px; border-radius: 9999px;">
-                            <span class="booth-status-dot ml-1" style="background: var(--busy-color); width: 7px; height: 7px; margin-left: 4px;"></span> مشغول: فترة انتظار 5 د
-                        </span>
-                        <span class="text-secondary small" id="searchMatchNotice" style="display:none;"></span>
-                    </div>
-                    <div class="d-flex align-items-center gap-3">
-                        <span class="text-light small font-weight-semibold">
-                            تمت الزيارة: <span id="progressText" class="text-info font-weight-bold">0 / 45</span> (<span id="progressPct">0%</span>)
-                        </span>
-                        <div class="expo-progress-track">
-                            <div class="expo-progress-fill" id="progressFill" style="width: 0%;"></div>
-                        </div>
-                        <!-- Zoom Controls -->
                         <div class="expo-zoom-group">
                             <button type="button" class="expo-zoom-btn" onclick="zoomMap(1.15)" title="تكبير"><i class="bi bi-zoom-in"></i></button>
                             <button type="button" class="expo-zoom-btn" onclick="zoomMap(0.85)" title="تصغير"><i class="bi bi-zoom-out"></i></button>
                             <button type="button" class="expo-zoom-btn" onclick="resetMapZoom()" title="إعادة ضبط العرض"><i class="bi bi-arrows-angle-contract"></i></button>
-                        </div>
+                            </div>
                     </div>
                 </div>
+                <div><span class="text-secondary small" id="searchMatchNotice" style="display:none;"></span></div>
             </div>
 
             <!-- SVG Floor Plan Canvas Card -->
@@ -298,9 +177,6 @@
                     </div>
                     <div class="tooltip-name" id="tooltipName">عنوان المشروع</div>
                     <div class="tooltip-org" id="tooltipOrg">الجهة العارضة</div>
-                    <div class="tooltip-status" id="tooltipStatus">
-                        <span class="booth-status-dot" id="tooltipDot"></span> <span id="tooltipStatusText">متاح للزيارة</span>
-                    </div>
                 </div>
 
                 <svg id="exhibition-map" class="floor-plan-svg" viewBox="0 0 1060 520">
@@ -461,21 +337,7 @@
                 <div class="text-light small mb-0 d-flex flex-wrap" id="modalCategories" style="line-height: 1.5; gap: 4px;"></div>
             </div>
 
-            <div class="booth-status-row">
-                <span>حالة التوفر:</span>
-                <div class="d-flex align-items-center">
-                    <span class="booth-status-dot" id="modalStatusDot"></span>
-                    <span id="modalStatusText" class="text-white">متاح للزيارة</span>
-                </div>
-            </div>
-
-            <div id="modalVisitedNote" class="text-success small font-weight-bold mb-3" style="display:none; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); padding: 8px 12px; border-radius: 8px;">
-                <i class="bi bi-check-circle-fill ml-1"></i> لقد قمت بزيارة ومسح هذا الجناح مسبقاً!
-            </div>
-
-            <button type="button" class="cyan-glow-btn w-100 py-3 text-white font-weight-bold border-0" id="btnScan" onclick="simulateNFCScan()">
-                <i class="bi bi-broadcast ml-1"></i> محاكاة مسح بطاقة NFC
-            </button>
+            <div class="text-secondary small"><i class="bi bi-phone ml-1 text-info"></i> اجمع ختم هذا الجناح عبر تطبيق SAIRH.</div>
         </div>
     </div>
 
@@ -529,97 +391,12 @@
 
                 markup += `
                   <g id="group-${code}" onclick="handleBoothClick(event, '${code}')" onmouseenter="showBoothTooltip(event, '${code}')" onmousemove="moveBoothTooltip(event)" onmouseleave="hideBoothTooltip()">
-                    <rect id="rect-${code}" class="booth-rect" x="${pos.x}" y="${pos.y}" width="${w}" height="${h}" rx="6" />
+                    <rect id="rect-${code}" class="booth-rect" x="${pos.x}" y="${pos.y}" width="${w}" height="${h}" rx="6" fill="${isSponsor ? 'var(--sponsor-color)' : 'var(--research-color)'}" stroke="${isSponsor ? 'var(--sponsor-stroke)' : 'var(--research-stroke)'}" stroke-width="1.5" />
                     <text id="text-${code}" class="booth-label" x="${pos.x + w / 2}" y="${pos.y + h / 2}">${code}</text>
-                    <circle id="check-bg-${code}" cx="${pos.x + w - 4}" cy="${pos.y + 4}" r="6" fill="#10b981" stroke="#064e3b" stroke-width="1" style="display:none;" />
-                    <text id="check-icon-${code}" class="check-badge" x="${pos.x + w - 4}" y="${pos.y + 5}" style="display:none;">✓</text>
                   </g>
                 `;
             }
             container.innerHTML = markup;
-        }
-
-        async function loadFloorPlanState() {
-            try {
-                const res = await fetch("/api/map/status?lang=ar");
-                if (!res.ok) return;
-                const booths = await res.json();
-                localBoothsCache = booths;
-
-                let recommendedCount = 0;
-                let visitedCount = 0;
-                const totalCount = booths.length || 45;
-
-                booths.forEach(b => {
-                    const rect = document.getElementById(`rect-${b.boothCode}`);
-                    const text = document.getElementById(`text-${b.boothCode}`);
-                    const checkBg = document.getElementById(`check-bg-${b.boothCode}`);
-                    const checkIcon = document.getElementById(`check-icon-${b.boothCode}`);
-
-                    if (b.isRecommended) recommendedCount++;
-                    if (b.isVisitedByCurrentUser) visitedCount++;
-
-                    if (!rect) return;
-
-                    const isSponsor = b.boothCode.startsWith("S");
-
-                    // Visual Priority:
-                    // 1. Visited (Emerald green with check mark)
-                    // 2. Busy (Orange/Amber)
-                    // 3. Recommended (Royal Blue Glow)
-                    // 4. Default Category Tint (Research: Cyan-Blue, Sponsor: Emerald-Mint)
-                    if (b.isVisitedByCurrentUser) {
-                        rect.setAttribute("fill", "var(--visited-color)");
-                        rect.setAttribute("stroke", "var(--visited-stroke)");
-                        rect.setAttribute("stroke-width", "2");
-                        text.classList.add("light-text");
-                        if (checkBg) checkBg.style.display = "block";
-                        if (checkIcon) checkIcon.style.display = "block";
-                    } else if (b.status === 1) { // 1 = Busy
-                        rect.setAttribute("fill", "var(--busy-color)");
-                        rect.setAttribute("stroke", "var(--busy-stroke)");
-                        rect.setAttribute("stroke-width", "2");
-                        text.classList.add("light-text");
-                        if (checkBg) checkBg.style.display = "none";
-                        if (checkIcon) checkIcon.style.display = "none";
-                    } else if (b.isRecommended) {
-                        rect.setAttribute("fill", "var(--recommended-color)");
-                        rect.setAttribute("stroke", "var(--recommended-stroke)");
-                        rect.setAttribute("stroke-width", "2.5");
-                        text.classList.add("light-text");
-                        if (checkBg) checkBg.style.display = "none";
-                        if (checkIcon) checkIcon.style.display = "none";
-                    } else {
-                        rect.setAttribute("fill", isSponsor ? "var(--sponsor-color)" : "var(--research-color)");
-                        rect.setAttribute("stroke", isSponsor ? "var(--sponsor-stroke)" : "var(--research-stroke)");
-                        rect.setAttribute("stroke-width", "1.5");
-                        text.classList.remove("light-text");
-                        if (checkBg) checkBg.style.display = "none";
-                        if (checkIcon) checkIcon.style.display = "none";
-                    }
-                });
-
-                // Update Counters & Progress Bar
-                const cntAllEl = document.getElementById("cntAll");
-                const cntRecEl = document.getElementById("cntRecommended");
-                const cntVisEl = document.getElementById("cntVisited");
-                const progressTextEl = document.getElementById("progressText");
-                const progressPctEl = document.getElementById("progressPct");
-                const progressFillEl = document.getElementById("progressFill");
-
-                if (cntAllEl) cntAllEl.innerText = totalCount;
-                if (cntRecEl) cntRecEl.innerText = recommendedCount;
-                if (cntVisEl) cntVisEl.innerText = visitedCount;
-
-                const pct = Math.round((visitedCount / totalCount) * 100);
-                if (progressTextEl) progressTextEl.innerText = `${visitedCount} / ${totalCount}`;
-                if (progressPctEl) progressPctEl.innerText = `${pct}%`;
-                if (progressFillEl) progressFillEl.style.width = `${pct}%`;
-
-                applyFilterAndSearch();
-            } catch (err) {
-                console.error("Failed to refresh floor plan:", err);
-            }
         }
 
         function setMapFilter(filterType) {
@@ -629,10 +406,8 @@
             
             const targetMap = {
                 'all': 'fltAll',
-                'recommended': 'fltRoadmap',
                 'sponsor': 'fltSponsors',
-                'research': 'fltResearch',
-                'visited': 'fltVisited'
+                'research': 'fltResearch'
             };
             const btn = document.getElementById(targetMap[filterType]);
             if (btn) btn.classList.add("active");
@@ -666,14 +441,10 @@
                 if (!rect) continue;
 
                 let matchesFilter = true;
-                if (currentFilter === 'recommended') {
-                    matchesFilter = b ? b.isRecommended : false;
-                } else if (currentFilter === 'sponsor') {
+                if (currentFilter === 'sponsor') {
                     matchesFilter = code.startsWith('S');
                 } else if (currentFilter === 'research') {
                     matchesFilter = code.startsWith('R');
-                } else if (currentFilter === 'visited') {
-                    matchesFilter = b ? b.isVisitedByCurrentUser : false;
                 }
 
                 let matchesSearch = true;
@@ -722,19 +493,6 @@
             document.getElementById("tooltipHall").innerText = isSponsor ? "قاعة الرعاة" : "قاعة الأبحاث";
             document.getElementById("tooltipName").innerText = b ? b.name : (isSponsor ? `جناح الراعي ${boothCode}` : `شاشة عرض بحثية ${boothCode}`);
             document.getElementById("tooltipOrg").innerText = b && b.organization ? b.organization : (isSponsor ? "شريك المعرض" : "مشروع بحثي");
-
-            const dot = document.getElementById("tooltipDot");
-            const stText = document.getElementById("tooltipStatusText");
-            if (b && b.isVisitedByCurrentUser) {
-                dot.style.background = "#10b981";
-                stText.innerText = "تمت الزيارة";
-            } else if (b && b.status === 1) {
-                dot.style.background = "#f59e0b";
-                stText.innerText = "مشغول";
-            } else {
-                dot.style.background = "#38bdf8";
-                stText.innerText = "متاح للزيارة";
-            }
 
             tooltip.style.display = "block";
             moveBoothTooltip(e);
@@ -806,9 +564,6 @@
             const badgeEl = document.getElementById("modalBadge");
             const orgEl = document.getElementById("modalOrg");
             const catEl = document.getElementById("modalCategories");
-            const dotEl = document.getElementById("modalStatusDot");
-            const statusEl = document.getElementById("modalStatusText");
-            const visitedNoteEl = document.getElementById("modalVisitedNote");
 
             const isSponsor = boothCode.startsWith("S");
             titleEl.innerText = b ? b.name : (isSponsor ? `جناح الراعي ${boothCode}` : `شاشة عرض أبحاث ${boothCode}`);
@@ -832,20 +587,6 @@
                 badgeEl.style.color = "#38bdf8";
             }
 
-            if (b && b.status === 1) {
-                dotEl.style.background = "var(--busy-color)";
-                statusEl.innerText = `مشغول (متبقي ~${Math.ceil(b.remainingBusySeconds / 60)} دقيقة فترة انتظار)`;
-            } else {
-                dotEl.style.background = "var(--visited-color)";
-                statusEl.innerText = "متاح للزيارة";
-            }
-
-            if (b && b.isVisitedByCurrentUser) {
-                visitedNoteEl.style.display = "block";
-            } else {
-                visitedNoteEl.style.display = "none";
-            }
-
             document.getElementById("boothModal").style.display = "flex";
         }
 
@@ -854,31 +595,11 @@
             hideBoothTooltip();
         }
 
-        async function simulateNFCScan() {
-            if (!activeSelectedBooth) return;
-            const btn = document.getElementById("btnScan");
-            if (btn) {
-                btn.innerHTML = `<i class="bi bi-arrow-repeat ml-1" style="animation: spin 1s infinite linear;"></i> جاري تسجيل الحضور عبر بطاقة NFC الذكية...`;
-                btn.disabled = true;
-            }
-            try {
-                await fetch(`/api/map/scan?boothCode=${encodeURIComponent(activeSelectedBooth)}`, { method: "POST" });
-            } catch (e) {
-                console.warn(e);
-            }
-            if (btn) {
-                btn.innerHTML = `<i class="bi bi-broadcast ml-1"></i> محاكاة مسح بطاقة NFC`;
-                btn.disabled = false;
-            }
-            closeModal();
-            await loadFloorPlanState();
-        }
-
         // Initialize and setup live polling loop
         document.addEventListener("DOMContentLoaded", function () {
             initSVGFloorPlan();
-            loadFloorPlanState();
-            setInterval(loadFloorPlanState, 3500);
         });
     </script>
+    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20270207") %>" defer></script>
+    <script src="<%= ResolveUrl("~/Content/js/map-gestures.js?v=20270207") %>" defer></script>
 </asp:Content>

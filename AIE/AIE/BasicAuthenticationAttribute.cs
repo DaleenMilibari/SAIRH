@@ -20,15 +20,22 @@ namespace AIEService
             }
             else
             {
-                string authenticationToken = actionContext.Request.Headers
-                                            .Authorization.Parameter;
-                string decodedAuthenticationToken = Encoding.UTF8.GetString(
-                    Convert.FromBase64String(authenticationToken));
-                string[] usernamePasswordArray = decodedAuthenticationToken.Split(':');
-                string username = usernamePasswordArray[0];
-                string password = usernamePasswordArray[1];
-
-
+                string username, password;
+                try
+                {
+                    string authenticationToken = actionContext.Request.Headers.Authorization.Parameter;
+                    string decodedAuthenticationToken = Encoding.UTF8.GetString(
+                        Convert.FromBase64String(authenticationToken));
+                    int colon = decodedAuthenticationToken.IndexOf(':');
+                    if (colon < 0) throw new FormatException();
+                    username = decodedAuthenticationToken.Substring(0, colon);
+                    password = decodedAuthenticationToken.Substring(colon + 1);
+                }
+                catch (Exception)
+                {
+                    actionContext.Response = actionContext.Request.CreateResponse(HttpStatusCode.Unauthorized);
+                    return;
+                }
                 if (LoginSecurity.Login(username, password))
                 {
                     Thread.CurrentPrincipal = new GenericPrincipal(

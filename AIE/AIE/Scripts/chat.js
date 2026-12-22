@@ -1,5 +1,5 @@
 /**
- * SAIRH 2026 Summit - AI Assistant Interactive Chat Widget
+ * SAIRH 2027 Summit - AI Assistant Interactive Chat Widget
  * Handles bilingual FAQ navigation, Gemini free-form AI chat, and FAB transitions.
  */
 
@@ -9,13 +9,13 @@
     const UI_TEXT = {
         en: {
             title: 'SAIRH AI Assistant',
-            status: 'Online • 2026 Summit Guide',
+            status: 'Online • 2027 Summit Guide',
             placeholder: 'Ask about sessions, venue, registration...',
             send: 'Send',
             toggle: 'العربية',
             fabText: 'Ask AI Assistant',
-            banner: 'Official AI Summit Guide for SAIRH 2026',
-            welcome: 'Welcome to SAIRH 2026! I am your AI summit assistant. Choose a topic below or type any question.',
+            banner: 'Official AI Summit Guide for SAIRH 2027',
+            welcome: 'Welcome to SAIRH 2027! I am your AI summit assistant. Choose a topic below or type any question.',
             categoriesTitle: 'Suggested Topics',
             pickQuestion: 'Please select a question:',
             back: '← Back to categories',
@@ -27,13 +27,13 @@
         },
         ar: {
             title: 'مساعد SAIRH الذكي',
-            status: 'متصل • دليل القمة 2026',
+            status: 'متصل • دليل القمة 2027',
             placeholder: 'اسأل عن الجلسات، المقر، التسجيل...',
             send: 'إرسال',
             toggle: 'English',
             fabText: 'اسأل المساعد الذكي',
-            banner: 'الدليل الذكي الرسمي لقمة SAIRH 2026',
-            welcome: 'مرحباً بك في قمة SAIRH 2026! أنا مساعدك الذكي للقمة. اختر موضوعاً من الأسفل أو اكتب سؤالك مباشرة.',
+            banner: 'الدليل الذكي الرسمي لقمة SAIRH 2027',
+            welcome: 'مرحباً بك في قمة SAIRH 2027! أنا مساعدك الذكي للقمة. اختر موضوعاً من الأسفل أو اكتب سؤالك مباشرة.',
             categoriesTitle: 'الموضوعات المقترحة',
             pickQuestion: 'الرجاء اختيار أحد الأسئلة:',
             back: 'العودة إلى الفئات →',
@@ -83,7 +83,7 @@
         const sourceLabel = source === 'faq'
             ? UI_TEXT[currentLang].sourceFaq
             : (source === 'gemini' ? UI_TEXT[currentLang].sourceGemini : 'SAIRH AI');
-        badge.innerHTML = '<i class="bi bi-stars"></i> <span>' + sourceLabel + '</span>';
+        badge.innerHTML = '<i class="bi bi-patch-check-fill"></i> <span>' + sourceLabel + '</span>';
         row.appendChild(badge);
 
         const bubble = document.createElement('div');
@@ -124,7 +124,7 @@
 
         const badge = document.createElement('div');
         badge.className = 'sairh-bot-badge';
-        badge.innerHTML = '<i class="bi bi-stars"></i> <span>' + UI_TEXT[currentLang].typing + '</span>';
+        badge.innerHTML = '<i class="bi bi-clock"></i> <span>' + UI_TEXT[currentLang].typing + '</span>';
         row.appendChild(badge);
 
         const bubble = document.createElement('div');
@@ -456,4 +456,21 @@
     } else {
         initChat();
     }
+})();
+
+
+/* WEB-11 round 2: on a phone the chat button steps aside while the page is read (scrolling down) and returns on scroll up or when
+   scrolling stops (chat.css: .is-away, only at 576 px and narrower). */
+(function () {
+    var wrap = document.getElementById('sairh-chat-fab-container'), last = window.pageYOffset, timer = 0;
+    if (!wrap) return;
+    window.addEventListener('scroll', function () {
+        var y = window.pageYOffset, open = document.getElementById('chat-popup-window');
+        if (open && open.classList.contains('active')) { wrap.classList.remove('is-away'); last = y; return; }
+        if (y > last + 8 && y > 200) wrap.classList.add('is-away');
+        else if (y < last - 8) wrap.classList.remove('is-away');
+        last = y;
+        clearTimeout(timer);
+        timer = setTimeout(function () { wrap.classList.remove('is-away'); }, 900);
+    }, { passive: true });
 })();
