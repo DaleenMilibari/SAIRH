@@ -6,7 +6,7 @@
     <title>Saudi AI Summit in Radiology and Health Innovation (SAIRH)</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta name="theme-color" content="#0a1433" />
-    <script src="<%= ResolveUrl("~/Content/js/theme-init.js?v=20261223") %>"></script>
+    <script src="<%= ResolveUrl("~/Content/js/theme-init.js?v=20261224") %>"></script>
     <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/Admin/*"}},{"not":{"selector_matches":"[target=_blank], [href^='#']"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"selector_matches":"#mainmenu a[href]:not([target=_blank])"},"eagerness":"eager"}]}</script>
     <script src="<%= ResolveUrl("~/Content/js/instant-nav.js?v=20261223") %>" defer></script>
     <meta content="Saudi AI Summit in Radiology and Health Innovation" name="description" />
@@ -89,70 +89,11 @@
                     </div>
                 </div>
 
-                <!-- Header Navigation & Dropdown Toggle Script -->
-                <script>
-                    (function () {
-                        // User Account dropdown click toggle & outside click handler
-                        function setupUserDropdownToggle() {
-                            var userDropdown = document.getElementById('userAccountDropdown');
-                            var dropdownTrigger = document.getElementById('userDropdownTrigger');
-                            if (!userDropdown || !dropdownTrigger) return;
-
-                            dropdownTrigger.addEventListener('click', function (e) {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                userDropdown.classList.toggle('open');
-                            });
-
-                            document.addEventListener('click', function (e) {
-                                if (userDropdown.classList.contains('open') && !userDropdown.contains(e.target)) {
-                                    userDropdown.classList.remove('open');
-                                }
-                            });
-                        }
-
-                        // Robust mobile menu toggle & outside click handler
-                        function setupMenuToggle() {
-                            setupUserDropdownToggle();
-                            var menuBtn = document.getElementById('menu-btn');
-                            var header = document.querySelector('header');
-                            if (!menuBtn || !header) return;
-
-                            menuBtn.onclick = function (e) {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                header.classList.toggle('menu-open');
-                            };
-
-                            // Close menu when clicking outside
-                            document.addEventListener('click', function (e) {
-                                if (header.classList.contains('menu-open') && !header.contains(e.target)) {
-                                    header.classList.remove('menu-open');
-                                }
-                            });
-
-                            // Close menu when clicking an active menu link
-                            var navLinks = header.querySelectorAll('ul#mainmenu a:not(.user-dropdown-toggle)');
-                            for (var i = 0; i < navLinks.length; i++) {
-                                navLinks[i].addEventListener('click', function () {
-                                    header.classList.remove('menu-open');
-                                });
-                            }
-                        }
-
-                        if (document.readyState === 'loading') {
-                            document.addEventListener('DOMContentLoaded', setupMenuToggle);
-                        } else {
-                            setupMenuToggle();
-                        }
-                    })();
-                </script>
             </header>
 
             <!-- Main Content Area -->
             <div class="no-bottom no-top" id="content">
                 <div id="top"></div>
-                <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
                 <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
                 </asp:ContentPlaceHolder>
             </div>
@@ -214,23 +155,8 @@
         <script src="<%= ResolveUrl("~/Content/js/jquery.countTo.js?v=20261223") %>"></script>
         <script src="<%= ResolveUrl("~/Content/js/jquery.countdown.js?v=20261223") %>"></script>
         <script src="<%= ResolveUrl("~/Content/js/designesia.js?v=20261223") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/site-shell.js?v=20261223") %>"></script>
 
-        <script>
-            $(function () {
-                if ($('.typed-strings').length && $(".typed").length) {
-                    $.getScript('<%= ResolveUrl("~/Content/js/typed.js?v=20261223") %>', function () {
-                        $(".typed").typed({
-                            stringsElement: $('.typed-strings'),
-                            typeSpeed: 100,
-                            backDelay: 1500,
-                            loop: true,
-                            contentType: 'html',
-                            loopCount: false
-                        });
-                    });
-                }
-            });
-        </script>
 
         <!-- Live Dashboard & Scroll Reveal Scripts -->
         <script src="<%= ResolveUrl("~/Scripts/dashboard.js?v=20261223") %>"></script>
@@ -239,7 +165,7 @@
 
         <!-- SAIRH AI Chatbot Interactive Floating Action Button & Window -->
         <div id="sairh-chat-fab-container" class="sairh-chat-fab-wrap">
-            <button type="button" id="chat-toggle-btn" class="sairh-chat-fab" aria-label="Open SAIRH AI Chatbot" onclick="toggleChatWindow()">
+            <button type="button" id="chat-toggle-btn" class="sairh-chat-fab" aria-label="Open SAIRH AI Chatbot" data-act="toggleChatWindow">
                 <span class="sairh-chat-fab-icon-wrap">
                     <i class="bi bi-chat-dots-fill sairh-icon-chat"></i>
                     <i class="bi bi-x-lg sairh-icon-close"></i>
@@ -260,11 +186,11 @@
                     </div>
                 </div>
                 <div class="sairh-chat-header-actions">
-                    <button type="button" id="lang-toggle" class="sairh-chat-lang-btn" onclick="toggleLanguage()" aria-label="Switch Language">
+                    <button type="button" id="lang-toggle" class="sairh-chat-lang-btn" data-act="toggleLanguage" aria-label="Switch Language">
                         <i class="bi bi-globe"></i>
                         <span id="lang-toggle-text">العربية</span>
                     </button>
-                    <button type="button" class="sairh-chat-close-btn" onclick="toggleChatWindow()" aria-label="Close Chat">
+                    <button type="button" class="sairh-chat-close-btn" data-act="toggleChatWindow" aria-label="Close Chat">
                         <i class="bi bi-x-lg"></i>
                     </button>
                 </div>
@@ -276,7 +202,7 @@
             <div class="sairh-chat-footer">
                 <div class="sairh-chat-input-bar">
                     <input type="text" id="user-input" class="sairh-chat-input" maxlength="500" placeholder="Ask about sessions, venue, registration..." autocomplete="off" />
-                    <button type="button" id="send-btn" class="sairh-chat-send-btn" onclick="submitUserQuery()" aria-label="Send Message">
+                    <button type="button" id="send-btn" class="sairh-chat-send-btn" data-act="submitUserQuery" aria-label="Send Message">
                         <i class="bi bi-send-fill"></i>
                     </button>
                 </div>

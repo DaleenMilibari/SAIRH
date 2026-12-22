@@ -442,7 +442,7 @@
         sessArr.forEach(function (x) { var t = (x.track || track).toLowerCase(); if (tracksArr.indexOf(t) === -1) tracksArr.push(t); });
         var badgeOf = function (t) { return isAr ? (t === 'track-a' ? 'المسار أ' : t === 'track-b' ? 'المسار ب' : 'المسار ج') : (t === 'track-a' ? 'Track A' : t === 'track-b' ? 'Track B' : 'Track C'); };
         var trackTags = tracksArr.map(function (t) {
-          return '<span class="speaker-track-tag tag-' + t + '" onclick="filterToTrack(\'' + t + '\')" style="cursor:pointer;"><i class="' + (trackIcons[t] || 'bi bi-cpu') + '"></i> ' + badgeOf(t) + '</span>';
+          return '<span class="speaker-track-tag tag-' + t + '" data-act="filterToTrack" data-arg="' + t + '" style="cursor:pointer;"><i class="' + (trackIcons[t] || 'bi bi-cpu') + '"></i> ' + badgeOf(t) + '</span>';
         }).join('');
         var attrEsc = function (v) { return String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
         var sessionsAttr = attrEsc(JSON.stringify(sessArr.map(function (x) {
@@ -485,7 +485,7 @@
               '</span>' +
           '</div>' +
           '<div class="speaker-avatar-wrap">' +
-              '<img src="' + (s.photo || '') + '" alt="' + (s.name || '') + '" class="speaker-avatar-img" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';" />' +
+              '<img src="' + (s.photo || '') + '" alt="' + (s.name || '') + '" class="speaker-avatar-img" data-fallback="1" />' +
               '<div class="speaker-monogram" style="display:none;">' + (s.initials || 'SP') + '</div>' +
               '<span class="speaker-badge-flag" title="' + (s.regionName || '') + '">' + (s.flag || '🇸🇦') + '</span>' +
           '</div>' +
@@ -499,7 +499,7 @@
               lecHtml +
           '</div>' +
           '<div class="speaker-card-actions">' +
-              '<button type="button" class="btn-speaker-detail" onclick="openSpeakerModal(this.closest(\'.speaker-card\'))">' +
+              '<button type="button" class="btn-speaker-detail" data-act-closest="openSpeakerModal" data-closest=".speaker-card">' +
                   '<i class="bi bi-info-circle"></i> ' + quickBtn +
               '</button>' +
           '</div>' +

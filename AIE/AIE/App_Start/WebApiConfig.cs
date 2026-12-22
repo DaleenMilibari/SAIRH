@@ -12,12 +12,12 @@ namespace AIE.App_Start
         {
             config.MapHttpAttributeRoutes();
 
-            config.Routes.MapHttpRoute(
-                name: "DefaultApi",
-                routeTemplate: "api/{controller}/{id}",
-                defaults: new { id = RouteParameter.Optional }
+            // A request body nested thousands of levels deep must not take the server down.
+            config.Formatters.JsonFormatter.SerializerSettings.MaxDepth = 32;
 
-            );
+            // The old "api/{controller}" route is off: it opened api/Login (every login with its password), api/Countdown, api/ContactUs
+            // and api/ContactUsWithAuth, which the website does not use. Only the routes written on the controllers are served
+            // (api/auth, api/chat). If another system still needs one of the old addresses, give that one action its own [Route].
            
         }
     }

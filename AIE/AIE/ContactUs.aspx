@@ -72,9 +72,9 @@
                 <!-- Right Column: Form -->
                 <div class="col-lg-6">
                     <div class="contact-form-glass">
-                        <asp:UpdatePanel ID="UpdatePanel1" runat="server">
-                            <ContentTemplate>
                                 <div id="contact_form">
+                                    <!-- left empty by people; robots fill every box -->
+                                    <div class="sx-trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
                                     <div class="form-group">
                                         <label for="<%= TxtName.ClientID %>">Your Full Name</label>
                                         <asp:TextBox ID="TxtName" runat="server" CssClass="form-control" placeholder="e.g. Dr. Abdullah Al-Ghamdi" MaxLength="100" autocomplete="name" required="required"></asp:TextBox>
@@ -138,8 +138,6 @@
 
                                     <div id="divError" class="alert alert-danger text-danger mt-3" runat="server" visible="false">Test Messages</div>
                                 </div>
-                            </ContentTemplate>
-                        </asp:UpdatePanel>
                     </div>
                 </div>
             </div>

@@ -100,3 +100,6 @@ html[data-theme="light"] body header.header-dark::before { background: repeating
   html body header.header-dark, html body header.header-dark.smaller { background: linear-gradient(115deg, rgba(2, 10, 112, .98) 0%, rgba(8, 48, 172, .97) 55%, rgba(6, 92, 190, .96) 100%) !important; }
   html[data-theme="light"] body header.header-dark, html[data-theme="light"] body header.header-dark.smaller { background: linear-gradient(115deg, rgba(255, 255, 255, .98), rgba(234, 244, 255, .97)) !important; }
 }
+
+/* The contact form's trap for robots: there, but not for people. */
+.sx-trap { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

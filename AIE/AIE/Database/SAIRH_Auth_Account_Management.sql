@@ -1185,71 +1185,9 @@ IF NOT EXISTS (SELECT 1 FROM [dbo].[Roles] WHERE [RoleName] = 'Attendee')
     INSERT INTO [dbo].[Roles] ([RoleName], [Description]) VALUES ('Attendee', N'Registered participant attending summit lectures, recommendation roadmap, and exhibition');
 GO
 
--- 2. Seed Default Admin Account (admin@sairh.com / Sairh@Admin2026!)
--- Hash: PBKDF2-SHA512$210000$SzIEvmPTW7K3sWS0dszu1Q==$EobVOQGvH3Dd3DMdlrWu8NBA2aN/M+03faGIHFnpIMQ=
-IF NOT EXISTS (SELECT 1 FROM [dbo].[Attendees] WHERE [Email] = 'admin@sairh.com')
-BEGIN
-    INSERT INTO [dbo].[Attendees] (
-        [FullName], [Email], [PasswordHash], [MobileNo], [Organization],
-        [JobTitle], [Specialty], [UserLevel], [IsBlocked], [IsEmailVerified], [PassCode]
-    )
-    VALUES (
-        N'SAIRH System Administrator', 'admin@sairh.com',
-        'PBKDF2-SHA512$210000$SzIEvmPTW7K3sWS0dszu1Q==$EobVOQGvH3Dd3DMdlrWu8NBA2aN/M+03faGIHFnpIMQ=',
-        '+966 50 000 0001', N'SAIRH Organizing Committee', N'Chief Technology Officer', N'Health AI',
-        'Admin', 0, 1, 'PASS-ADMIN-001'
-    );
-
-    DECLARE @AdminID INT = SCOPE_IDENTITY();
-    DECLARE @AdminRoleID INT = (SELECT [RoleID] FROM [dbo].[Roles] WHERE [RoleName] = 'Administrator');
-    IF @AdminID IS NOT NULL AND @AdminRoleID IS NOT NULL
-    BEGIN
-        INSERT INTO [dbo].[UserRoles] ([AttendeeID], [RoleID], [AssignedBy])
-        VALUES (@AdminID, @AdminRoleID, 'SystemSeed');
-    END
-    PRINT N'[+] Seeded administrator account: admin@sairh.com';
-END
-ELSE
-BEGIN
-    UPDATE [dbo].[Attendees]
-    SET [PassCode] = 'PASS-ADMIN-001'
-    WHERE [Email] = 'admin@sairh.com' AND [PassCode] IS NULL;
-END
-GO
-
--- 3. Seed Default Attendee Account (attendee@sairh.com / Sairh@Attendee2026!)
--- Hash: PBKDF2-SHA512$210000$OmA5KPTUEKDSf291nAbGMg==$YCg6a7S9ScfG+99qu+MkHMdfknV4ilgG7lyFhyMky5U=
-IF NOT EXISTS (SELECT 1 FROM [dbo].[Attendees] WHERE [Email] = 'attendee@sairh.com')
-BEGIN
-    INSERT INTO [dbo].[Attendees] (
-        [FullName], [Email], [PasswordHash], [MobileNo], [Organization],
-        [JobTitle], [Specialty], [UserLevel], [IsBlocked], [IsEmailVerified], [PassCode]
-    )
-    VALUES (
-        N'Dr. Sarah Al-Ahmad', 'attendee@sairh.com',
-        'PBKDF2-SHA512$210000$OmA5KPTUEKDSf291nAbGMg==$YCg6a7S9ScfG+99qu+MkHMdfknV4ilgG7lyFhyMky5U=',
-        '+966 50 123 4567', N'King Faisal Specialist Hospital', N'Radiology Consultant', N'Neuroradiology & AI',
-        'User', 0, 1, 'PASS-ATTENDEE-001'
-    );
-
-    DECLARE @AttendeeID INT = SCOPE_IDENTITY();
-    DECLARE @AttendeeRoleID INT = (SELECT [RoleID] FROM [dbo].[Roles] WHERE [RoleName] = 'Attendee');
-    IF @AttendeeID IS NOT NULL AND @AttendeeRoleID IS NOT NULL
-    BEGIN
-        INSERT INTO [dbo].[UserRoles] ([AttendeeID], [RoleID], [AssignedBy])
-        VALUES (@AttendeeID, @AttendeeRoleID, 'SystemSeed');
-    END
-    PRINT N'[+] Seeded attendee account: attendee@sairh.com';
-END
-ELSE
-BEGIN
-    UPDATE [dbo].[Attendees]
-    SET [PassCode] = 'PASS-ATTENDEE-001'
-    WHERE [Email] = 'attendee@sairh.com' AND [PassCode] IS NULL;
-END
-GO
-
-
+-- 2. No accounts are created here. A script in a repository cannot hold a password: whoever reads it could sign in.
+--    The first Owner is made on the server with:  dotnet Sairh.Web.dll create-owner
+--    If an older copy of this script was run, block or delete the two demo accounts it made (admin@sairh.com, attendee@sairh.com).
 
 -- ============================================================================
 -- VERIFICATION & DIAGNOSTIC QUERIES

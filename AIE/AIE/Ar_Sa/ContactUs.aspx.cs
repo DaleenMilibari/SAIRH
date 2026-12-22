@@ -2,6 +2,7 @@ using DBFunction;
 using System;
 using System.ComponentModel.DataAnnotations;
 using System.Data;
+using System.Web;
 
 namespace AIE.Ar_Sa
 {
@@ -16,6 +17,14 @@ namespace AIE.Ar_Sa
 
         protected void BtnSubmit_Click(object sender, EventArgs e)
         {
+            // A robot filled the hidden box, or one address is sending message after message.
+            if (!string.IsNullOrEmpty(Request.Form["website"]) || RateLimit.Over("contact", Request.UserHostAddress, 5, TimeSpan.FromMinutes(10)))
+            {
+                divError.Visible = true;
+                divError.Attributes["class"] = "alert alert-danger";
+                divError.InnerHtml = "أُرسلت رسائل كثيرة. حاولوا مرة أخرى بعد دقائق.";
+                return;
+            }
             ds = Ado.LanguagesGet();
             if (Ado.BlnError)
             {
@@ -24,9 +33,9 @@ namespace AIE.Ar_Sa
             }
             if (ds.Tables[0].Rows.Count > 0)
             {
-                string name = (TxtName.Text ?? string.Empty).Trim();
-                string email = (TxtEmail.Text ?? string.Empty).Trim();
-                string message = (TxtMessage.Text ?? string.Empty).Trim();
+                string name = (TxtName.Text ?? string.Empty).Replace("#~~#", " ").Trim();
+                string email = (TxtEmail.Text ?? string.Empty).Replace("#~~#", "").Trim();
+                string message = (TxtMessage.Text ?? string.Empty).Replace("#~~#", " ").Trim();
                 string countryCode = Request.Form["DdlContactCountryCode"] ?? "+966";
                 string mobile = AuthService.NormalizeMobile(countryCode, TxtMobile.Text);
 
@@ -63,7 +72,7 @@ namespace AIE.Ar_Sa
                     return;
                 }
 
-                Ado.ContactUsInsert(HttpUtility.HtmlEncode(name), email, mobile, HttpUtility.HtmlEncode(message));
+                Ado.ContactUsInsert(HttpUtility.HtmlEncode(name), HttpUtility.HtmlEncode(email), mobile, HttpUtility.HtmlEncode(message));
                 divError.Visible = true;
                 divError.Attributes["class"] = "alert alert-success";
                 divError.InnerHtml = ds.Tables[0].Select("Title='Submitsuccess'")[0].ItemArray[3].ToString(); // "Successfully Submitted";

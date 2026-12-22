@@ -127,7 +127,7 @@
       <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json">
-      <HintPath>..\packages\Newtonsoft.Json.11.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="System.Xml.Linq" />
     <Reference Include="WebGrease">
@@ -1149,6 +1149,9 @@
     <Content Include="Content\images\brand\year-of-ai-2026-logo-navy.png" />
     <Content Include="Content\js\hero-glass.js" />
     <Content Include="Content\js\instant-nav.js" />
+    <Content Include="Content\js\site-shell.js" />
+    <Content Include="Content\js\expo-map.js" />
+    <Content Include="Content\js\expo-map-ar.js" />
     <Content Include="Content\css\phone-demo.css" />
     <Content Include="Content\css\hub.css" />
     <Content Include="Content\css\home-sections.css" />
@@ -1336,6 +1339,7 @@
     </Compile>
     <Compile Include="Content\classes\AuthService.cs" />
     <Compile Include="Content\classes\DBFunction.cs" />
+    <Compile Include="Content\classes\RateLimit.cs" />
     <Compile Include="Content\classes\SpeakerService.cs" />
     <Compile Include="Content\Models\APICountDown.cs">
       <DependentUpon>ModelApi.tt</DependentUpon>

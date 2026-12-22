@@ -27,3 +27,11 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   paint();
 });
+
+/* A speaker photo that fails to load gives way to the initials beside it (data-fallback). */
+document.addEventListener("error", function (e) {
+  var img = e.target;
+  if (!img || img.tagName !== "IMG" || !img.hasAttribute("data-fallback")) return;
+  img.style.display = "none";
+  if (img.nextElementSibling) img.nextElementSibling.style.display = "flex";
+}, true);

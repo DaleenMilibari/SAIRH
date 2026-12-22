@@ -35,7 +35,7 @@
                     <ul class="tk-topics"><li>AI in imaging</li><li>Data ecosystems</li><li>RadBix platform</li><li>Workflow automation</li><li>Cybersecurity</li><li>National AI frameworks</li></ul>
                     <div class="tk-foot">
                         <p class="tk-count" data-count="A">&nbsp;</p>
-                        <button type="button" class="tk-go" onclick="filterTrackAndScroll('track-a')">View Track A sessions <i class="bi bi-arrow-down" aria-hidden="true"></i></button>
+                        <button type="button" class="tk-go" data-act="filterTrackAndScroll" data-arg="track-a">View Track A sessions <i class="bi bi-arrow-down" aria-hidden="true"></i></button>
                     </div>
                 </article>
                 <article class="tk" data-t="B">
@@ -45,7 +45,7 @@
                     <ul class="tk-topics"><li>MRI</li><li>CT</li><li>Ultrasound</li><li>X-ray</li><li>Interventional (IVR)</li><li>Nuclear medicine</li><li>Mammography</li></ul>
                     <div class="tk-foot">
                         <p class="tk-count" data-count="B">&nbsp;</p>
-                        <button type="button" class="tk-go" onclick="filterTrackAndScroll('track-b')">View Track B sessions <i class="bi bi-arrow-down" aria-hidden="true"></i></button>
+                        <button type="button" class="tk-go" data-act="filterTrackAndScroll" data-arg="track-b">View Track B sessions <i class="bi bi-arrow-down" aria-hidden="true"></i></button>
                     </div>
                 </article>
                 <article class="tk" data-t="C">
@@ -55,7 +55,7 @@
                     <ul class="tk-topics"><li>Research methods</li><li>High-impact publishing</li><li>Quality standards</li><li>Simulation training</li><li>Innovation labs</li></ul>
                     <div class="tk-foot">
                         <p class="tk-count" data-count="C">&nbsp;</p>
-                        <button type="button" class="tk-go" onclick="filterTrackAndScroll('track-c')">View Track C sessions <i class="bi bi-arrow-down" aria-hidden="true"></i></button>
+                        <button type="button" class="tk-go" data-act="filterTrackAndScroll" data-arg="track-c">View Track C sessions <i class="bi bi-arrow-down" aria-hidden="true"></i></button>
                     </div>
                 </article>
             </div>

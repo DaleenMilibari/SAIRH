@@ -196,7 +196,7 @@
                                  data-day='<%# Eval("DayNumber") %>'
                                  data-session-role='<%# HttpUtility.HtmlAttributeEncode(Eval("Role") as string ?? "") %>'>
                             <div class="speaker-card-header">
-                                <span class='<%# "speaker-track-tag tag-" + Eval("Track") %>' onclick='filterToTrack("<%# Eval("Track") %>")' style="cursor:pointer;" title="Filter by this track">
+                                <span class='<%# "speaker-track-tag tag-" + Eval("Track") %>' data-act="filterToTrack" data-arg='<%# Eval("Track") %>' style="cursor:pointer;" title="Filter by this track">
                                     <i class='<%# Eval("TrackIcon") %>'></i> <%# Eval("TrackBadge") %>
                                 </span>
                                 <span class="speaker-sector-tag">
@@ -204,7 +204,7 @@
                                 </span>
                             </div>
                             <div class="speaker-avatar-wrap">
-                                <img src='<%# ResolveSpeakerUrl(Eval("ImagePath")) %>' alt='<%# HttpUtility.HtmlAttributeEncode(Eval("Name") as string ?? "") %>' class="speaker-avatar-img" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                                <img src='<%# ResolveSpeakerUrl(Eval("ImagePath")) %>' alt='<%# HttpUtility.HtmlAttributeEncode(Eval("Name") as string ?? "") %>' class="speaker-avatar-img" loading="lazy" decoding="async" data-fallback="1" />
                                 <div class="speaker-monogram" style="display:none;"><%# Eval("Initials") %></div>
                                 <span class="speaker-badge-flag" title='<%# Eval("RegionName") %>'><%# Eval("Flag") %></span>
                             </div>
@@ -218,7 +218,7 @@
                                 <%# RenderLectureHtml(Eval("LectureTitle") as string, Eval("LectureLabel") as string) %>
                             </div>
                             <div class="speaker-card-actions">
-                                <button type="button" class="btn-speaker-detail" onclick="openSpeakerModal(this.closest('.speaker-card'))">
+                                <button type="button" class="btn-speaker-detail" data-act-closest="openSpeakerModal" data-closest=".speaker-card">
                                     <i class="bi bi-info-circle"></i> <%# Eval("QuickOverviewText") %>
                                 </button>
                             </div>
@@ -234,7 +234,7 @@
                 <p class="text-secondary mx-auto mb-4" style="max-width: 500px;">
                     We couldn't find any speakers matching your current search or filter combination.
                 </p>
-                <button type="button" onclick="resetAllFilters()" class="btn btn-outline-info rounded-pill px-4 py-2 font-weight-bold">
+                <button type="button" data-act="resetAllFilters" class="btn btn-outline-info rounded-pill px-4 py-2 font-weight-bold">
                     <i class="bi bi-arrow-counterclockwise mr-1"></i> Reset All Filters
                 </button>
             </div>
@@ -243,9 +243,9 @@
     </section>
 
     <!-- Speaker Details Modal (Quick Overview) -->
-    <div id="speakerModal" class="speaker-modal-backdrop" onclick="if(event.target===this)closeSpeakerModal()">
+    <div id="speakerModal" class="speaker-modal-backdrop" data-backdrop="closeSpeakerModal">
         <div class="speaker-modal-window">
-            <button type="button" class="speaker-modal-close" onclick="closeSpeakerModal()" aria-label="Close modal">&times;</button>
+            <button type="button" class="speaker-modal-close" data-act="closeSpeakerModal" aria-label="Close modal">&times;</button>
 
             <!-- Speaker Picture -->
             <div class="speaker-modal-avatar-wrap">
@@ -304,16 +304,5 @@
 
     <!-- Interactive Scripts -->
     <script src="<%= ResolveUrl("~/Scripts/speakers.js?v=20261223") %>"></script>
-    <script>
-        (function() {
-            var isDb = <%= IsLoadedFromDatabase ? "true" : "false" %>;
-            var err = "<%= HttpUtility.JavaScriptStringEncode(DatabaseErrorMessage ?? "") %>";
-            if (isDb) {
-                console.info("[SAIRH Speakers] Successfully loaded live from database.");
-            } else {
-                console.warn("[SAIRH Speakers] Loaded from static cache. Database info: " + (err || "fallback"));
-            }
-        })();
-    </script>
     <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20261223") %>" defer data-speakers="<%= ResolveUrl("~/Content/data/speakers.json?v=20261221") %>"></script>
 </asp:Content>

@@ -84,7 +84,7 @@ function getDbConfigCandidates() {
         }
         candidates.push({
           user: parts['user id'] || parts['uid'] || 'sa',
-          password: parts['password'] || parts['pwd'] || 'SAdaleenRH@1013',
+          password: parts['password'] || parts['pwd'] || '',
           server: host,
           port: port,
           database: parts['database'] || parts['initial catalog'] || 'SAIRH',
@@ -97,7 +97,7 @@ function getDbConfigCandidates() {
   // 2. Default SAIRH config on 14333
   candidates.push({
     user: 'sa',
-    password: process.env.SA_PASSWORD || 'SAdaleenRH@1013',
+    password: process.env.SA_PASSWORD || '',
     server: process.env.DB_SERVER || 'localhost',
     port: parseInt(process.env.DB_PORT || '14333', 10),
     database: process.env.DB_DATABASE || 'SAIRH',
@@ -1507,7 +1507,7 @@ async function parseAspx(aspxPath, relativeUrl, options = {}) {
       const lectures = sessList.map(x => x.lecture).filter(Boolean);
       const allTracks = Array.from(new Set(sessList.map(x => x.track)));
       const trackBadgeOf = t => isArPage ? (t === 'track-a' ? 'المسار أ' : t === 'track-b' ? 'المسار ب' : 'المسار ج') : (t === 'track-a' ? 'Track A' : t === 'track-b' ? 'Track B' : 'Track C');
-      const trackTagsHtml = allTracks.map(t => `<span class="speaker-track-tag tag-${t}" onclick="filterToTrack('${t}')" style="cursor:pointer;"><i class="${trackIcons[t] || 'bi bi-cpu'}"></i> ${trackBadgeOf(t)}</span>`).join('');
+      const trackTagsHtml = allTracks.map(t => `<span class="speaker-track-tag tag-${t}" data-act="filterToTrack" data-arg="${t}" style="cursor:pointer;"><i class="${trackIcons[t] || 'bi bi-cpu'}"></i> ${trackBadgeOf(t)}</span>`).join('');
       const trackNameAll = escapeHtml(Array.from(new Set(sessList.map(x => x.trackName).filter(Boolean))).join(' | '));
       const quickBtn = isArPage ? 'نظرة سريعة' : 'Quick Overview';
 
@@ -1544,7 +1544,7 @@ async function parseAspx(aspxPath, relativeUrl, options = {}) {
               </span>
           </div>
           <div class="speaker-avatar-wrap">
-              <img src="${photo}" alt="${name}" class="speaker-avatar-img" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <img src="${photo}" alt="${name}" class="speaker-avatar-img" loading="lazy" decoding="async" data-fallback="1" />
               <div class="speaker-monogram" style="display:none;">${initials}</div>
               <span class="speaker-badge-flag" title="${regionName}">${flag}</span>
           </div>
@@ -1558,7 +1558,7 @@ async function parseAspx(aspxPath, relativeUrl, options = {}) {
               ${lecHtml}
           </div>
           <div class="speaker-card-actions">
-              <button type="button" class="btn-speaker-detail" onclick="openSpeakerModal(this.closest('.speaker-card'))">
+              <button type="button" class="btn-speaker-detail" data-act-closest="openSpeakerModal" data-closest=".speaker-card">
                   <i class="bi bi-info-circle"></i> ${quickBtn}
               </button>
           </div>
@@ -1581,7 +1581,7 @@ async function parseAspx(aspxPath, relativeUrl, options = {}) {
     const consoleLog = fromDb
       ? `console.info("[SAIRH DB] Loaded ${totalCnt} speakers dynamically from ${speakerSource}.");`
       : `console.warn("[SAIRH DB] Loaded ${totalCnt} speakers from ${speakerSource}.");`;
-    rendered = rendered.replace('</body>', `<script>${consoleLog}</script>\n</body>`);
+    // (the real page writes no script of its own, and the browser policy refuses one)
 
     rendered = rendered.replace(/<asp:Repeater[^>]*ID=["']rptSpeakers["'][^>]*>[\s\S]*?<\/asp:Repeater>/gi, cardsHtml.join('\n'));
   }
@@ -1635,7 +1635,7 @@ async function parseAspx(aspxPath, relativeUrl, options = {}) {
         const name = isAr ? booth.nameAr : booth.nameEn;
         const org = isAr ? booth.organizationAr : booth.organizationEn;
         return `
-          <div class="recommended-stop-card" onclick="highlightBooth('${code}')" style="cursor:pointer;">
+          <div class="recommended-stop-card" data-act="highlightBooth" data-arg="${code}" style="cursor:pointer;">
               <div class="d-flex justify-content-between align-items-center mb-2">
                   <span class="badge" style="background: rgba(56, 189, 248, 0.18); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); font-size: 0.72rem; padding: 4px 8px; border-radius: 6px;">${escapeHtml(hall)}</span>
                   <strong class="text-white" style="letter-spacing: 0.5px;">${code}</strong>
@@ -1761,6 +1761,10 @@ async function handleRequest(req, res) {
   let pathname = decodeURIComponent(parsed.pathname).replace(/^\/+/, '');
 
   // Standard Security Headers & no-cache
+  // the same browser policy as the real server (Web.config), so the preview fails where the server would
+  const policies = fs.readFileSync(path.join(__dirname, 'Web.config'), 'utf8').match(/name="Content-Security-Policy" value="[^"]*"/g) || [];
+  const policy = policies[/^\/(ar_sa\/)?admin\//i.test(req.url) ? 1 : 0];
+  if (policy) res.setHeader('Content-Security-Policy', policy.slice(policy.indexOf('value="') + 7, -1));
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('X-XSS-Protection', '1; mode=block');

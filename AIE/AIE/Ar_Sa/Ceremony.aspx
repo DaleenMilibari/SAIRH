@@ -35,7 +35,7 @@
                     <ul class="tk-topics"><li>الذكاء الاصطناعي في التصوير</li><li>أنظمة البيانات البيئية</li><li>منظومة RadBix</li><li>أتمتة سير العمل</li><li>الأمن السيبراني</li><li>أطر العمل الوطنية</li></ul>
                     <div class="tk-foot">
                         <p class="tk-count" data-count="A">&nbsp;</p>
-                        <button type="button" class="tk-go" onclick="filterTrackAndScroll('track-a')">عرض جلسات المسار A <i class="bi bi-arrow-down" aria-hidden="true"></i></button>
+                        <button type="button" class="tk-go" data-act="filterTrackAndScroll" data-arg="track-a">عرض جلسات المسار A <i class="bi bi-arrow-down" aria-hidden="true"></i></button>
                     </div>
                 </article>
                 <article class="tk" data-t="B">
@@ -45,7 +45,7 @@
                     <ul class="tk-topics"><li>الرنين المغناطيسي</li><li>التصوير المقطعي</li><li>الموجات فوق الصوتية</li><li>الأشعة السينية</li><li>الأشعة التداخلية (IVR)</li><li>الطب النووي</li><li>تصوير الثدي</li></ul>
                     <div class="tk-foot">
                         <p class="tk-count" data-count="B">&nbsp;</p>
-                        <button type="button" class="tk-go" onclick="filterTrackAndScroll('track-b')">عرض جلسات المسار B <i class="bi bi-arrow-down" aria-hidden="true"></i></button>
+                        <button type="button" class="tk-go" data-act="filterTrackAndScroll" data-arg="track-b">عرض جلسات المسار B <i class="bi bi-arrow-down" aria-hidden="true"></i></button>
                     </div>
                 </article>
                 <article class="tk" data-t="C">
@@ -55,7 +55,7 @@
                     <ul class="tk-topics"><li>مناهج البحث العلمي</li><li>النشر في المجلات المرموقة</li><li>معايير الجودة</li><li>التدريب بالمحاكاة</li><li>مختبرات الابتكار</li></ul>
                     <div class="tk-foot">
                         <p class="tk-count" data-count="C">&nbsp;</p>
-                        <button type="button" class="tk-go" onclick="filterTrackAndScroll('track-c')">عرض جلسات المسار C <i class="bi bi-arrow-down" aria-hidden="true"></i></button>
+                        <button type="button" class="tk-go" data-act="filterTrackAndScroll" data-arg="track-c">عرض جلسات المسار C <i class="bi bi-arrow-down" aria-hidden="true"></i></button>
                     </div>
                 </article>
             </div>

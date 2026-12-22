@@ -34,7 +34,7 @@ async function syncSpeakers() {
   let port = 14333;
   let database = 'SAIRH';
   let user = 'sa';
-  let password = process.env.SA_PASSWORD || 'SAdaleenRH@1013';
+  let password = process.env.SA_PASSWORD || '';
 
   const webConfig = path.join(BASE_DIR, 'Web.config');
   if (fs.existsSync(webConfig)) {
