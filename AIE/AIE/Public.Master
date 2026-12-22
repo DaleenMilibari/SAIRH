@@ -23,12 +23,12 @@
     <link href="<%= ResolveUrl("~/Content/css/style.css?v=20261223") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/live-dashboard.css?v=20261223") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/liquid-glass-theme.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/chat.css?v=20261223") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/chat.css?v=20261224") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/sairh-light.css?v=20261224") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/pages.css?v=20261223") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/agenda.css?v=20261223") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/page-tops.css?v=20261223") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/shell.css?v=20261223") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/shell.css?v=20261224") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/images/favicon-16.png?v=2") %>" rel="icon" type="image/png" sizes="16x16" />
     <link href="<%= ResolveUrl("~/Content/images/favicon-32.png?v=2") %>" rel="icon" type="image/png" sizes="32x32" />
     <link href="<%= ResolveUrl("~/Content/images/favicon-192.png?v=2") %>" rel="icon" type="image/png" sizes="192x192" />

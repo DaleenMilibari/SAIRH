@@ -847,4 +847,17 @@ html[data-theme="light"] body .sairh-typing-box { background: #fff; }
 html[data-theme="light"] body .sairh-chat-header :is(.sairh-chat-title, .sairh-chat-status, .sairh-chat-lang-btn, .sairh-chat-close-btn) { color: #fff !important; }
 html body .sairh-chat-header-info { min-width: 0; flex: 1; }
 html body .sairh-chat-header-text { min-width: 0; }
-html body .sairh-chat-title { font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the name is never cut off: on a narrow phone it takes a second line */
+html body .sairh-chat-title { font-size: .95rem; line-height: 1.3; margin: 0; text-wrap: balance; }
+
+/* The assistant's picture keeps its circle; on the narrowest phones the header items get smaller so the name has room. */
+html body .sairh-chat-avatar { flex: none; }
+html body .sairh-chat-header-text .sairh-chat-title { margin: 0 !important; padding: 0; }
+@media (max-width: 400px) {
+  html body .sairh-chat-header { padding-inline: 12px; }
+  html body .sairh-chat-header .sairh-chat-avatar { width: 34px; height: 34px; min-width: 34px; }
+  html body .sairh-chat-header-info { gap: 8px; }
+  html body .sairh-chat-title { font-size: .86rem; }
+  html body .sairh-chat-header .sairh-chat-lang-btn { padding-inline: 8px; }
+  html body .sairh-chat-header .sairh-chat-header-actions { gap: 6px; }
+}

@@ -103,3 +103,9 @@ html[data-theme="light"] body header.header-dark::before { background: repeating
 
 /* The contact form's trap for robots: there, but not for people. */
 .sx-trap { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* On a 320px phone the two logos and the menu button did not fit: the logos give up a little. */
+@media (max-width: 339px) {
+  header .year-of-ai-logo { width: 50px !important; height: auto !important; }
+  header #logo img.logo { width: 112px !important; height: auto !important; }
+}
