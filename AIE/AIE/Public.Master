@@ -5,8 +5,8 @@
     <meta charset="utf-8" />
     <title>Saudi AI Summit in Radiology and Health Innovation (SAIRH)</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <meta name="theme-color" content="#040816" />
-    <script src="<%= ResolveUrl("~/Content/js/theme-init.js?v=20270208") %>"></script>
+    <meta name="theme-color" content="#0a1433" />
+    <script src="<%= ResolveUrl("~/Content/js/theme-init.js?v=20261222") %>"></script>
     <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/Admin/*"}},{"not":{"selector_matches":"[target=_blank], [href^='#']"}}]},"eagerness":"moderate"}]}</script>
     <script src="<%= ResolveUrl("~/Content/js/instant-nav.js") %>" defer></script>
     <meta content="Saudi AI Summit in Radiology and Health Innovation" name="description" />
@@ -19,16 +19,16 @@
     <link id="bootstrapreboot" href="<%= ResolveUrl("~/Content/css/bootstrap-reboot.min.css") %>" rel="stylesheet" type="text/css" />
     <link rel="preload" href="<%= ResolveUrl("~/Content/fonts/Cairo-SAIRH.woff2") %>" as="font" type="font/woff2" crossorigin />
     <link href="<%= ResolveUrl("~/Content/css/bootstrap-icons-sairh.css?v=20270202") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/sairh-tokens.css?v=20261216") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/style.css") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/live-dashboard.css") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/liquid-glass-theme.css?v=20261005_scroll_all_v7") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/chat.css?v=20270208") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/sairh-tokens.css?v=20261222") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/style.css?v=20261222") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/live-dashboard.css?v=20261222") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/liquid-glass-theme.css?v=20261222") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/chat.css?v=20261222") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/sairh-light.css?v=20270104") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/pages.css?v=20270211") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/agenda.css?v=20270207") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/page-tops.css?v=20270208") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/shell.css?v=20270206") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/pages.css?v=20261222") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/agenda.css?v=20261222") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/page-tops.css?v=20261222") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/shell.css?v=20261222") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/images/favicon-16.png?v=2") %>" rel="icon" type="image/png" sizes="16x16" />
     <link href="<%= ResolveUrl("~/Content/images/favicon-32.png?v=2") %>" rel="icon" type="image/png" sizes="32x32" />
     <link href="<%= ResolveUrl("~/Content/images/favicon-192.png?v=2") %>" rel="icon" type="image/png" sizes="192x192" />

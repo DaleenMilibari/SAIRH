@@ -1,20 +1,20 @@
 /* SAIRH home hero: light through fluted glass. Navy in Dark; the Light version is at the end of the file. */
-.gl-hero, .gl-sticky { --sky:#38bdf8; }
-.gl-hero { --ink:#040816; --mist:#e8f1ff; --dim:#aebbd6; --sky:#38bdf8; --ta:#2563eb; --tb:#14b8c4; --tc:#7c5cff;
+.gl-hero, .gl-sticky { --sky:var(--d-accent, #38bdf8); }
+.gl-hero { --ink:#040816; --mist:#e8f1ff; --dim:#aebbd6; --sky:var(--d-accent, #38bdf8); --ta:var(--d-grad-b, #2563eb); --tb:#14b8c4; --tc:#7c5cff;
   position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column;
   min-height: clamp(600px, calc(100svh - 92px), 860px); padding-top: 76px; background: var(--ink); color: var(--mist); }
 .gl-hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url(../images/hero-glass-poster.webp) 70% 50% / cover no-repeat; }
 html[dir="rtl"] .gl-hero::before { transform: scaleX(-1); }
 .gl-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(to right, rgba(4,8,22,.86) 0%, rgba(4,8,22,.60) 46%, rgba(4,8,22,0) 82%); }
-html[dir="rtl"] .gl-hero::after { background: linear-gradient(to left, rgba(4,8,22,.86) 0%, rgba(4,8,22,.60) 46%, rgba(4,8,22,0) 82%); }
+  background: linear-gradient(to right, rgba(var(--d-page-rgb, 4, 8, 22), .86) 0%, rgba(var(--d-page-rgb, 4, 8, 22), .60) 46%, rgba(var(--d-page-rgb, 4, 8, 22), 0) 82%); }
+html[dir="rtl"] .gl-hero::after { background: linear-gradient(to left, rgba(var(--d-page-rgb, 4, 8, 22), .86) 0%, rgba(var(--d-page-rgb, 4, 8, 22), .60) 46%, rgba(var(--d-page-rgb, 4, 8, 22), 0) 82%); }
 .gl-spot { position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: 0; transition: opacity .6s ease;
-  background: radial-gradient(34% 55% at var(--lx, 78%) var(--ly, 57%), rgba(56,189,248,.34), rgba(124,92,255,.16) 48%, rgba(124,92,255,0) 72%); }
+  background: radial-gradient(34% 55% at var(--lx, 78%) var(--ly, 57%), rgba(var(--d-accent-rgb, 56, 189, 248), .34), rgba(124,92,255,.16) 48%, rgba(124,92,255,0) 72%); }
 .gl-canvas { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; opacity: 0; transition: opacity .6s ease; }
 .gl-live .gl-canvas { opacity: 1; }
 
 .gl-grid { flex: 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 5vw, 72px); align-items: center; padding-block: clamp(24px, 5vh, 64px) clamp(24px, 4vh, 48px); }
-.gl-title { margin: 0; font-weight: 800; font-size: clamp(2.5rem, 5.7vw, 5.3rem); line-height: 1.02; max-width: 9.5em; letter-spacing: -.02em; color: #fff; text-wrap: balance; }
+.gl-title { margin: 0; font-weight: 800; font-size: clamp(2.5rem, 5.7vw, 5.3rem); line-height: 1.02; max-width: 9.5em; letter-spacing: -.02em; color: var(--d-text, #fff); text-wrap: balance; }
 html[dir="rtl"] .gl-title { letter-spacing: 0; line-height: 1.2; max-width: none; }
 .gl-title small { display: block; margin-top: .55em; font-size: .46em; font-weight: 300; line-height: 1.3; letter-spacing: 0; color: var(--mist); }
 .gl-meta { display: flex; flex-wrap: wrap; gap: 10px 30px; margin: 26px 0 0; padding: 0; list-style: none; font-size: 1.125rem; font-weight: 600; }
@@ -23,10 +23,10 @@ html[dir="rtl"] .gl-title { letter-spacing: 0; line-height: 1.2; max-width: none
 
 .gl-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-top: 36px; }
 .gl-app, .gl-sticky a { position: relative; display: inline-flex; align-items: center; gap: 16px; text-decoration: none; background: var(--sky); color: #031021;
-  border-radius: 999px; box-shadow: 0 14px 44px -10px rgba(56,189,248,.6), inset 0 1px 0 rgba(255,255,255,.55); transition: transform .18s ease; }
+  border-radius: 999px; box-shadow: 0 14px 44px -10px rgba(var(--d-accent-rgb, 56, 189, 248), calc(.6 * var(--d-glow, 1))), inset 0 1px 0 rgba(255,255,255,.55); transition: transform .18s ease; }
 .gl-app { min-height: 72px; min-width: min(100%, 310px); padding: 10px 32px 10px 11px; }
 html[dir="rtl"] .gl-app { padding: 10px 11px 10px 32px; }
-.gl-app > i, .gl-sticky a > i { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: #031021; color: var(--sky); font-size: 24px; }
+.gl-app > i, .gl-sticky a > i { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--d-card, #031021); color: var(--sky); font-size: 24px; }
 .gl-app b, .gl-sticky b { display: block; font-size: 1.35rem; font-weight: 800; line-height: 1.15; }
 .gl-app small { display: block; margin-top: 2px; font-size: .8125rem; font-weight: 600; line-height: 1.3; color: #0a2f4f; }
 .gl-app::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--sky); pointer-events: none; animation: glHalo 2.8s ease-out infinite; }
@@ -34,24 +34,24 @@ html[dir="rtl"] .gl-app { padding: 10px 11px 10px 32px; }
 .gl-app:hover, .gl-sticky a:hover { transform: translateY(-2px); color: #031021; }
 .gl-app:focus-visible, .gl-sticky a:focus-visible, .gl-link:focus-visible, .gl-tracks a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .gl-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 4px; font-weight: 700; color: var(--mist); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
-.gl-link:hover { color: #fff; }
+.gl-link:hover { color: var(--d-text, #fff); }
 
-.gl-bar { background: rgba(4,8,22,.72); border-top: 1px solid rgba(255,255,255,.14); }
+.gl-bar { background: rgba(var(--d-page-rgb, 4, 8, 22), .72); border-top: 1px solid rgba(var(--d-tint-rgb, 255, 255, 255), calc(.14 * var(--d-line-a, 1))); }
 .gl-strip { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: 18px 22px; }
 .gl-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 22px; margin: 0; padding: 0; list-style: none; }
 .gl-tracks a { --c: var(--ta); display: block; min-height: 64px; padding: 8px 12px; border-inline-start: 3px solid var(--c); border-radius: 2px 10px 10px 2px; color: var(--mist); text-decoration: none; transition: background-color .2s ease; }
 html[dir="rtl"] .gl-tracks a { border-radius: 10px 2px 2px 10px; }
 .gl-tracks li:nth-child(2) a { --c: var(--tb); } .gl-tracks li:nth-child(3) a { --c: var(--tc); }
-.gl-tracks a:hover, .gl-tracks a:focus-visible { background: rgba(255,255,255,.09); color: #fff; }
+.gl-tracks a:hover, .gl-tracks a:focus-visible { background: rgba(var(--d-tint-rgb, 255, 255, 255), .09); color: var(--d-text, #fff); }
 .gl-tracks small { display: block; font-size: .75rem; font-weight: 700; color: var(--dim); }
 .gl-tracks b { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: .875rem; font-weight: 600; line-height: 1.35; }
 
 .gl-clock { margin-top: clamp(26px, 4vh, 40px); }
 .gl-clockCap { margin: 0 0 12px; font-size: .9375rem; font-weight: 700; color: var(--dim); }
 .gl-tiles { display: flex; gap: clamp(8px, 1vw, 14px); }
-.gl-t { display: grid; justify-items: center; gap: 8px; min-width: clamp(76px, 7vw, 104px); padding: 16px 14px 12px; border-radius: 20px; background: rgba(4,8,22,.62); border: 1px solid rgba(255,255,255,.2); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 16px 40px -22px rgba(0,0,0,.8); }
-.gl-t.gl-days { min-width: clamp(100px, 10vw, 148px); border-color: rgba(56,189,248,.65); background: linear-gradient(170deg, rgba(37,99,235,.42), rgba(4,8,22,.7)); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 0 34px -8px rgba(56,189,248,.5); }
-.gl-t b { display: block; font-weight: 300; font-variant-numeric: tabular-nums; line-height: 1; color: #fff; }
+.gl-t { display: grid; justify-items: center; gap: 8px; min-width: clamp(76px, 7vw, 104px); padding: 16px 14px 12px; border-radius: 20px; background: rgba(var(--d-page-rgb, 4, 8, 22), .62); border: 1px solid rgba(var(--d-tint-rgb, 255, 255, 255), calc(.2 * var(--d-line-a, 1))); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 16px 40px -22px rgba(var(--d-shade-rgb, 0, 0, 0), calc(.8 * var(--d-shade-a, 1))); }
+.gl-t.gl-days { min-width: clamp(100px, 10vw, 148px); border-color: rgba(var(--d-accent-rgb, 56, 189, 248), .65); background: linear-gradient(170deg, rgba(var(--d-grad-b-rgb, 37, 99, 235), .42), rgba(var(--d-page-rgb, 4, 8, 22), .7)); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 0 34px -8px rgba(var(--d-accent-rgb, 56, 189, 248), calc(.5 * var(--d-glow, 1))); }
+.gl-t b { display: block; font-weight: 300; font-variant-numeric: tabular-nums; line-height: 1; color: var(--d-text, #fff); }
 .gl-t small { display: block; font-size: .75rem; font-weight: 700; line-height: 1.2; color: var(--dim); }
 .gl-liveNote { margin: 0; display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px; font-size: 1.25rem; font-weight: 800; color: #031021; background: var(--sky); }
 .gl-liveNote[hidden] { display: none; }
@@ -61,7 +61,7 @@ html[dir="rtl"] .gl-tracks a { border-radius: 10px 2px 2px 10px; }
 .gl-sticky { display: none; }
 
 @media (max-width: 991px) {
-  .gl-hero::after, html[dir="rtl"] .gl-hero::after { background: linear-gradient(to bottom, rgba(4,8,22,.80) 0%, rgba(4,8,22,.66) 52%, rgba(4,8,22,.28) 100%); }
+  .gl-hero::after, html[dir="rtl"] .gl-hero::after { background: linear-gradient(to bottom, rgba(var(--d-page-rgb, 4, 8, 22), .80) 0%, rgba(var(--d-page-rgb, 4, 8, 22), .66) 52%, rgba(var(--d-page-rgb, 4, 8, 22), .28) 100%); }
   .gl-grid { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
   .gl-grid { padding-bottom: 28px; }
 }
@@ -77,7 +77,7 @@ html[dir="rtl"] .gl-tracks a { border-radius: 10px 2px 2px 10px; }
   .gl-sticky { display: block; position: fixed; z-index: 1040; left: 12px; right: auto; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); transform: translateY(160%); transition: transform .22s ease; pointer-events: none; }
   html[dir="rtl"] .gl-sticky { left: auto; right: 12px; }
   .gl-sticky.on:not(.down) { transform: none; pointer-events: auto; }
-  .gl-sticky a { width: auto; justify-content: center; min-height: 44px; padding: 4px 16px 4px 5px; gap: 8px; box-shadow: 0 8px 24px -8px rgba(56,189,248,.55), inset 0 1px 0 rgba(255,255,255,.55); }
+  .gl-sticky a { width: auto; justify-content: center; min-height: 44px; padding: 4px 16px 4px 5px; gap: 8px; box-shadow: 0 8px 24px -8px rgba(var(--d-accent-rgb, 56, 189, 248), calc(.55 * var(--d-glow, 1))), inset 0 1px 0 rgba(255,255,255,.55); }
   html[dir="rtl"] .gl-sticky a { padding: 4px 5px 4px 16px; }
   .gl-sticky a > i { width: 34px; height: 34px; font-size: 17px; }
   .gl-sticky b { font-size: .95rem; white-space: nowrap; }
@@ -91,14 +91,14 @@ html[dir="rtl"] .gl-tracks a { border-radius: 10px 2px 2px 10px; }
 @media (max-height: 500px) { .gl-sticky { display: none; } }
 
 /* The site's global heading, countdown and Light rules are !important, so the hero answers them here. */
-:is(#content, body) .gl-hero h1.gl-title { font-size: clamp(2.5rem, 5.7vw, 5.3rem) !important; line-height: 1.02 !important; letter-spacing: -.02em !important; color: #fff !important; margin: 0 !important; text-shadow: none !important; }
+:is(#content, body) .gl-hero h1.gl-title { font-size: clamp(2.5rem, 5.7vw, 5.3rem) !important; line-height: 1.02 !important; letter-spacing: -.02em !important; color: var(--d-text, #fff) !important; margin: 0 !important; text-shadow: none !important; }
 html[dir="rtl"] :is(#content, body) .gl-hero h1.gl-title { letter-spacing: 0 !important; line-height: 1.2 !important; }
 :is(#content, body) .gl-hero .gl-title small { font-size: .46em; font-weight: 300; color: var(--mist); }
 :is(#content, body) .gl-hero .gl-meta li, :is(#content, body) .gl-hero .gl-meta span { color: var(--mist); }
 :is(#content, body) .gl-hero .gl-tracks a, :is(#content, body) .gl-hero .gl-tracks b { color: var(--mist); }
 :is(#content, body) .gl-hero .gl-tracks small, :is(#content, body) .gl-hero .gl-clock small, :is(#content, body) .gl-hero .gl-clockCap { color: var(--dim); }
 :is(#content, body) .gl-hero .gl-liveNote { color: #031021; }
-:is(#content, body) .gl-hero .gl-n { font-family: var(--lg-font) !important; font-weight: 300 !important; color: #fff !important; text-shadow: none !important; margin: 0 !important; line-height: 1 !important; }
+:is(#content, body) .gl-hero .gl-n { font-family: var(--lg-font) !important; font-weight: 300 !important; color: var(--d-text, #fff) !important; text-shadow: none !important; margin: 0 !important; line-height: 1 !important; }
 :is(#content, body) .gl-hero .gl-t .gl-n { font-size: clamp(2.1rem, 3.6vw, 3.4rem) !important; }
 :is(#content, body) .gl-hero .gl-t.gl-days .gl-n { font-size: clamp(2.8rem, 5.4vw, 4.9rem) !important; }
 @media (max-width: 767px) { :is(#content, body) .gl-hero .gl-t .gl-n { font-size: clamp(1.6rem, 7.4vw, 2.3rem) !important; } :is(#content, body) .gl-hero .gl-t.gl-days .gl-n { font-size: clamp(1.9rem, 8.6vw, 2.7rem) !important; } }
@@ -181,22 +181,22 @@ html[dir="rtl"][data-theme="light"] .gl-hero::after { background: linear-gradien
 .gl-tracks { gap: 10px 14px; }
 .gl-tracks a { position: relative; overflow: hidden; border: 0; border-radius: 14px; padding: 10px 14px; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 34%, transparent), color-mix(in srgb, var(--c) 6%, transparent) 80%); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 34%, transparent); transition: transform .2s ease, box-shadow .2s ease; }
 html[dir="rtl"] .gl-tracks a { border-radius: 14px; }
-.gl-tracks a::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 60%; pointer-events: none; background: repeating-linear-gradient(90deg, rgba(255,255,255,.1) 0 2px, transparent 2px 12px); -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent); }
+.gl-tracks a::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 60%; pointer-events: none; background: repeating-linear-gradient(90deg, rgba(var(--d-tint-rgb, 255, 255, 255), .1) 0 2px, transparent 2px 12px); -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent); }
 .gl-tracks a:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--c), 0 12px 26px -14px var(--c); }
 
 /* after the countdown: live, then thank-you */
-:is(#content, body) .gl-hero .gl-liveNote { display: grid; justify-items: start; gap: 8px; max-width: 30rem; margin: 0; padding: 20px 26px 22px; border-radius: 24px; color: #fff; font-weight: 400; background: linear-gradient(125deg, rgba(0, 8, 117, .78), rgba(40, 110, 255, .62) 60%, rgba(0, 164, 255, .42)); border: 1px solid rgba(170, 210, 255, .35); box-shadow: 0 24px 50px -24px rgba(0, 60, 220, .8), inset 0 1px 0 rgba(255,255,255,.25); overflow: hidden; position: relative; }
+:is(#content, body) .gl-hero .gl-liveNote { display: grid; justify-items: start; gap: 8px; max-width: 30rem; margin: 0; padding: 20px 26px 22px; border-radius: 24px; color: var(--d-text, #fff); font-weight: 400; background: linear-gradient(125deg, rgba(0, 8, 117, .78), rgba(40, 110, 255, .62) 60%, rgba(var(--d-grad-a-rgb, 0, 164, 255), .42)); border: 1px solid rgba(170, 210, 255, .35); box-shadow: 0 24px 50px -24px rgba(0, 60, 220, .8), inset 0 1px 0 rgba(255,255,255,.25); overflow: hidden; position: relative; }
 .gl-liveNote[hidden] { display: none !important; }
-.gl-liveNote::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 2px, transparent 2px 14px); -webkit-mask-image: linear-gradient(90deg, #000, transparent 70%); mask-image: linear-gradient(90deg, #000, transparent 70%); }
+.gl-liveNote::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, rgba(var(--d-tint-rgb, 255, 255, 255), .12) 0 2px, transparent 2px 14px); -webkit-mask-image: linear-gradient(90deg, #000, transparent 70%); mask-image: linear-gradient(90deg, #000, transparent 70%); }
 html[dir="rtl"] .gl-liveNote::before { -webkit-mask-image: linear-gradient(270deg, #000, transparent 70%); mask-image: linear-gradient(270deg, #000, transparent 70%); }
 .gl-liveNote > * { position: relative; }
 .gl-stateT { display: inline-flex; align-items: center; gap: 12px; font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 800; line-height: 1.25; }
 .gl-stateDot { position: relative; flex: none; width: 12px; height: 12px; border-radius: 50%; background: #4ade80; }
 .gl-stateDot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #4ade80; animation: glLive 1.9s ease-out infinite; }
 @keyframes glLive { from { transform: scale(1); opacity: .7; } to { transform: scale(3); opacity: 0; } }
-.gl-stateS { font-size: 1rem; font-weight: 600; color: rgba(255,255,255,.86); }
+.gl-stateS { font-size: 1rem; font-weight: 600; color: rgba(var(--d-text-rgb, 255, 255, 255), .86); }
 :is(#content, body) .gl-hero a.gl-stateGo { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 6px; padding: 0 22px; border-radius: 999px; background: #fff; color: #0a1a7a; font-weight: 800; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
-:is(#content, body) .gl-hero a.gl-stateGo:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(0,0,0,.5); }
+:is(#content, body) .gl-hero a.gl-stateGo:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(var(--d-shade-rgb, 0, 0, 0), calc(.5 * var(--d-shade-a, 1))); }
 @media (prefers-reduced-motion: reduce) { .gl-stateDot::after { animation: none; display: none; } }
 /* the three track boxes are one size: the list stretches its rows, the link fills its row */
 .gl-tracks { align-items: stretch; }

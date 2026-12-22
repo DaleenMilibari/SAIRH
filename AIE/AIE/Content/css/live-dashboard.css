@@ -12,14 +12,14 @@ html,
 		}
 
 		:root {
-			--sairh-navy: #061f43;
-			--sairh-navy-deep: #04172f;
-			--sairh-blue: #1599e8;
-			--sairh-blue-light: #39b8ff;
+			--sairh-navy: var(--d-raised, #061f43);
+			--sairh-navy-deep: var(--d-card, #04172f);
+			--sairh-blue: var(--d-grad-a, #1599e8);
+			--sairh-blue-light: var(--d-grad-a, #39b8ff);
 			--sairh-white: #ffffff;
 			--sairh-muted: #c9d7e8;
 			--sairh-line: rgba(57, 184, 255, 0.28);
-			--sairh-panel: rgba(15, 50, 88, 0.72);
+			--sairh-panel: rgba(var(--d-raised-rgb, 15, 50, 88), 0.72);
 			--sairh-panel-border: rgba(105, 174, 230, 0.22);
 		}
 
@@ -32,8 +32,8 @@ html,
 			padding: 42px 52px 36px;
 			border-radius: 34px;
 			color: var(--sairh-white);
-			background: radial-gradient(circle at 82% 18%, rgba(21, 153, 232, 0.18), transparent 28%), radial-gradient(circle at 10% 88%, rgba(21, 153, 232, 0.10), transparent 26%), linear-gradient( 135deg, var(--sairh-navy-deep), var(--sairh-navy) 58%, #082b56 );
-			box-shadow: 0 24px 55px rgba(4, 23, 47, 0.18);
+			background: radial-gradient(circle at 82% 18%, rgba(var(--d-grad-a-rgb, 21, 153, 232), 0.18), transparent 28%), radial-gradient(circle at 10% 88%, rgba(var(--d-grad-a-rgb, 21, 153, 232), 0.10), transparent 26%), linear-gradient( 135deg, var(--sairh-navy-deep), var(--sairh-navy) 58%, var(--d-raised, #082b56) );
+			box-shadow: 0 24px 55px rgba(var(--d-card-rgb, 4, 23, 47), 0.18);
 		}
 
 		.sairh-background-pattern,
@@ -55,7 +55,7 @@ html,
 				content: "";
 				inset: -25%;
 				opacity: 0.34;
-				background-image: radial-gradient( circle, rgba(57, 184, 255, 0.32) 1px, transparent 1.5px );
+				background-image: radial-gradient( circle, rgba(var(--d-grad-a-rgb, 57, 184, 255), 0.32) 1px, transparent 1.5px );
 				background-size: 34px 34px;
 				animation: sairh-drift 22s linear infinite;
 			}
@@ -68,7 +68,7 @@ html,
 				bottom: -310px;
 				border: 1px solid rgba(21, 153, 232, 0.18);
 				border-radius: 50%;
-				box-shadow: 0 0 0 80px rgba(21, 153, 232, 0.035), 0 0 0 160px rgba(21, 153, 232, 0.025);
+				box-shadow: 0 0 0 80px rgba(var(--d-grad-b-rgb, 21, 153, 232), calc(0.035 * var(--d-glow, 1))), 0 0 0 160px rgba(var(--d-grad-b-rgb, 21, 153, 232), calc(0.025 * var(--d-glow, 1)));
 				animation: sairh-float 12s ease-in-out infinite alternate;
 			}
 
@@ -97,7 +97,7 @@ html,
 			height: 520px;
 			right: -160px;
 			top: -250px;
-			background: radial-gradient( circle, rgba(21, 153, 232, 0.11), transparent 68% );
+			background: radial-gradient( circle, rgba(var(--d-grad-a-rgb, 21, 153, 232), 0.11), transparent 68% );
 			animation: sairh-pulse 7s ease-in-out infinite;
 		}
 
@@ -168,7 +168,7 @@ html,
 			padding: 4px;
 			border: 1px solid rgba(57, 184, 255, 0.48);
 			border-radius: 999px;
-			background: rgba(4, 23, 47, 0.38);
+			background: rgba(var(--d-card-rgb, 4, 23, 47), 0.38);
 			backdrop-filter: blur(10px);
 		}
 
@@ -188,7 +188,7 @@ html,
 			.sairh-language-option.active {
 				color: var(--sairh-white);
 				background: var(--sairh-blue);
-				box-shadow: 0 8px 22px rgba(21, 153, 232, 0.25);
+				box-shadow: 0 8px 22px rgba(var(--d-grad-b-rgb, 21, 153, 232), calc(0.25 * var(--d-glow, 1)));
 			}
 
 		.sairh-current-time {
@@ -197,7 +197,7 @@ html,
 			text-align: center;
 			border: 1px solid rgba(57, 184, 255, 0.24);
 			border-radius: 999px;
-			background: rgba(4, 23, 47, 0.36);
+			background: rgba(var(--d-card-rgb, 4, 23, 47), 0.36);
 			color: var(--sairh-white);
 			font-weight: 700;
 			backdrop-filter: blur(10px);
@@ -266,8 +266,8 @@ html,
 			padding: 8px;
 			border: 1px solid rgba(57, 184, 255, 0.62);
 			border-radius: 30px;
-			background: rgba(4, 23, 47, 0.42);
-			box-shadow: 0 0 0 8px rgba(21, 153, 232, 0.045);
+			background: rgba(var(--d-card-rgb, 4, 23, 47), 0.42);
+			box-shadow: 0 0 0 8px rgba(var(--d-grad-b-rgb, 21, 153, 232), calc(0.045 * var(--d-glow, 1)));
 		}
 
 		.sairh-speaker-image {
@@ -335,7 +335,7 @@ html,
 			height: 9px;
 			border-radius: 50%;
 			background: var(--sairh-blue);
-			box-shadow: 0 0 0 5px rgba(21, 153, 232, 0.12);
+			box-shadow: 0 0 0 5px rgba(var(--d-grad-b-rgb, 21, 153, 232), calc(0.12 * var(--d-glow, 1)));
 		}
 
 		.sairh-status.live .sairh-status-dot {
@@ -352,11 +352,11 @@ html,
 
 		@keyframes sairh-live-pulse {
 			0%, 100% {
-				box-shadow: 0 0 0 4px rgba(21, 153, 232, 0.12);
+				box-shadow: 0 0 0 4px rgba(var(--d-grad-b-rgb, 21, 153, 232), calc(0.12 * var(--d-glow, 1)));
 			}
 
 			50% {
-				box-shadow: 0 0 0 9px rgba(21, 153, 232, 0.03);
+				box-shadow: 0 0 0 9px rgba(var(--d-grad-b-rgb, 21, 153, 232), calc(0.03 * var(--d-glow, 1)));
 			}
 		}
 
@@ -439,7 +439,7 @@ html,
 			height: 100%;
 			border-radius: inherit;
 			background: linear-gradient( 90deg, var(--sairh-blue), var(--sairh-blue-light) );
-			box-shadow: 0 0 18px rgba(21, 153, 232, 0.32);
+			box-shadow: 0 0 18px rgba(var(--d-grad-b-rgb, 21, 153, 232), calc(0.32 * var(--d-glow, 1)));
 			transition: width 0.5s linear;
 		}
 
@@ -473,7 +473,7 @@ html,
 			height: 46px;
 			border: 1px solid rgba(57, 184, 255, 0.32);
 			border-radius: 50%;
-			background: rgba(4, 23, 47, 0.32);
+			background: rgba(var(--d-card-rgb, 4, 23, 47), 0.32);
 			color: var(--sairh-white);
 			font-size: 1.4rem;
 			cursor: pointer;

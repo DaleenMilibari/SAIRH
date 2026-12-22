@@ -5,7 +5,7 @@
         /* SiteMap & Exhibition Floor Custom Styles */
         :root {
             --research-color: rgba(14, 165, 233, 0.22);
-            --research-stroke: rgba(56, 189, 248, 0.65);
+            --research-stroke: rgba(var(--d-accent-rgb, 56, 189, 248), 0.65);
             --sponsor-color: rgba(16, 185, 129, 0.22);
             --sponsor-stroke: rgba(52, 211, 153, 0.65);
         }
@@ -45,12 +45,12 @@
             position: fixed !important;
             z-index: 100000 !important;
             pointer-events: none !important;
-            background: rgba(15, 23, 42, 0.96) !important;
-            border: 1px solid rgba(56, 189, 248, 0.45) !important;
+            background: rgba(var(--d-card-rgb, 15, 23, 42), 0.96) !important;
+            border: 1px solid rgba(var(--d-accent-rgb, 56, 189, 248), 0.45) !important;
             border-radius: 12px !important;
             padding: 10px 14px !important;
-            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 20px rgba(56, 189, 248, 0.25) !important;
-            color: #ffffff !important;
+            box-shadow: 0 16px 36px rgba(var(--d-shade-rgb, 0, 0, 0), calc(0.65 * var(--d-shade-a, 1))), 0 0 20px rgba(var(--d-accent-rgb, 56, 189, 248), calc(0.25 * var(--d-glow, 1))) !important;
+            color: var(--d-text, #ffffff) !important;
             font-size: 0.8rem !important;
             max-width: 270px !important;
             backdrop-filter: blur(16px) !important;
@@ -65,7 +65,7 @@
         .booth-modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(8, 14, 28, 0.75);
+            background: rgba(var(--d-page-rgb, 8, 14, 28), 0.75);
             backdrop-filter: blur(10px);
             display: none;
             align-items: center;

@@ -3,17 +3,17 @@
    Dark is the summit's look and the default. Light is chosen with the switch in the header
    (data-theme="light" on <html>, saved as "sairh.theme", applied before first paint by Content/js/theme-init.js). */
 :root {
-  --bg: #040816;
-  --deep: #02050e;
-  --secondary: #08112d;
-  --cyan: #38bdf8;
+  --bg: #0a1433;
+  --deep: #071029;
+  --secondary: #111e45;
+  --cyan: #63b9f2;
   --blue: #2563eb;
-  --muted: #94a3b8;
-  --text: #f8fafc;
-  --text-2: #cbd5e1;
-  --line: rgba(255, 255, 255, .12);
-  --glass: rgba(12, 22, 52, .65);
-  --accent-ink: #38bdf8;          /* accent used as text: bright on dark, deeper on light */
+  --muted: #9bacce;
+  --text: #e6eefb;
+  --text-2: #c3d0ea;
+  --line: rgba(160, 190, 240, .14);
+  --glass: rgba(17, 30, 69, .72);
+  --accent-ink: #63b9f2;          /* accent used as text: bright on dark, deeper on light */
   --summit-royal: #000875;
   --summit-sky: #00a4ff;
   --summit-neon: #00e7ff;
@@ -41,6 +41,27 @@
   --summit-track-b: #0e8f99;
   --summit-track-c: #6a45f0;
   color-scheme: light;
+}
+
+/* Dark's softer colours for the values typed into the other stylesheets: they read var(--d-…, light value).
+   These names must never exist in light, so light keeps what it had. */
+:root:not([data-theme="light"]) {
+  --d-deep: #071029; --d-deep-rgb: 7, 16, 41;
+  --d-page: #0a1433; --d-page-rgb: 10, 20, 51;
+  --d-card: #111e45; --d-card-rgb: 17, 30, 69;
+  --d-raised: #172753; --d-raised-rgb: 23, 39, 83;
+  --d-text: #e6eefb; --d-text-rgb: 230, 238, 251;
+  --d-text2: #c3d0ea; --d-text2-rgb: 195, 208, 234;
+  --d-muted: #9bacce; --d-muted-rgb: 155, 172, 206;
+  --d-accent: #63b9f2; --d-accent-rgb: 99, 185, 242;
+  --d-bright: #9ad2f7; --d-bright-rgb: 154, 210, 247;
+  --d-grad-a: #1784d1; --d-grad-a-rgb: 23, 132, 209;
+  --d-grad-b: #2257c9; --d-grad-b-rgb: 34, 87, 201;
+  --d-tint-rgb: 176, 200, 245;      /* white veils and lines take the navy's own hue */
+  --d-line-a: 1.15;
+  --d-shade: rgba(3, 9, 32, .72); --d-shade-rgb: 3, 9, 32;
+  --d-shade-a: .75;                 /* softer shadows */
+  --d-glow: .55;                    /* quieter glows */
 }
 
 /* The header switch: the same two-part pill as the app's Light / Dark control. */

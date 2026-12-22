@@ -9,8 +9,8 @@
             margin: 20px 0;
         }
         .speakers-modal-meta-item {
-            background: rgba(4, 8, 22, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(var(--d-page-rgb, 4, 8, 22), 0.6);
+            border: 1px solid rgba(var(--d-tint-rgb, 255, 255, 255), calc(0.08 * var(--d-line-a, 1)));
             border-radius: 12px;
             padding: 12px 16px;
         }
@@ -27,7 +27,7 @@
         }
         .speakers-modal-meta-val {
             font-size: 0.92rem;
-            color: #ffffff;
+            color: var(--d-text, #ffffff);
             font-weight: 600;
             margin: 0;
         }
@@ -64,7 +64,7 @@
             transform: translateY(-50%) !important;
             right: 20px !important;
             left: auto !important;
-            color: #38bdf8 !important;
+            color: var(--d-accent, #38bdf8) !important;
             font-size: 1.15rem !important;
             line-height: 1 !important;
             pointer-events: none !important;
@@ -80,10 +80,10 @@
         .speakers-search-input {
             width: 100% !important;
             height: 52px !important;
-            background: rgba(4, 8, 22, 0.75) !important;
+            background: rgba(var(--d-page-rgb, 4, 8, 22), 0.75) !important;
             border: 1px solid var(--lg-glass-border) !important;
             border-radius: 16px !important;
-            color: #ffffff !important;
+            color: var(--d-text, #ffffff) !important;
             padding-left: 48px !important;
             padding-right: 54px !important;
             padding-top: 12px !important;

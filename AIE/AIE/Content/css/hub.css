@@ -13,7 +13,7 @@ html[dir="rtl"] #content .hub h2.hub-h { letter-spacing: 0 !important; line-heig
 #content .hub .hub-lead { margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--text-2) !important; }
 
 /* the bar ------------------------------------------------------------ */
-.hub-bar { padding: clamp(16px, 2.4vw, 28px); border-radius: 24px; background: var(--glass); border: 1px solid var(--line); box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .6); }
+.hub-bar { padding: clamp(16px, 2.4vw, 28px); border-radius: 24px; background: var(--glass); border: 1px solid var(--line); box-shadow: 0 24px 60px -30px rgba(var(--d-shade-rgb, 0, 0, 0), calc(.6 * var(--d-shade-a, 1))); }
 .hub-top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .hub-top > * { align-self: center; }
 .hub-days { display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px; border: 1px solid var(--line); background: rgba(127, 140, 170, .1); }
@@ -42,7 +42,7 @@ html[dir="rtl"] #content .hub h2.hub-h { letter-spacing: 0 !important; line-heig
 .hub-block.narrow i { position: absolute; inset-inline-start: calc(100% + 8px); inset-block-start: 50%; translate: 0 -50%; overflow: visible; }
 .hub-block.narrow.bare i { display: none; }
 .hub-block.narrow.flip i { inset-inline-start: auto; inset-inline-end: calc(100% + 8px); }
-.hub-block.k-ceremony, .hub-block.k-closing, .hub-block.k-showcase { background: rgba(56, 189, 248, .16); border-color: rgba(56, 189, 248, .4); }
+.hub-block.k-ceremony, .hub-block.k-closing, .hub-block.k-showcase { background: rgba(var(--d-accent-rgb, 56, 189, 248), .16); border-color: rgba(var(--d-accent-rgb, 56, 189, 248), .4); }
 .hub-rows { display: grid; gap: 10px; }
 .hub-row { display: grid; grid-template-columns: var(--gut) minmax(0, 1fr); align-items: center; min-height: 30px; }
 .hub-rowName { position: sticky; inset-inline-start: 0; z-index: 2; justify-self: start; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; width: calc(var(--gut) - 12px); height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); background: color-mix(in srgb, var(--c) 18%, var(--bg)); color: var(--text); }
@@ -56,7 +56,7 @@ html[dir="rtl"] #content .hub h2.hub-h { letter-spacing: 0 !important; line-heig
 .hub-tick { position: absolute; inset-block-start: 0; inset-inline-start: var(--x); width: 1px; height: 6px; background: var(--muted); opacity: .7; }
 .hub-tick i { position: absolute; inset-block-start: 9px; inset-inline-start: 0; translate: calc(var(--dir) * -50%) 0; font-style: normal; font-size: .71875rem; line-height: 1; white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
 .hub-marker { position: absolute; inset-block: 0; inset-inline: var(--gut) 26px; pointer-events: none; }
-.hub-marker i { position: absolute; inset-block: 22px 28px; inset-inline-start: calc(var(--p, 0) * 100%); width: 2px; margin-inline-start: -1px; border-radius: 2px; background: var(--summit-neon); box-shadow: 0 0 12px 1px rgba(0, 231, 255, .65); }
+.hub-marker i { position: absolute; inset-block: 22px 28px; inset-inline-start: calc(var(--p, 0) * 100%); width: 2px; margin-inline-start: -1px; border-radius: 2px; background: var(--summit-neon); box-shadow: 0 0 12px 1px rgba(var(--d-accent-rgb, 0, 231, 255), calc(.65 * var(--d-glow, 1))); }
 :root[data-theme="light"] .hub-marker i { background: #0284c7; box-shadow: 0 0 10px rgba(2, 132, 199, .5); }
 .hub-marker b { position: absolute; inset-block-start: 0; inset-inline-start: calc(var(--p, 0) * 100%); translate: calc(var(--dir) * -50%) 0; padding: 3px 8px; border-radius: 999px; font-size: .71875rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; background: var(--summit-neon); color: #02050e; white-space: nowrap; }
 :root[data-theme="light"] .hub-marker b { background: #0284c7; color: #fff; }
@@ -73,7 +73,7 @@ html[dir="rtl"] #content .hub h2.hub-h { letter-spacing: 0 !important; line-heig
 .hub .hub-now.live { background: linear-gradient(165deg, color-mix(in srgb, var(--c) 26%, transparent), color-mix(in srgb, var(--c) 6%, transparent) 70%); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); transition: transform .2s ease, border-color .2s ease; }
 .hub .hub-now.live:hover { transform: translateY(-2px); border-color: var(--c); color: var(--text); }
 .hub .hub-now.idle { align-items: flex-start; justify-content: center; min-height: 9.5rem; border: 1px dashed var(--line); gap: 6px; }
-.hub-pill { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 3px 10px; border-radius: 999px; font-size: .75rem; font-weight: 800; background: var(--c); color: #fff; }
+.hub-pill { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 3px 10px; border-radius: 999px; font-size: .75rem; font-weight: 800; background: var(--c); color: var(--d-text, #fff); }
 :root:not([data-theme="light"]) .hub-pill { color: #02050e; }
 .hub-pill i { position: relative; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .hub-pill i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; animation: hubPing 1.8s ease-out infinite; }
@@ -209,7 +209,7 @@ html[dir="rtl"] .hub-prog i { transform-origin: 100% 50%; }
 @keyframes hubFade { from { opacity: 0; } to { opacity: 1; } }
 
 /* ==== 2027 identity pass: gradient glass, fading stripes, no coloured edge lines ==== */
-.hub { --stripes: repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 2px, transparent 2px 12px); }
+.hub { --stripes: repeating-linear-gradient(90deg, rgba(var(--d-tint-rgb, 255, 255, 255), .12) 0 2px, transparent 2px 12px); }
 :root[data-theme="light"] .hub { --stripes: repeating-linear-gradient(90deg, rgba(20,80,200,.1) 0 2px, transparent 2px 12px); }
 .hub-bar { position: relative; overflow: hidden; background: linear-gradient(160deg, color-mix(in srgb, var(--summit-sky) 14%, var(--glass)), var(--glass) 55%); }
 .hub-bar::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 140px; pointer-events: none; background: var(--stripes); -webkit-mask-image: linear-gradient(180deg, #000, transparent); mask-image: linear-gradient(180deg, #000, transparent); opacity: .7; }

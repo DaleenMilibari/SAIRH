@@ -4,14 +4,14 @@
    ========================================================================== */
 
 :root {
-  --chat-bg: rgba(6, 13, 36, 0.95);
-  --chat-surface: rgba(14, 28, 66, 0.78);
-  --chat-border: rgba(56, 189, 248, 0.28);
-  --chat-cyan: #38bdf8;
-  --chat-cyan-glow: rgba(56, 189, 248, 0.35);
-  --chat-blue: #2563eb;
-  --chat-text: #f8fafc;
-  --chat-text-muted: #94a3b8;
+  --chat-bg: rgba(var(--d-card-rgb, 6, 13, 36), 0.95);
+  --chat-surface: rgba(var(--d-raised-rgb, 14, 28, 66), 0.78);
+  --chat-border: rgba(var(--d-accent-rgb, 56, 189, 248), 0.28);
+  --chat-cyan: var(--d-accent, #38bdf8);
+  --chat-cyan-glow: rgba(var(--d-accent-rgb, 56, 189, 248), calc(0.35 * var(--d-glow, 1)));
+  --chat-blue: var(--d-grad-b, #2563eb);
+  --chat-text: var(--d-text, #f8fafc);
+  --chat-text-muted: var(--d-muted, #94a3b8);
   --chat-font-en: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --chat-font-ar: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
@@ -31,13 +31,13 @@
 
 /* Attention Pill / Call-to-action */
 .sairh-chat-fab-pill {
-  background: rgba(8, 17, 45, 0.88);
+  background: rgba(var(--d-card-rgb, 8, 17, 45), 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(56, 189, 248, 0.32);
+  border: 1px solid rgba(var(--d-accent-rgb, 56, 189, 248), 0.32);
   border-radius: 9999px;
   padding: 8px 16px;
-  color: #ffffff;
+  color: var(--d-text, #ffffff);
   font-size: 0.82rem;
   font-weight: 500;
   margin-right: 12px;
@@ -45,16 +45,16 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 16px rgba(56, 189, 248, 0.2);
+  box-shadow: 0 8px 24px rgba(var(--d-shade-rgb, 0, 0, 0), calc(0.45 * var(--d-shade-a, 1))), 0 0 16px rgba(var(--d-accent-rgb, 56, 189, 248), calc(0.2 * var(--d-glow, 1)));
   user-select: none;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
 }
 
 .sairh-chat-fab-pill:hover {
-  background: rgba(14, 28, 66, 0.95);
+  background: rgba(var(--d-raised-rgb, 14, 28, 66), 0.95);
   border-color: var(--chat-cyan);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(56, 189, 248, 0.35);
+  box-shadow: 0 10px 28px rgba(var(--d-shade-rgb, 0, 0, 0), calc(0.55 * var(--d-shade-a, 1))), 0 0 22px rgba(var(--d-accent-rgb, 56, 189, 248), calc(0.35 * var(--d-glow, 1)));
   transform: translateY(-2px);
 }
 
@@ -77,7 +77,7 @@
   width: 58px;
   height: 58px;
   border-radius: 50%;
-  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  border: 1.5px solid rgba(var(--d-accent-rgb, 56, 189, 248), 0.45);
   background: linear-gradient(135deg, #0284c7 0%, #1e40af 100%);
   color: #ffffff;
   display: flex;
@@ -85,7 +85,7 @@
   justify-content: center;
   cursor: pointer;
   outline: none;
-  box-shadow: 0 10px 28px rgba(2, 132, 199, 0.45), 0 0 20px rgba(56, 189, 248, 0.3);
+  box-shadow: 0 10px 28px rgba(2, 132, 199, 0.45), 0 0 20px rgba(var(--d-accent-rgb, 56, 189, 248), calc(0.3 * var(--d-glow, 1)));
   position: relative;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   animation: sairhFabPulse 3s infinite ease-in-out;
@@ -93,8 +93,8 @@
 
 .sairh-chat-fab:hover {
   transform: translateY(-3px) scale(1.06);
-  border-color: #67e8f9;
-  box-shadow: 0 14px 34px rgba(56, 189, 248, 0.55), 0 0 28px rgba(56, 189, 248, 0.45);
+  border-color: var(--d-bright, #67e8f9);
+  box-shadow: 0 14px 34px rgba(var(--d-accent-rgb, 56, 189, 248), calc(0.55 * var(--d-glow, 1))), 0 0 28px rgba(var(--d-accent-rgb, 56, 189, 248), calc(0.45 * var(--d-glow, 1)));
 }
 
 .sairh-chat-fab:active {
@@ -103,13 +103,13 @@
 
 @keyframes sairhFabPulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55), 0 8px 24px rgba(2, 132, 199, 0.45);
+    box-shadow: 0 0 0 0 rgba(var(--d-accent-rgb, 56, 189, 248), calc(0.55 * var(--d-glow, 1))), 0 8px 24px rgba(2, 132, 199, 0.45);
   }
   70% {
-    box-shadow: 0 0 0 16px rgba(56, 189, 248, 0), 0 8px 24px rgba(2, 132, 199, 0.45);
+    box-shadow: 0 0 0 16px rgba(var(--d-accent-rgb, 56, 189, 248), calc(0 * var(--d-glow, 1))), 0 8px 24px rgba(2, 132, 199, 0.45);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0), 0 8px 24px rgba(2, 132, 199, 0.45);
+    box-shadow: 0 0 0 0 rgba(var(--d-accent-rgb, 56, 189, 248), calc(0 * var(--d-glow, 1))), 0 8px 24px rgba(2, 132, 199, 0.45);
   }
 }
 
@@ -126,7 +126,7 @@
 .sairh-icon-close {
   position: absolute;
   font-size: 24px;
-  color: #ffffff;
+  color: var(--d-text, #ffffff);
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
@@ -154,14 +154,14 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #38bdf8;
+  background: var(--d-accent, #38bdf8);
   color: #040816;
   font-size: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid #040816;
-  box-shadow: 0 0 8px #38bdf8;
+  border: 2px solid var(--d-page, #040816);
+  box-shadow: 0 0 8px rgba(var(--d-accent-rgb, 56, 189, 248), calc(1 * var(--d-glow, 1)));
 }
 
 /* ==========================================================================
@@ -181,7 +181,7 @@
   -webkit-backdrop-filter: blur(28px);
   border: 1px solid var(--chat-border);
   border-radius: 22px;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75), 0 0 35px rgba(56, 189, 248, 0.16);
+  box-shadow: 0 24px 64px rgba(var(--d-shade-rgb, 0, 0, 0), calc(0.75 * var(--d-shade-a, 1))), 0 0 35px rgba(var(--d-accent-rgb, 56, 189, 248), calc(0.16 * var(--d-glow, 1)));
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -200,8 +200,8 @@
 
 /* Header */
 .sairh-chat-header {
-  background: linear-gradient(135deg, rgba(14, 28, 66, 0.92) 0%, rgba(8, 17, 45, 0.95) 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(135deg, rgba(var(--d-raised-rgb, 14, 28, 66), 0.92) 0%, rgba(var(--d-card-rgb, 8, 17, 45), 0.95) 100%);
+  border-bottom: 1px solid rgba(var(--d-tint-rgb, 255, 255, 255), calc(0.08 * var(--d-line-a, 1)));
   padding: 14px 18px;
   display: flex;
   align-items: center;
@@ -218,15 +218,15 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1.5px solid rgba(56, 189, 248, 0.4);
+  background: rgba(var(--d-accent-rgb, 56, 189, 248), 0.12);
+  border: 1.5px solid rgba(var(--d-accent-rgb, 56, 189, 248), 0.4);
   color: var(--chat-cyan);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 19px;
   position: relative;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.25);
+  box-shadow: 0 0 12px rgba(var(--d-accent-rgb, 56, 189, 248), calc(0.25 * var(--d-glow, 1)));
 }
 
 .sairh-chat-status-dot {
@@ -237,7 +237,7 @@
   height: 9px;
   border-radius: 50%;
   background-color: #22c55e;
-  border: 1.5px solid #060d24;
+  border: 1.5px solid var(--d-card, #060d24);
   box-shadow: 0 0 6px #22c55e;
 }
 
@@ -245,7 +245,7 @@
   margin: 0;
   font-size: 0.95rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--d-text, #ffffff);
   letter-spacing: -0.2px;
   line-height: 1.2;
 }
@@ -263,8 +263,8 @@
 }
 
 .sairh-chat-lang-btn {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(var(--d-tint-rgb, 255, 255, 255), 0.06);
+  border: 1px solid rgba(var(--d-accent-rgb, 56, 189, 248), 0.28);
   color: var(--chat-cyan);
   border-radius: 9999px;
   padding: 4px 12px;
@@ -279,10 +279,10 @@
 }
 
 .sairh-chat-lang-btn:hover {
-  background: rgba(56, 189, 248, 0.18);
+  background: rgba(var(--d-accent-rgb, 56, 189, 248), 0.18);
   border-color: var(--chat-cyan);
-  color: #ffffff;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+  color: var(--d-text, #ffffff);
+  box-shadow: 0 0 12px rgba(var(--d-accent-rgb, 56, 189, 248), calc(0.3 * var(--d-glow, 1)));
 }
 
 .sairh-chat-close-btn {
@@ -290,8 +290,8 @@
   height: 44px;
   flex: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(var(--d-tint-rgb, 255, 255, 255), 0.05);
+  border: 1px solid rgba(var(--d-tint-rgb, 255, 255, 255), calc(0.12 * var(--d-line-a, 1)));
   color: var(--chat-text-muted);
   display: flex;
   align-items: center;
@@ -305,7 +305,7 @@
 .sairh-chat-close-btn:hover {
   background: rgba(239, 68, 68, 0.2);
   border-color: rgba(239, 68, 68, 0.4);
-  color: #ffffff;
+  color: var(--d-text, #ffffff);
 }
 
 /* Quick Notice Banner */
@@ -338,11 +338,11 @@
   background: transparent;
 }
 .sairh-chat-messages::-webkit-scrollbar-thumb {
-  background: rgba(56, 189, 248, 0.25);
+  background: rgba(var(--d-accent-rgb, 56, 189, 248), 0.25);
   border-radius: 4px;
 }
 .sairh-chat-messages::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 189, 248, 0.5);
+  background: rgba(var(--d-accent-rgb, 56, 189, 248), 0.5);
 }
 
 /* Bot Message */
@@ -366,13 +366,13 @@
 
 .sairh-bubble-bot {
   background: var(--chat-surface);
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  border: 1px solid rgba(var(--d-accent-rgb, 56, 189, 248), 0.2);
   color: var(--chat-text);
   border-radius: 16px 16px 16px 4px;
   padding: 11px 14px;
   font-size: 0.86rem;
   line-height: 1.55;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 16px rgba(var(--d-shade-rgb, 0, 0, 0), calc(0.3 * var(--d-shade-a, 1)));
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -388,14 +388,14 @@
 }
 
 .sairh-bubble-user {
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: linear-gradient(135deg, #0284c7 0%, var(--d-grad-b, #2563eb) 100%);
+  border: 1px solid rgba(var(--d-accent-rgb, 56, 189, 248), 0.35);
   color: #ffffff;
   border-radius: 16px 16px 4px 16px;
   padding: 11px 14px;
   font-size: 0.86rem;
   line-height: 1.55;
-  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 4px 16px rgba(var(--d-grad-b-rgb, 37, 99, 235), calc(0.35 * var(--d-glow, 1)));
   white-space: pre-wrap;
   word-break: break-word;
 }
@@ -407,8 +407,8 @@
 
 /* FAQ Buttons Box */
 .sairh-faq-box {
-  background: rgba(12, 22, 52, 0.65);
-  border: 1px solid rgba(56, 189, 248, 0.22);
+  background: rgba(var(--d-card-rgb, 12, 22, 52), 0.65);
+  border: 1px solid rgba(var(--d-accent-rgb, 56, 189, 248), 0.22);
   border-radius: 14px;
   padding: 10px 12px;
   margin-top: 4px;
@@ -434,9 +434,9 @@
 }
 
 .sairh-faq-btn {
-  background: rgba(14, 28, 66, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  color: #e2e8f0;
+  background: rgba(var(--d-raised-rgb, 14, 28, 66), 0.65);
+  border: 1px solid rgba(var(--d-tint-rgb, 255, 255, 255), calc(0.09 * var(--d-line-a, 1)));
+  color: var(--d-text, #e2e8f0);
   border-radius: 10px;
   min-height: 44px;
   padding: 10px 14px;
@@ -453,28 +453,28 @@
 }
 
 .sairh-faq-btn:hover {
-  background: rgba(56, 189, 248, 0.16);
-  border-color: rgba(56, 189, 248, 0.45);
-  color: #ffffff;
+  background: rgba(var(--d-accent-rgb, 56, 189, 248), 0.16);
+  border-color: rgba(var(--d-accent-rgb, 56, 189, 248), 0.45);
+  color: var(--d-text, #ffffff);
   transform: translateX(3px);
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.2);
+  box-shadow: 0 0 14px rgba(var(--d-accent-rgb, 56, 189, 248), calc(0.2 * var(--d-glow, 1)));
 }
 
 .sairh-faq-btn-outline {
-  border-color: rgba(56, 189, 248, 0.28);
-  color: #38bdf8;
+  border-color: rgba(var(--d-accent-rgb, 56, 189, 248), 0.28);
+  color: var(--d-accent, #38bdf8);
 }
 
 .sairh-faq-btn-back {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(var(--d-tint-rgb, 255, 255, 255), 0.04);
+  border-color: rgba(var(--d-tint-rgb, 255, 255, 255), calc(0.14 * var(--d-line-a, 1)));
   color: var(--chat-text-muted);
   justify-content: flex-start;
 }
 
 .sairh-faq-btn-back:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--d-text, #ffffff);
+  background: rgba(var(--d-tint-rgb, 255, 255, 255), 0.08);
 }
 
 .sairh-faq-icon {
@@ -514,15 +514,15 @@
    ========================================================================== */
 .sairh-chat-footer {
   padding: 12px 14px 12px;
-  background: rgba(8, 17, 45, 0.96);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(var(--d-card-rgb, 8, 17, 45), 0.96);
+  border-top: 1px solid rgba(var(--d-tint-rgb, 255, 255, 255), calc(0.08 * var(--d-line-a, 1)));
 }
 
 .sairh-chat-input-bar {
   display: flex;
   align-items: center;
-  background: rgba(4, 8, 22, 0.85);
-  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(var(--d-page-rgb, 4, 8, 22), 0.85);
+  border: 1px solid rgba(var(--d-accent-rgb, 56, 189, 248), 0.28);
   border-radius: 28px;
   padding: 4px 6px 4px 14px;
   transition: all 0.2s ease;
@@ -530,7 +530,7 @@
 
 .sairh-chat-input-bar:focus-within {
   border-color: var(--chat-cyan);
-  box-shadow: 0 0 16px rgba(56, 189, 248, 0.28);
+  box-shadow: 0 0 16px rgba(var(--d-accent-rgb, 56, 189, 248), calc(0.28 * var(--d-glow, 1)));
 }
 
 .sairh-chat-input-bar input,
@@ -543,7 +543,7 @@
   box-shadow: none !important;
   border-radius: 0 !important;
   outline: none !important;
-  color: #ffffff !important;
+  color: var(--d-text, #ffffff) !important;
   font-size: 0.86rem;
   padding: 6px 4px !important;
   font-family: inherit;
@@ -568,7 +568,7 @@
   height: 36px;
   border-radius: 50%;
   border: none;
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #0284c7 0%, var(--d-grad-b, #2563eb) 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -582,7 +582,7 @@
 
 .sairh-chat-send-btn:hover:not(:disabled) {
   transform: scale(1.08);
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.5);
+  box-shadow: 0 0 14px rgba(var(--d-accent-rgb, 56, 189, 248), calc(0.5 * var(--d-glow, 1)));
 }
 
 .sairh-chat-send-btn:disabled {
@@ -792,40 +792,40 @@ html[dir="rtl"] .sairh-chat-fab-badge { right: auto !important; left: 3px !impor
 html body .sairh-chat-window {
   right: 24px; bottom: 96px; width: 392px; height: min(640px, calc(100dvh - 190px)); max-height: calc(100dvh - 190px);
   border-radius: 26px; border: 1px solid rgba(130, 175, 255, .26);
-  background: linear-gradient(180deg, #0a1a7a 0%, #06123f 22%, #050b2a 100%);
-  box-shadow: 0 28px 70px -18px rgba(0, 30, 140, .8), 0 0 0 1px rgba(2, 8, 40, .4), 0 0 40px rgba(37, 99, 235, .22);
+  background: linear-gradient(180deg, #0a1a7a 0%, var(--d-card, #06123f) 22%, var(--d-page, #050b2a) 100%);
+  box-shadow: 0 28px 70px -18px rgba(0, 30, 140, .8), 0 0 0 1px rgba(var(--d-page-rgb, 2, 8, 40), .4), 0 0 40px rgba(var(--d-grad-b-rgb, 37, 99, 235), calc(.22 * var(--d-glow, 1)));
 }
 html[dir="rtl"] body .sairh-chat-window { right: auto; left: 24px; }
 html body .sairh-chat-header { position: relative; padding: 16px 18px; border-bottom: 0; overflow: hidden;
   background: linear-gradient(115deg, #0b2bb0 0%, #1d55e8 60%, #1b8cf0 100%); }
 html body .sairh-chat-header::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
-  background: repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 2px, transparent 2px 14px); -webkit-mask-image: linear-gradient(90deg, #000, transparent 75%); mask-image: linear-gradient(90deg, #000, transparent 75%); }
+  background: repeating-linear-gradient(90deg, rgba(var(--d-tint-rgb, 255, 255, 255), .12) 0 2px, transparent 2px 14px); -webkit-mask-image: linear-gradient(90deg, #000, transparent 75%); mask-image: linear-gradient(90deg, #000, transparent 75%); }
 .sairh-chat-header > * { position: relative; }
-html body .sairh-chat-avatar { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.16) url("../images/brand/sairh-mark.svg") center / 26px no-repeat; border: 1px solid rgba(255,255,255,.35); box-shadow: 0 0 18px rgba(130,190,255,.45); }
+html body .sairh-chat-avatar { width: 44px; height: 44px; border-radius: 50%; background: rgba(var(--d-tint-rgb, 255, 255, 255), .16) url("../images/brand/sairh-mark.svg") center / 26px no-repeat; border: 1px solid rgba(var(--d-tint-rgb, 255, 255, 255), calc(.35 * var(--d-line-a, 1))); box-shadow: 0 0 18px rgba(130,190,255,.45); }
 html body .sairh-chat-avatar > i { display: none; }
-html body .sairh-chat-title { color: #fff; font-size: 1.02rem; font-weight: 800; letter-spacing: 0; }
-html body .sairh-chat-status { color: rgba(255,255,255,.85); }
-html body .sairh-chat-lang-btn, html body .sairh-chat-close-btn { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); color: #fff; }
-html body .sairh-chat-lang-btn:hover, html body .sairh-chat-close-btn:hover { background: rgba(255,255,255,.26); color: #fff; }
+html body .sairh-chat-title { color: var(--d-text, #fff); font-size: 1.02rem; font-weight: 800; letter-spacing: 0; }
+html body .sairh-chat-status { color: rgba(var(--d-text-rgb, 255, 255, 255), .85); }
+html body .sairh-chat-lang-btn, html body .sairh-chat-close-btn { background: rgba(var(--d-tint-rgb, 255, 255, 255), .14); border: 1px solid rgba(var(--d-tint-rgb, 255, 255, 255), calc(.3 * var(--d-line-a, 1))); color: var(--d-text, #fff); }
+html body .sairh-chat-lang-btn:hover, html body .sairh-chat-close-btn:hover { background: rgba(var(--d-tint-rgb, 255, 255, 255), .26); color: var(--d-text, #fff); }
 html body .sairh-chat-messages { padding: 18px 16px; gap: 12px; }
 html body .sairh-bot-badge { color: #8fc2ff; font-size: .72rem; }
-html body .sairh-bubble-bot { background: rgba(255,255,255,.07); border: 1px solid rgba(160,200,255,.18); border-radius: 18px 18px 18px 6px; color: #eef4ff; box-shadow: none; padding: 12px 15px; line-height: 1.65; }
-html body .sairh-bubble-user { background: linear-gradient(135deg, #2f6bff 0%, #1d3fb8 100%); border: 0; border-radius: 18px 18px 6px 18px; box-shadow: 0 8px 20px -8px rgba(37, 99, 235, .8); padding: 12px 15px; }
+html body .sairh-bubble-bot { background: rgba(var(--d-tint-rgb, 255, 255, 255), .07); border: 1px solid rgba(160,200,255,.18); border-radius: 18px 18px 18px 6px; color: #eef4ff; box-shadow: none; padding: 12px 15px; line-height: 1.65; }
+html body .sairh-bubble-user { background: linear-gradient(135deg, var(--d-grad-b, #2f6bff) 0%, #1d3fb8 100%); border: 0; border-radius: 18px 18px 6px 18px; box-shadow: 0 8px 20px -8px rgba(var(--d-grad-b-rgb, 37, 99, 235), calc(.8 * var(--d-glow, 1))); padding: 12px 15px; }
 html body .sairh-faq-box { background: none; border: 0; padding: 0; margin-top: 2px; }
 html body .sairh-faq-box-title { color: #8fc2ff; font-size: .74rem; font-weight: 700; margin: 0 2px 8px; }
 html body .sairh-faq-grid { gap: 8px; }
-html body .sairh-faq-btn { background: rgba(255,255,255,.06); border: 1px solid rgba(160,200,255,.2); border-radius: 14px; padding: 12px 14px; color: #eef4ff; font-weight: 600; line-height: 1.45; transition: transform .2s ease, background-color .2s ease, border-color .2s ease; }
-html body .sairh-faq-btn:hover { background: rgba(47,107,255,.28); border-color: rgba(143,194,255,.7); color: #fff; transform: translateY(-1px); }
+html body .sairh-faq-btn { background: rgba(var(--d-tint-rgb, 255, 255, 255), .06); border: 1px solid rgba(160,200,255,.2); border-radius: 14px; padding: 12px 14px; color: #eef4ff; font-weight: 600; line-height: 1.45; transition: transform .2s ease, background-color .2s ease, border-color .2s ease; }
+html body .sairh-faq-btn:hover { background: rgba(47,107,255,.28); border-color: rgba(143,194,255,.7); color: var(--d-text, #fff); transform: translateY(-1px); }
 html body .sairh-faq-btn-back { justify-content: center; background: transparent; border-style: dashed; color: #b9d3ff; }
 html body .sairh-faq-btn-back .sairh-faq-icon { display: none; }
 html body .sairh-faq-icon { color: #8fc2ff; }
-html body .sairh-chat-footer { padding: 12px 14px 14px; background: linear-gradient(0deg, rgba(5,11,42,.95), rgba(5,11,42,0)); border-top: 0; }
-html body .sairh-chat-input-bar { background: rgba(255,255,255,.08); border: 1px solid rgba(160,200,255,.28); border-radius: 999px; padding: 5px 6px 5px 16px; }
+html body .sairh-chat-footer { padding: 12px 14px 14px; background: linear-gradient(0deg, rgba(var(--d-page-rgb, 5, 11, 42), .95), rgba(var(--d-page-rgb, 5, 11, 42), 0)); border-top: 0; }
+html body .sairh-chat-input-bar { background: rgba(var(--d-tint-rgb, 255, 255, 255), .08); border: 1px solid rgba(160,200,255,.28); border-radius: 999px; padding: 5px 6px 5px 16px; }
 html[dir="rtl"] body .sairh-chat-input-bar, .sairh-chat-window[dir="rtl"] .sairh-chat-input-bar { padding: 5px 16px 5px 6px; }
 html body .sairh-chat-input-bar:focus-within { border-color: #8fc2ff; box-shadow: 0 0 0 3px rgba(143,194,255,.22); }
-html body .sairh-chat-input { color: #fff; }
+html body .sairh-chat-input { color: var(--d-text, #fff); }
 html body .sairh-chat-input::placeholder { color: #9db6e6; }
-html body .sairh-chat-send-btn { width: 40px; height: 40px; background: linear-gradient(135deg, #2f6bff, #1d3fb8); box-shadow: 0 6px 16px -4px rgba(37,99,235,.8); }
+html body .sairh-chat-send-btn { width: 40px; height: 40px; background: linear-gradient(135deg, var(--d-grad-b, #2f6bff), #1d3fb8); box-shadow: 0 6px 16px -4px rgba(var(--d-grad-b-rgb, 37, 99, 235), calc(.8 * var(--d-glow, 1))); }
 
 /* Light: pale glass, the same blue header */
 html[data-theme="light"] body .sairh-chat-window { background: linear-gradient(180deg, #ffffff 0%, #eef5ff 100%); border-color: rgba(20, 70, 170, .18); box-shadow: 0 28px 60px -22px rgba(20, 70, 170, .55), 0 0 0 1px rgba(255,255,255,.8); }

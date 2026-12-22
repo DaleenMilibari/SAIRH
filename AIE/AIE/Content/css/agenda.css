@@ -4,7 +4,7 @@
 /* html and body both hide sideways overflow, which makes body a scroll box and stops the hall headings staying put */
 body:has(#program-schedule) { overflow: visible !important; }
 #content #program-schedule h2.ag-heading { display: block !important; margin: 0 0 24px !important; text-align: center !important; font-size: clamp(1.6rem, 3vw, 2.25rem) !important; font-weight: 800 !important; line-height: 1.25 !important; color: var(--text) !important; text-shadow: none !important; }
-.ag { --card: rgba(14, 28, 66, .55); --soft: rgba(127, 140, 170, .12); --time: 5.25rem; --gap: 12px; }
+.ag { --card: rgba(var(--d-raised-rgb, 14, 28, 66), .55); --soft: rgba(127, 140, 170, .12); --time: 5.25rem; --gap: 12px; }
 :root[data-theme="light"] .ag { --card: #fff; --soft: rgba(8, 17, 45, .05); }
 .ag [data-t="A"], .ag-dialog[data-t="A"] { --c: var(--summit-track-a); }
 .ag [data-t="B"], .ag-dialog[data-t="B"] { --c: var(--summit-track-b); }
@@ -98,7 +98,7 @@ body:has(#program-schedule) { overflow: visible !important; }
 /* one talk, opened */
 .ag-dialog { width: min(720px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 1px solid var(--line); border-radius: 26px; background: var(--secondary); color: var(--text); overflow: auto; scrollbar-width: none; }
 .ag-dialog::-webkit-scrollbar { display: none; }
-.ag-dialog::backdrop { background: rgba(2, 5, 14, .72); }
+.ag-dialog::backdrop { background: rgba(var(--d-deep-rgb, 2, 5, 14), .72); }
 .ag-card { position: relative; display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 24px; align-items: center; padding: 30px; }
 .ag-person { display: grid; justify-items: center; align-content: center; gap: 6px; text-align: center; }
 #content ~ .ag-dialog p, .ag-dialog p { margin: 0; line-height: 1.4; }
@@ -162,7 +162,7 @@ html[dir="rtl"] .ag .ag-track { padding-block: 1px 7px; }
 }
 
 /* ==== 2027 identity: no coloured edge lines. Hall = gradient tile with fading stripes; talk = quiet tint of its hall ==== */
-.ag { --stripes: repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 2px, transparent 2px 12px); }
+.ag { --stripes: repeating-linear-gradient(90deg, rgba(var(--d-tint-rgb, 255, 255, 255), .12) 0 2px, transparent 2px 12px); }
 :root[data-theme="light"] .ag { --stripes: repeating-linear-gradient(90deg, rgba(20,80,200,.1) 0 2px, transparent 2px 12px); }
 .ag .ag-hall { position: relative; overflow: hidden; border-block-end: 0; padding: 12px 14px; isolation: isolate;
   background: linear-gradient(150deg, color-mix(in srgb, var(--c) 46%, var(--bg)), color-mix(in srgb, var(--c) 12%, var(--bg)) 85%);
