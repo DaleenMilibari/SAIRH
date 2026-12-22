@@ -204,6 +204,7 @@
 
         <!-- Core JavaScript Files -->
         <script src="<%= ResolveUrl("~/Content/js/jquery.min.js") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/jquery-migrate.min.js") %>"></script><%-- keeps the template's older jQuery plugins working on jQuery 3.7 (SEC-2) --%>
         <script src="<%= ResolveUrl("~/Content/js/popper.min.js") %>"></script>
         <script src="<%= ResolveUrl("~/Content/js/bootstrap.min.js") %>"></script>
         <script src="<%= ResolveUrl("~/Content/js/easing.js") %>"></script>
