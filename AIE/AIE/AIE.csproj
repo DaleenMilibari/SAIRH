@@ -163,7 +163,6 @@
     <Content Include="Publication.aspx" />
     <Content Include="Schedules.aspx" />
     <Content Include="Sponsors.aspx" />
-    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <Content Include="Scripts\dashboard.js" />
     <Content Include="Scripts\scroll-reveal.js" />
     <Content Include="Scripts\hero-slider.js" />
