@@ -35,18 +35,10 @@
                             </div>
                         </div>
                         <div class="contact-channel-item">
-                            <div class="contact-channel-icon"><i class="bi bi-telephone"></i></div>
-                            <div>
-                                <div class="contact-channel-label">الهاتف</div>
-                                <div class="contact-channel-val"><a href="tel:0569791093" dir="ltr">0569791093</a></div>
-                            </div>
-                        </div>
-
-                        <div class="contact-channel-item">
                             <div class="contact-channel-icon"><i class="bi bi-twitter-x"></i></div>
                             <div>
                                 <div class="contact-channel-label">الحساب الرسمي على منصة X</div>
-                                <div class="contact-channel-val"><a href="https://twitter.com/IAU_VPSRI" target="_blank">@IAU_VPSRI</a></div>
+                                <div class="contact-channel-val"><a href="https://twitter.com/IAU_VPSRI" target="_blank" dir="ltr">@IAU_VPSRI</a></div>
                             </div>
                         </div>
 

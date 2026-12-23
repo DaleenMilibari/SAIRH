@@ -50,3 +50,6 @@ AIE/AIE/.certs/
 *.pem
 *.key
 *.pfx
+
+# The Gemini key: filled in on the server copy, never committed
+Keys.config

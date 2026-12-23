@@ -166,8 +166,10 @@ html[data-theme="light"] #content .alliances-ribbon .alliance-point-icon i { col
 :root[data-theme="light"] #content .cyan-glow-btn { color: #fff !important; }
 /* the old theme gave the royal quote a second bar */
 #royal-vision blockquote { border: 0 !important; }
-#royal-vision .royal-quote-text-ar { font-family: Cairo, sans-serif !important; font-style: normal !important; }
+#royal-vision .royal-quote-text { font-family: Cairo, sans-serif !important; }
+#royal-vision .royal-quote-text-ar { font-style: normal !important; }
 #royal-vision .royal-source { margin: 6px 0 0; font-size: .875rem; line-height: 1.7; color: var(--d-text2, #cbd5e1); }
+#royal-vision .royal-author-title .d-block { line-height: 1.85; text-wrap: balance; }
 /* Light: the floor plan is a light drawing too (the SVG's own colours are attributes, so CSS wins) */
 :root[data-theme="light"] .sitemap-canvas-card { background: #fff !important; border: 1px solid rgba(8, 17, 45, .12) !important; box-shadow: 0 18px 36px -28px rgba(11, 22, 48, .55) !important; }
 :root[data-theme="light"] .sitemap-canvas-card { --research-color: #d6ecfa; --research-stroke: #0369a1; --sponsor-color: #d5f2e5; --sponsor-stroke: #047857; }

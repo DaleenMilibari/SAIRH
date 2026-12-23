@@ -90,8 +90,7 @@
                                                     HRH Crown Prince Mohammed bin Salman bin Abdulaziz Al Saud
                                                 </h3>
                                                 <div class="royal-author-title">
-                                                    <i class="bi bi-patch-check-fill ml-1"></i>
-                                                    <span>Crown Prince and Prime Minister</span>
+                                                    <span><span class="d-block">Crown Prince and Prime Minister</span><span class="d-block">Chairman of the Board of Directors of the Saudi Data and AI Authority</span></span>
                                                 </div>
                                                 <p class="royal-source">From His Royal Highness’s address to the Global AI Summit, Riyadh, October 2020</p>
                                             </div>

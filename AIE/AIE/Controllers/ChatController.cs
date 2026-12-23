@@ -25,6 +25,8 @@ namespace AIE.Controllers
         private const int MaxMessageLength = 500;
         // At most 12 questions a minute from one address (the paid AI service sits behind this endpoint).
         private const int MaxAsksPerMinute = 12;
+        // And at most 1,000 a day from everyone together, so nobody can run up the bill.
+        private const int MaxAsksPerDay = 1000;
         private static string _faqsCache = null;
         private static DateTime _faqsCacheTime = DateTime.MinValue;
         private static readonly HttpClient _httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
@@ -68,6 +70,8 @@ namespace AIE.Controllers
             }
 
             // 2. Call Gemini
+            if (RateLimit.Over("chat-day", "everyone", MaxAsksPerDay, TimeSpan.FromDays(1)))
+                return Content((System.Net.HttpStatusCode)429, "The assistant has answered all it can for today. Please try again tomorrow.");
             var aiAnswer = await CallGeminiAsync(request.Message.Trim(), language);
             return Ok(new { answer = aiAnswer, source = "gemini" });
         }
@@ -130,7 +134,7 @@ namespace AIE.Controllers
             }
             var model = WebConfigurationManager.AppSettings["Gemini:Model"]
                 ?? Environment.GetEnvironmentVariable("GEMINI_MODEL")
-                ?? "gemini-3.5-flash";
+                ?? "gemini-3.8-flash";
 
             if (string.IsNullOrWhiteSpace(apiKey))
             {
@@ -149,7 +153,7 @@ namespace AIE.Controllers
                 {
                     new { role = "user", parts = new[] { new { text = userMessage } } }
                 },
-                generationConfig = new { temperature = 0.3, maxOutputTokens = 600 }
+                generationConfig = new { maxOutputTokens = 4096, thinkingConfig = new { thinkingLevel = "low" } }
             };
 
             try
@@ -174,9 +178,10 @@ namespace AIE.Controllers
                         if (candidates != null && candidates.Count > 0)
                         {
                             var parts = candidates[0]?["content"]?["parts"] as JArray;
-                            if (parts != null && parts.Count > 0)
+                            if (parts != null)
                             {
-                                var text = (string)parts[0]?["text"];
+                                // every part of the answer; the model's own thinking is not shown
+                                var text = string.Concat(parts.Where(p => (bool?)p["thought"] != true).Select(p => (string)p["text"]));
                                 if (!string.IsNullOrWhiteSpace(text)) return text.Trim();
                             }
                         }
