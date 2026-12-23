@@ -66,8 +66,8 @@ namespace AIE
                 return;
             }
 
-            var saved = Ado.ContactUsInsert(HttpUtility.HtmlEncode(name), HttpUtility.HtmlEncode(email), mobile, HttpUtility.HtmlEncode(message), ChkNews.Checked);
-            if (saved == null)
+            bool saved = Ado.ContactUsInsert(HttpUtility.HtmlEncode(name), HttpUtility.HtmlEncode(email), mobile, HttpUtility.HtmlEncode(message), ChkNews.Checked);
+            if (!saved)
             {
                 // keep what was typed, and say so, instead of thanking them for a message that was lost
                 divError.Visible = true;

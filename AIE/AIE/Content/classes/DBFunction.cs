@@ -1,78 +1,37 @@
-﻿using System.Data;
+﻿using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.Diagnostics;
 
 namespace DBFunction
 {
-    public class Ado
+    public static class Ado
     {
-        private static string _connString = System.Configuration.ConfigurationManager.ConnectionStrings["AIEConnectionString"].ConnectionString;
-        private static bool _blnError = false;
-        private static string _strError = "";
-
-        public static bool BlnError
+        /// <summary>Saves one Contact page message (dbo.ContactUsInsert). False when it could not be saved.</summary>
+        public static bool ContactUsInsert(string fullName, string email, string mobile, string message, bool newsOptIn)
         {
-            get
+            try
             {
-                if (_blnError == true)
+                var connString = System.Configuration.ConfigurationManager.ConnectionStrings["AIEConnectionString"].ConnectionString;
+                using (var conn = new SqlConnection(connString))
+                using (var cmd = new SqlCommand("dbo.ContactUsInsert", conn) { CommandType = CommandType.StoredProcedure })
                 {
-                    _blnError = false;
+                    cmd.Parameters.Add("@FullName", SqlDbType.NVarChar, 150).Value = fullName;
+                    cmd.Parameters.Add("@Email", SqlDbType.VarChar, 100).Value = email;
+                    cmd.Parameters.Add("@Mobile", SqlDbType.VarChar, 25).Value = (object)mobile ?? DBNull.Value;
+                    cmd.Parameters.Add("@Message", SqlDbType.NVarChar, -1).Value = message;
+                    cmd.Parameters.Add("@NewsOptIn", SqlDbType.Bit).Value = newsOptIn;
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
                     return true;
                 }
-                else
-                {
-                    return false;
-                }
             }
-            set
+            catch (Exception ex) when (ex is SqlException || ex is InvalidOperationException || ex is ArgumentException)
             {
-                //blnError = value;
+                // the visitor is told the message was not sent; the reason stays on the server
+                Trace.TraceError("Contact message not saved: " + ex.Message);
+                return false;
             }
-        }
-
-        public static string StrError
-        {
-            get
-            {
-                if (_strError != "")
-                {
-                    string str = _strError;
-                    _strError = "";
-                    return str;
-                }
-                else
-                {
-                    return "";
-                }
-
-            }
-            set { }
-        }
-
-        public static DataView ContactUsInsert(string FullName, string Email, string Mobile, string Message, bool NewsOptIn)
-        {
-            DBFun.dbFunctions dbFun = new DBFun.dbFunctions(_connString);
-            dbFun.ExecSelectProc("ContactUsInsert", FullName + "#~~#" + Email + "#~~#" + Mobile + "#~~#" + Message + "#~~#" + (NewsOptIn ? "1" : "0"));
-            if (dbFun.blnError)
-            {
-                BlnError = true;
-                _blnError = dbFun.blnError;
-                _strError = dbFun.strError;
-                return null;
-            }
-            return dbFun.DV;
-        }
-
-        public static DataSet LanguagesGet()
-        {
-            DBFun.dbFunctions dbFun = new DBFun.dbFunctions(_connString);
-            dbFun.ExecSelectProc("LanguagesGet", "");
-            if (dbFun.blnError)
-            {
-                BlnError = true;
-                _blnError = dbFun.blnError;
-                _strError = dbFun.strError;
-                return null;
-            }
-            return dbFun.DSet;
         }
     }
 }

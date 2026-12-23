@@ -37,7 +37,7 @@
   },
   {
     "SpeakerID": 5,
-    "FullNameEn": "Dr. Mostafa Youldash",
+    "FullNameEn": "Dr. Mustafa Youldash",
     "FullNameAr": "د. مصطفى يلدش",
     "JobTitleEn": "Assistant Professor, Department Chairperson (Computer Engineering)",
     "JobTitleAr": "أستاذ مساعد، رئيس قسم هندسة الحاسب الآلي",
@@ -109,7 +109,7 @@
   },
   {
     "SpeakerID": 4,
-    "FullNameEn": "Dr. Aseel Aldawood",
+    "FullNameEn": "Dr. Aseel Addawood",
     "FullNameAr": "د. أسيل الداوود",
     "JobTitleEn": "KSA Leader, EMEA AI Center of Excellence",
     "JobTitleAr": "قائد المملكة لمركز التميز للذكاء الاصطناعي في أوروبا والشرق الأوسط وأفريقيا",
@@ -541,7 +541,7 @@
   },
   {
     "SpeakerID": 15,
-    "FullNameEn": "Dr. Abdulkarem Alqahtani",
+    "FullNameEn": "Dr. Abdulkareem Algahtani",
     "FullNameAr": "د. عبدالكريم القحطاني",
     "JobTitleEn": "Lecturer in Medical Ultrasound",
     "JobTitleAr": "محاضر في الموجات فوق الصوتية الطبية",
