@@ -71,6 +71,7 @@ namespace AIE.Ar_Sa
                 divError.InnerHtml = "تعذّر إرسال رسالتك. يُرجى مراسلتنا على Rad-AI@iau.edu.sa.";
                 return;
             }
+            OrganiserMail.Copy(name, email, mobile, message);
             divError.Visible = true;
             divError.Attributes["class"] = "alert alert-success";
             divError.InnerHtml = "تم إرسال رسالتكم بنجاح. شكرًا لتواصلكم مع SAIRH.";

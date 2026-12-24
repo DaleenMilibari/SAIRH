@@ -333,6 +333,7 @@
     <Compile Include="Content\classes\RateLimit.cs" />
     <Compile Include="Content\classes\SpeakerService.cs" />
     <Compile Include="Content\classes\SummitContent.cs" />
+    <Compile Include="Content\classes\OrganiserMail.cs" />
     <Compile Include="Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

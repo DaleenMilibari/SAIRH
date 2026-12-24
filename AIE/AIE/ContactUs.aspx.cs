@@ -75,6 +75,7 @@ namespace AIE
                 divError.InnerHtml = "Your message could not be sent. Please email Rad-AI@iau.edu.sa.";
                 return;
             }
+            OrganiserMail.Copy(name, email, mobile, message);
             divError.Visible = true;
             divError.Attributes["class"] = "alert alert-success";
             divError.InnerHtml = "Your message has been submitted successfully! Thank you for contacting SAIRH 2027.";
