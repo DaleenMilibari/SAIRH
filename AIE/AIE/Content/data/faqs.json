@@ -103,18 +103,11 @@
         "answerEn": "Registration has not opened yet. Details will be announced on this website and in the SAIRH app. For questions, email Rad-AI@iau.edu.sa."
       },
       {
-        "id": "registration_fees",
-        "questionAr": "كم رسوم التسجيل؟",
-        "questionEn": "How much is registration?",
-        "answerAr": "الرسوم المعتمدة بالريال السعودي، شاملة ضريبة القيمة المضافة 15%، على ثلاث فترات: التسجيل المبكر (حتى 10 فبراير 2027)، ثم المسبق (من 11 فبراير حتى 27 مارس)، ثم أثناء القمة (28 و29 مارس).\n\n- الأطباء: 600 / 800 / 1000\n- فنيو الأشعة والمهن الصحية، ومنهم المتخصصون في الذكاء الاصطناعي والتقنية: 300 / 400 / 500\n- خريجو كلية الطب بالجامعة: 300 / 400 / 500\n- طلاب الجامعات: 200 / 250 / 350\n- طلاب ومنسوبو قسم الأشعة بجامعة الإمام عبدالرحمن بن فيصل: مجانًا",
-        "answerEn": "Approved fees in Saudi riyals, including 15% VAT, for three periods: Early Bird (until 10 February 2027), Pre-Registration (11 February to 27 March) and during the summit (28 and 29 March).\n\n- Physicians: 600 / 800 / 1,000\n- Radiographers and allied health professionals, including AI and technology specialists: 300 / 400 / 500\n- IAU College of Medicine graduates: 300 / 400 / 500\n- University students: 200 / 250 / 350\n- Students and staff of the IAU Radiology Department: free"
-      },
-      {
         "id": "registration_includes",
         "questionAr": "ماذا يشمل التسجيل؟",
         "questionEn": "What does registration include?",
-        "answerAr": "تشمل جميع الفئات حضور الجلسات العلمية، وزيارة المعرض المصاحب، وشهادة حضور إلكترونية. أما ساعات التعليم الطبي المستمر (CME) فتُمنح للمستحقين بعد اعتمادها واستيفاء متطلباتها. وستُعلن تفاصيل ورش العمل والوجبات لاحقًا.",
-        "answerEn": "Every category includes the scientific sessions, the exhibition and an electronic certificate of attendance. CME hours for eligible attendees follow once they are accredited and their requirements are met. Workshop and meal details will be announced."
+        "answerAr": "تشمل جميع الفئات حضور الجلسات العلمية، وزيارة المعرض المصاحب، وشهادة حضور إلكترونية. أما ساعات التعليم الطبي المستمر (CME) فتُمنح للمستحقين بعد اعتمادها واستيفاء متطلباتها. وستُعلن تفاصيل ورش العمل والوجبات لاحقًا. وتظهر رسوم التسجيل في تطبيق SAIRH.",
+        "answerEn": "Every category includes the scientific sessions, the exhibition and an electronic certificate of attendance. CME hours for eligible attendees follow once they are accredited and their requirements are met. Workshop and meal details will be announced. Registration fees are shown in the SAIRH app."
       }
     ]
   },
