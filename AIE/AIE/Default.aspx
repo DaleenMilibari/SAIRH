@@ -6,7 +6,7 @@
     <script src="<%= ResolveUrl("~/Content/js/hero-glass.js?v=20261225") %>" defer></script>
     <script src="<%= ResolveUrl("~/Content/js/phone-demo.js?v=20261225") %>" defer></script>
     <link href="<%= ResolveUrl("~/Content/css/hub.css?v=20261225") %>" rel="stylesheet" type="text/css" />
-    <script src="<%= ResolveUrl("~/Content/js/hub.js?v=20261225") %>" defer></script>
+    <script src="<%= ResolveUrl("~/Content/js/hub.js?v=20261226") %>" defer></script>
     <link href="<%= ResolveUrl("~/Content/css/home-sections.css?v=20261225") %>" rel="stylesheet" type="text/css" />
     <script src="<%= ResolveUrl("~/Content/js/home-sections.js?v=20261225") %>" defer></script>
 </asp:Content>
@@ -101,12 +101,12 @@
 
     <!-- Live Summit Session Hub: Content/js/hub.js reads Content/data/agenda.json (built by tools/sync-agenda.mjs) -->
     <section id="dashboard-section" class="hub" aria-labelledby="hubTitle" data-lang="en"
-             data-src="<%= ResolveUrl("~/Content/data/agenda.json?v=20261225") %>"
+             data-src="<%= ResolveUrl("~/api/content/agenda") %>"
              data-photos="<%= ResolveUrl("~/Content/images/speakers/") %>" data-program="Ceremony">
         <div class="container">
             <div class="hub-head">
                 <h2 class="hub-h" id="hubTitle">Live Summit Session Hub</h2>
-                <p class="hub-lead">What is on now in each hall, what comes next, and the whole day at a glance. All times are Riyadh time. The program is preliminary and subject to change.</p>
+                <p class="hub-lead">What is on now in each hall, what comes next, and the whole day at a glance. All times are Riyadh time. <span data-preliminary>The program is preliminary and subject to change.</span></p>
             </div>
             <div class="hub-body"></div>
             <p class="hub-fallback" hidden>The live schedule could not load. <a href="Ceremony">Open the full program</a>.</p>
@@ -159,7 +159,7 @@
                         <h2 class="hx-h" id="getAppTitle">The SAIRH app</h2>
                         <p class="hx-lead">Your pass, the program and the Research Passport, in one app.</p>
                     </div>
-                    <p class="dx-soon"><i class="bi bi-phone" aria-hidden="true"></i> Coming soon to the App Store and Google Play</p>
+                    <p class="dx-soon" data-app><i class="bi bi-phone" aria-hidden="true"></i> Coming soon to the App Store and Google Play</p>
                 </div>
                 <div class="dx-phones">
                     <div class="dx-ph one"><img src="<%= ResolveUrl("~/Content/images/phone/en-pass.webp") %>" alt="The Pass screen of the SAIRH app" width="585" height="1266" loading="lazy" decoding="async" /></div>

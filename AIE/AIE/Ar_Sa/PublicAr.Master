@@ -34,7 +34,7 @@
     <link href="<%= ResolveUrl("~/Content/css/liquid-glass-theme.css?v=20261225") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/chat.css?v=20261225") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/sairh-light.css?v=20261225") %>" rel="stylesheet" type="text/css" />
-    <link href="<%= ResolveUrl("~/Content/css/pages.css?v=20261225") %>" rel="stylesheet" type="text/css" />
+    <link href="<%= ResolveUrl("~/Content/css/pages.css?v=20261228") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/agenda.css?v=20261225") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/page-tops.css?v=20261225") %>" rel="stylesheet" type="text/css" />
     <link href="<%= ResolveUrl("~/Content/css/shell.css?v=20261225") %>" rel="stylesheet" type="text/css" />
@@ -219,7 +219,8 @@
             </div>
         </div>
 
-        <script src="<%= ResolveUrl("~/Scripts/chat.js?v=20261225") %>"></script>
+        <script src="<%= ResolveUrl("~/Scripts/chat.js?v=20261226") %>"></script>
+        <script src="<%= ResolveUrl("~/Content/js/summit-live.js?v=20261228") %>" defer data-summit="<%= ResolveUrl("~/api/content/summit") %>"></script>
     </form>
 </body>
 </html>

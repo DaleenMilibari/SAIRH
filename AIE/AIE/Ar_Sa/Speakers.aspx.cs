@@ -62,6 +62,7 @@ namespace AIE.Ar_Sa
             string path = pathObj.ToString().Trim();
             if (string.IsNullOrEmpty(path)) return string.Empty;
             if (path.StartsWith("~")) return ResolveUrl(path);
+            if (path.StartsWith("/api/media/")) return ResolveUrl("~" + path); // uploaded in the admin panel
             return path;
         }
 

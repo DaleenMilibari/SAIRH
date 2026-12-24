@@ -240,7 +240,7 @@
     if (sp.photo) {
       var im = new Image(); im.alt = ''; im.width = 48; im.height = 48; im.decoding = 'async';
       im.onload = function () { box.appendChild(im); box.classList.add('has'); };
-      im.src = photoBase + encodeURIComponent(sp.photo);
+      im.src = sp.photo.charAt(0) === '/' ? sp.photo : photoBase + encodeURIComponent(sp.photo); // an uploaded photo is an address
     }
     return box;
   }

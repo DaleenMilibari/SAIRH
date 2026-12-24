@@ -125,7 +125,7 @@
             <div class="pt-text">
                 <span class="pt-label"><i class="bi bi-people" aria-hidden="true"></i> ثلاثة مسارات على مدى يومين</span>
                 <h1 class="text-white">المتحدثون في القمة</h1>
-                <p class="text-secondary">تعرّف على المتحدثين في مسارات القمة الثلاثة، من أطباء الأشعة وباحثي الذكاء الاصطناعي والمبتكرين في المجال الصحي. البرنامج مبدئي وقابل للتعديل.</p>
+                <p class="text-secondary">تعرّف على المتحدثين في مسارات القمة الثلاثة، من أطباء الأشعة وباحثي الذكاء الاصطناعي والمبتكرين في المجال الصحي. <span data-preliminary>البرنامج مبدئي وقابل للتعديل.</span></p>
             </div>
             <div class="pt-art pt-faces" aria-hidden="true"><span data-t="A" style="--i:0"><img src="<%= ResolveUrl("~/Content/images/speakers/Fadwa-AlBawardi-Photo.jpg") %>" alt="" width="96" height="96" /></span><span data-t="B" style="--i:1"><img src="<%= ResolveUrl("~/Content/images/speakers/Abdulaziz-Almulhim-Photo.png") %>" alt="" width="96" height="96" /></span><span data-t="C" style="--i:2"><img src="<%= ResolveUrl("~/Content/images/speakers/Amal-Alsalamah-Photo.jpeg") %>" alt="" width="96" height="96" /></span><span data-t="C" style="--i:3"><img src="<%= ResolveUrl("~/Content/images/speakers/Mark-McEntee-Photo.jpeg") %>" alt="" width="96" height="96" /></span><span data-t="A" style="--i:4"><img src="<%= ResolveUrl("~/Content/images/speakers/Amna-Kashgari-Photo.jpg") %>" alt="" width="96" height="96" /></span><span data-t="B" style="--i:5"><img src="<%= ResolveUrl("~/Content/images/speakers/Hussain-Alarfaj-Photo.jpg") %>" alt="" width="96" height="96" /></span><span data-t="C" style="--i:6"><img src="<%= ResolveUrl("~/Content/images/speakers/Rasha-Alafaleg-Photo.jpeg") %>" alt="" width="96" height="96" /></span></div>
         </div>
@@ -305,5 +305,5 @@
 
     <!-- Interactive Scripts -->
     <script src="<%= ResolveUrl("~/Scripts/speakers.js?v=20261225") %>"></script>
-    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20261225") %>" defer data-speakers="<%= ResolveUrl("~/Content/data/speakers.json?v=20261225") %>"></script>
+    <script src="<%= ResolveUrl("~/Content/js/page-tops.js?v=20261225") %>" defer data-speakers="<%= ResolveUrl("~/api/content/speakers") %>"></script>
 </asp:Content>

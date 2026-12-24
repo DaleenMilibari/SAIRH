@@ -217,6 +217,7 @@
     <Content Include="Content\css\agenda.css" />
     <Content Include="Content\css\page-tops.css" />
     <Content Include="Content\js\track-cards.js" />
+    <Content Include="Content\js\summit-live.js" />
     <Content Include="Content\images\brand\sairh-mark.svg" />
     <Content Include="Content\images\favicon-16.png" />
     <Content Include="Content\images\favicon-32.png" />
@@ -263,6 +264,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\ChatController.cs" />
+    <Compile Include="Controllers\ContentController.cs" />
     <Compile Include="Ar_Sa\Ceremony.aspx.cs">
       <DependentUpon>Ceremony.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -330,6 +332,7 @@
     <Compile Include="Content\classes\MobileNumber.cs" />
     <Compile Include="Content\classes\RateLimit.cs" />
     <Compile Include="Content\classes\SpeakerService.cs" />
+    <Compile Include="Content\classes\SummitContent.cs" />
     <Compile Include="Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

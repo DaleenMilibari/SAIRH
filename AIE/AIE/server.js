@@ -583,6 +583,11 @@ function handleRequest(req, res) {
   const retired = { judges_m: 'Speakers', schedules_m: 'Schedules' }[clean];
   if (retired) { res.writeHead(301, { Location: '/' + retired }); return res.end(); }
 
+  // Without a database the real site answers with these files too (ContentController); there is no summit information to add.
+  const content = { 'api/content/agenda': 'agenda.json', 'api/content/speakers': 'speakers.json' }[clean];
+  if (content && req.method === 'GET') return send(res, 200, 'application/json; charset=utf-8', fs.readFileSync(path.join(BASE_DIR, 'Content/data', content)));
+  if (clean === 'api/content/summit') return send(res, 503, 'text/plain; charset=utf-8', 'No database');
+
   if (clean === 'api/chat/faqs' && req.method === 'GET') {
     return send(res, 200, 'application/json; charset=utf-8', fs.readFileSync(path.join(BASE_DIR, 'Content/data/faqs.json')));
   }

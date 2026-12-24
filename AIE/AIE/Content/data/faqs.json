@@ -43,8 +43,8 @@
         "id": "exhibitors",
         "questionAr": "من هم العارضون في المعرض المصاحب؟",
         "questionEn": "Who is exhibiting at the summit?",
-        "answerAr": "ستُعلن تفاصيل العارضين والبوثات، وتُنشر في صفحة المعرض بعد اعتمادها.",
-        "answerEn": "Exhibitor and booth details will be announced. They will appear on the Exhibition page once confirmed."
+        "answerAr": "ستُعلن تفاصيل العارضين والبوثات بعد اعتمادها.",
+        "answerEn": "Exhibitor and booth details will be announced once they are confirmed."
       },
       {
         "id": "take_part",
@@ -71,15 +71,15 @@
         "id": "agenda",
         "questionAr": "ما هو برنامج القمة على مدى اليومين؟",
         "questionEn": "What is the program over the two days?",
-        "answerAr": "البرنامج مبدئي وقابل للتعديل. اليوم الأول، الأحد 28 مارس 2027: الجلسات العلمية 09:00–10:30، واستراحة قهوة 10:30–11:00، والجلسات العلمية 11:00–12:00، والغداء والصلاة 12:00–13:00، والنقاشات العلمية والملصقات البحثية والمعرض 13:00–15:00، والتواصل وعرض الابتكارات 15:00–16:00. اليوم الثاني، الاثنين 29 مارس: جولة في المعرض 09:00–09:25، والحفل الرسمي 09:30–10:45، واستراحة قهوة 10:45–11:15، والجلسات العلمية 11:15–12:45، والغداء والصلاة 12:45–13:45، وورش العمل والملصقات وعرض الابتكارات 13:45–15:00، والختام والتواصل 15:00–16:00. جميع الأوقات بتوقيت الرياض، وتجد في صفحة البرنامج كل محاضرة وقاعتها.",
-        "answerEn": "The program is preliminary and subject to change. Day 1, Sunday 28 March 2027: scientific sessions 09:00–10:30, coffee break 10:30–11:00, scientific sessions 11:00–12:00, lunch and prayer 12:00–13:00, scientific discussions, research posters and exhibition 13:00–15:00, networking and innovation showcase 15:00–16:00. Day 2, Monday 29 March: tour of the exhibition 09:00–09:25, official ceremony 09:30–10:45, coffee break 10:45–11:15, scientific sessions 11:15–12:45, lunch and prayer 12:45–13:45, workshops, posters and innovation showcase 13:45–15:00, closing and networking 15:00–16:00. All times are Riyadh time. The Program page has each talk and its hall."
+        "answerAr": "تقام القمة يومي الأحد والاثنين 28 و29 مارس 2027، وتجد في صفحة البرنامج المواعيد والمحاضرات والقاعات. البرنامج مبدئي وقابل للتعديل.",
+        "answerEn": "The summit runs on Sunday and Monday, 28–29 March 2027. The Program page has the times, talks and halls. The program is preliminary and subject to change."
       },
       {
         "id": "speakers",
         "questionAr": "من هم المتحدثون في القمة؟",
         "questionEn": "Who is speaking at the summit?",
-        "answerAr": "واحد وعشرون متحدثًا في المسارات الثلاثة، من داخل المملكة وخارجها. تجد في صفحة المتحدثين نبذة عن كل متحدث. البرنامج مبدئي وقابل للتعديل.",
-        "answerEn": "Twenty-one speakers across the three tracks, from the Kingdom and abroad. The Speakers page has each speaker's profile. The program is preliminary and subject to change."
+        "answerAr": "عدد المتحدثين المعلنين: 21، من داخل المملكة وخارجها، على المسارات الثلاثة. وتجد في صفحة المتحدثين نبذة عن كل متحدث.",
+        "answerEn": "Speakers announced so far: 21, across the three tracks, from the Kingdom and abroad. The Speakers page has each speaker’s profile."
       }
     ]
   },
@@ -101,6 +101,62 @@
         "questionEn": "How can I register for the summit?",
         "answerAr": "لم يُفتح التسجيل بعد، وستُعلن تفاصيله في هذا الموقع وفي تطبيق SAIRH. للاستفسار راسل Rad-AI@iau.edu.sa.",
         "answerEn": "Registration has not opened yet. Details will be announced on this website and in the SAIRH app. For questions, email Rad-AI@iau.edu.sa."
+      }
+    ]
+  },
+  {
+    "categoryId": "visit_and_help",
+    "categoryNameAr": "الزيارة واستخدام الموقع",
+    "categoryNameEn": "Visiting and Using the Website",
+    "questions": [
+      {
+        "id": "venue",
+        "questionAr": "أين مقر القمة وكيف أصل إليه؟",
+        "questionEn": "Where is the venue and how do I get there?",
+        "answerAr": "تُقام القمة في فندق جراند حياة الخبر بالمنطقة الشرقية. وستُعلن تفاصيل الوصول والمواقف لاحقًا.",
+        "answerEn": "The summit is held at the Grand Hyatt Hotel in Al Khobar, Eastern Province. Travel and parking details will be announced."
+      },
+      {
+        "id": "find_talk",
+        "questionAr": "كيف أجد محاضرة أو السيرة الذاتية لمتحدث؟",
+        "questionEn": "How do I find a talk or a speaker's CV?",
+        "answerAr": "تعرض صفحة البرنامج اليومين مع وقت كل محاضرة وقاعتها، وفي صفحة المتحدثين نبذة كل متحدث وسيرته الذاتية.",
+        "answerEn": "The Program page shows both days, with each talk's time and hall. The Speakers page has each speaker's profile and CV."
+      },
+      {
+        "id": "language_theme",
+        "questionAr": "كيف أغيّر اللغة أو أفعّل المظهر الداكن؟",
+        "questionEn": "How do I switch to Arabic or dark mode?",
+        "answerAr": "استخدم زر اللغة في أعلى أي صفحة. أما مفتاح المظهر الفاتح والداكن فتجده بجانبه في الموقع، وفي حسابك داخل التطبيق.",
+        "answerEn": "Use the language button at the top of any page. The light and dark switch is next to it on the website, and in your account in the app."
+      },
+      {
+        "id": "contact",
+        "questionAr": "كيف أتواصل مع المنظمين؟",
+        "questionEn": "How do I contact the organizers?",
+        "answerAr": "أرسل رسالة من صفحة «تواصل معنا»، أو راسل Rad-AI@iau.edu.sa.",
+        "answerEn": "Send a message from the Contact page, or email Rad-AI@iau.edu.sa."
+      },
+      {
+        "id": "news",
+        "questionAr": "كيف تصلني أخبار القمة؟",
+        "questionEn": "How can I receive summit news?",
+        "answerAr": "في صفحة «تواصل معنا» حدّد «أرسلوا إليّ أخبار SAIRH وعروضها» ثم أرسل رسالتك.",
+        "answerEn": "On the Contact page, tick “Send me SAIRH news and offers” and send your message."
+      },
+      {
+        "id": "privacy",
+        "questionAr": "ماذا يحدث للمعلومات التي أرسلها؟",
+        "questionEn": "What happens to the information I send?",
+        "answerAr": "جامعة الإمام عبد الرحمن بن فيصل هي المسؤولة عن البيانات المجموعة هنا. ويوضّح إشعار الخصوصية، ورابطه أسفل كل صفحة في الموقع وفي صفحة «تواصل معنا» بالتطبيق، ما يُجمع وكيف تمارس حقوقك.",
+        "answerEn": "Imam Abdulrahman Bin Faisal University is responsible for the data collected here. The Privacy notice, linked at the bottom of every website page and on the app’s Contact page, explains what is collected and how to use your rights."
+      },
+      {
+        "id": "app",
+        "questionAr": "هل يوجد تطبيق لقمة SAIRH؟",
+        "questionEn": "Is there a SAIRH app?",
+        "answerAr": "تطبيق SAIRH قريبًا، وسيُعلن عنه في هذا الموقع.",
+        "answerEn": "The SAIRH app is coming soon. It will be announced on this website."
       }
     ]
   }

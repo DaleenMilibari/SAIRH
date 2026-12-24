@@ -309,6 +309,7 @@
 
         addUserBubble(questionText);
         addBotBubble(answerText, 'faq');
+        remember(questionText, answerText);
 
         // Offer returning to categories or picking more questions
         const t = UI_TEXT[currentLang];
@@ -319,7 +320,15 @@
         }]);
     }
 
+    // The last few messages go with each question, so a follow-up ("and the second day?") is understood.
+    let history = [];
+
+    function remember(question, answer) {
+        history = history.concat({ role: 'user', text: question }, { role: 'model', text: answer }).slice(-6);
+    }
+
     function resetConversation() {
+        history = [];
         const box = $('chat-messages');
         if (box) {
             box.innerHTML = '';
@@ -353,7 +362,7 @@
                     'Content-Type': 'application/json',
                     'Accept': 'application/json'
                 },
-                body: JSON.stringify({ message: text, language: currentLang })
+                body: JSON.stringify({ message: text, language: currentLang, history: history })
             });
 
             const data = await response.json().catch(() => ({}));
@@ -370,6 +379,7 @@
                 }
             } else {
                 addBotBubble(data.answer || UI_TEXT[currentLang].error, data.source || 'gemini');
+                if (data.answer) remember(text, data.answer);
             }
         } catch (error) {
             if (typingRow) typingRow.remove();

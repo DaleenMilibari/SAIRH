@@ -55,7 +55,7 @@
                             <div class="contact-channel-icon"><i class="bi bi-phone"></i></div>
                             <div>
                                 <div class="contact-channel-label">The SAIRH app</div>
-                                <div class="contact-channel-val">Coming soon to the App Store and Google Play</div>
+                                <div class="contact-channel-val" data-app>Coming soon to the App Store and Google Play</div>
                             </div>
                         </div>
                     </div>

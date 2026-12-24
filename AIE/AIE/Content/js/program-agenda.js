@@ -63,7 +63,7 @@
     if (sp.photo && !/Speaker-Photo|placeholder/i.test(sp.photo)) {
       var im = new Image(); im.alt = ''; im.decoding = 'async';
       im.onload = function () { a.appendChild(im); };
-      im.src = photos + encodeURIComponent(sp.photo);
+      im.src = sp.photo.charAt(0) === '/' ? sp.photo : photos + encodeURIComponent(sp.photo); // an uploaded photo is an address
     }
     return a;
   }

@@ -421,3 +421,32 @@ html[dir="rtl"] .tk:hover::before { transform: translateX(-13px); }
   .pv-short { grid-column: 1; grid-row: auto; }
   .pv-body { grid-column: 1; grid-row: auto; }
 }
+
+/* What organisers post in the admin panel (Content/js/summit-live.js): notices, announced partners, the app's address. */
+.sx-notices { position: relative; z-index: 1; display: grid; gap: 10px; padding-block: 92px 0; }
+#content .sx-after-notices { padding-top: 24px !important; }
+@media (max-width: 991px) { .sx-notices { padding-block-start: 76px; } }
+.sx-notice { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; padding: 12px 16px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--cyan) 45%, transparent); background: color-mix(in srgb, var(--cyan) 13%, var(--secondary)); text-align: start; }
+.sx-notice > i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: color-mix(in srgb, var(--cyan) 20%, transparent); font-size: 1.2rem; color: var(--accent-ink); }
+.sx-notice > i::before { vertical-align: 0; }
+#content .sx-notice p { margin: 0 !important; text-align: start !important; line-height: 1.6 !important; overflow-wrap: anywhere; }
+.sx-notice b { display: block; font-size: 1rem; font-weight: 800; color: var(--text); }
+.sx-notice span { display: block; font-size: .9375rem; color: var(--text-2); }
+#content .sx-notice a.sx-notice-go, #content a.sx-openapp, .contact-channel-val a.sx-openapp { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 44px; padding: 0 24px; border-radius: 999px; background: var(--cyan); color: #02050e !important; font-weight: 800; line-height: 1.2; text-align: center; text-decoration: none; }
+:root[data-theme="light"] #content .sx-notice a.sx-notice-go, :root[data-theme="light"] #content a.sx-openapp { background: #0369a1; color: #fff !important; }
+#content .dx-soon a.sx-openapp { margin: 0; }
+.pw-named { max-width: 1080px; margin: 0 auto 32px; text-align: center; }
+#content .pw-named h3 { margin: 0 0 14px !important; font-size: 1.125rem !important; font-weight: 800 !important; color: var(--text) !important; text-align: center !important; text-shadow: none !important; }
+.pw-named ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.pw-named li { display: flex; width: 13.5rem; max-width: 100%; }
+.pw-named li > * { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 12px; box-sizing: border-box; min-height: 132px; padding: 18px 14px; border-radius: 18px; border: 1px solid var(--line); background: rgba(var(--d-raised-rgb, 14, 28, 66), .55); text-decoration: none; }
+:root[data-theme="light"] .pw-named li > * { background: #fff; }
+.pw-named img { display: block; box-sizing: border-box; width: 100%; height: 68px; padding: 6px 10px; border-radius: 10px; background: #fff; object-fit: contain; }
+.pw-named b { font-size: .9375rem; font-weight: 700; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+#content .pw-named a:hover { border-color: var(--cyan); text-decoration: none; }
+.pw-named a:focus-visible, .sx-notice a:focus-visible, a.sx-openapp:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+@media (max-width: 575px) {
+  .sx-notice { grid-template-columns: 44px minmax(0, 1fr); }
+  .sx-notice a.sx-notice-go { grid-column: 1 / -1; margin-block-start: 8px; }
+  .pw-named li { width: calc(50% - 7px); }
+}

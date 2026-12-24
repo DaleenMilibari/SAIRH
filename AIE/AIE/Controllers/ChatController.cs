@@ -17,6 +17,14 @@ namespace AIE.Controllers
     {
         public string Message { get; set; }
         public string Language { get; set; }
+        public List<ChatTurn> History { get; set; }
+    }
+
+    /// <summary>One earlier message of the same conversation: "user" or "model".</summary>
+    public class ChatTurn
+    {
+        public string Role { get; set; }
+        public string Text { get; set; }
     }
 
     [RoutePrefix("api/chat")]
@@ -72,12 +80,16 @@ namespace AIE.Controllers
             // 2. Call Gemini
             if (RateLimit.Over("chat-day", "everyone", MaxAsksPerDay, TimeSpan.FromDays(1)))
                 return Content((System.Net.HttpStatusCode)429, "The assistant has answered all it can for today. Please try again tomorrow.");
-            var aiAnswer = await CallGeminiAsync(request.Message.Trim(), language);
+            var aiAnswer = await CallGeminiAsync(request.Message.Trim(), language, request.History);
             return Ok(new { answer = aiAnswer, source = "gemini" });
         }
 
         private string LoadFaqsJson()
         {
+            // what the organisers have now; the file is for when the database can't be read
+            var live = SummitContent.Faqs();
+            if (live != null) return live.ToString(Formatting.None);
+
             if (_faqsCache != null && (DateTime.UtcNow - _faqsCacheTime).TotalMinutes < 10)
             {
                 return _faqsCache;
@@ -124,7 +136,7 @@ namespace AIE.Controllers
             return null;
         }
 
-        private async Task<string> CallGeminiAsync(string userMessage, string language)
+        private async Task<string> CallGeminiAsync(string userMessage, string language, List<ChatTurn> history)
         {
             var isArabic = language == "ar";
             var apiKey = WebConfigurationManager.AppSettings["Gemini:ApiKey"];
@@ -149,10 +161,7 @@ namespace AIE.Controllers
             var requestBody = new
             {
                 systemInstruction = new { parts = new[] { new { text = systemPrompt } } },
-                contents = new[]
-                {
-                    new { role = "user", parts = new[] { new { text = userMessage } } }
-                },
+                contents = Conversation(history, userMessage),
                 generationConfig = new { maxOutputTokens = 4096, thinkingConfig = new { thinkingLevel = "low" } }
             };
 
@@ -198,13 +207,28 @@ namespace AIE.Controllers
             }
         }
 
+        /// <summary>The last few messages, then this one, so "and the second day?" is understood. It comes from the browser, so it is
+        /// cut to size and starts with a question.</summary>
+        private static List<object> Conversation(List<ChatTurn> history, string userMessage)
+        {
+            var turns = new List<object>();
+            var recent = (history ?? new List<ChatTurn>()).Where(t => t != null && !string.IsNullOrWhiteSpace(t.Text) && (t.Role == "user" || t.Role == "model")).ToList();
+            foreach (var t in recent.Skip(Math.Max(0, recent.Count - 6)).SkipWhile(t => t.Role != "user"))
+                turns.Add(new { role = t.Role, parts = new[] { new { text = t.Text.Length > 1000 ? t.Text.Substring(0, 1000) : t.Text } } });
+            turns.Add(new { role = "user", parts = new[] { new { text = userMessage } } });
+            return turns;
+        }
+
         private string BuildSystemPrompt()
         {
             var sb = new StringBuilder();
             sb.AppendLine("You are the assistant on the website of SAIRH 2027, the Saudi AI Summit in Radiology and Health Innovation, 28-29 March 2027.");
             sb.AppendLine("Answer concisely and professionally. Use ONLY the summit information below.");
             sb.AppendLine("If the answer is not covered by it, say you do not have that information and suggest contacting the summit organizers. Do not invent dates, names, prices or links.");
-            sb.AppendLine("Partners, sponsors and exhibitors have not been announced. Never name any organization or company as a partner, sponsor, exhibitor or participant, even if asked whether a particular one is taking part.");
+            var announced = (SummitContent.Summit()?["companies"] as JArray)?.Select(c => (string)c["name"] + " (" + (string)c["kind"] + ")").ToList();
+            sb.AppendLine(announced == null || announced.Count == 0
+                ? "Partners, sponsors and exhibitors have not been announced. Never name any organization or company as a partner, sponsor, exhibitor or participant, even if asked whether a particular one is taking part."
+                : "The announced partners, sponsors and exhibitors are only these: " + string.Join("; ", announced) + ". Never name any other organization or company as taking part.");
             sb.AppendLine("Do not give medical advice, and do not ask for personal or health information.");
             sb.AppendLine("Always reply in the same language as the user's question (Arabic or English).");
             sb.AppendLine();
@@ -233,6 +257,13 @@ namespace AIE.Controllers
             catch
             {
                 // Return basic prompt if parsing fails
+            }
+
+            var talks = SummitContent.Talks();
+            if (!string.IsNullOrEmpty(talks))
+            {
+                sb.AppendLine("## The talks (preliminary unless said otherwise; English title / Arabic title)");
+                sb.Append(talks);
             }
 
             return sb.ToString();

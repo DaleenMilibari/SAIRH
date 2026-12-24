@@ -54,7 +54,7 @@
                             <div class="contact-channel-icon"><i class="bi bi-phone"></i></div>
                             <div>
                                 <div class="contact-channel-label">تطبيق SAIRH</div>
-                                <div class="contact-channel-val">قريبًا في متاجر التطبيقات</div>
+                                <div class="contact-channel-val" data-app>قريبًا في متاجر التطبيقات</div>
                             </div>
                         </div>
                     </div>
