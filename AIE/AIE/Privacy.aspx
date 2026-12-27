@@ -25,7 +25,7 @@
                     <li>The website has no advertising or tracking cookies.</li>
                     <li>Questions or requests:<br /><a href="mailto:Rad-AI@iau.edu.sa"><bdi dir="ltr">Rad-AI@iau.edu.sa</bdi></a></li>
                 </ul>
-                <p class="pv-date">Last updated 22 December 2026</p>
+                <p class="pv-date">Last updated 27 December 2026</p>
             </aside>
             <div class="pv-body">
                 <h2>Who is responsible</h2>
@@ -35,6 +35,7 @@
                     <div><dt>When you write to us</dt><dd>Your name, email address and message, and your mobile number if you add it.</dd></div>
                     <div><dt>When you use the assistant</dt><dd>The questions you type.</dd></div>
                     <div><dt>When you visit the website</dt><dd>Technical records that servers keep, such as your IP address, browser type and the time of the visit. Your light or dark choice is saved on your own device.</dd></div>
+                    <div><dt>When you use the phone app</dt><dd>The camera is used only to read booth and pass codes: no picture is taken or kept. The app asks our server for updates to its screens, which leaves the same technical records as a visit.</dd></div>
                     <div><dt>When you create an account in the app</dt><dd>Your name, email address and password (stored in scrambled form), and your mobile number, organization, job title, specialty and LinkedIn link if you add them.</dd></div>
                     <div><dt>When you register for the summit</dt><dd>Your category, registration and payment status, and the transfer receipt or proof of category you send.</dd></div>
                     <div><dt>At the summit</dt><dd>Your pass code, your entry, the booths you collect stamps from, your interests if you plan a route, and your certificate.</dd></div>
@@ -77,7 +78,7 @@
                     <li>ask for it to be destroyed when it is no longer needed</li>
                     <li>withdraw your consent at any time</li>
                 </ul>
-                <p>To use any of these, write to <a href="mailto:Rad-AI@iau.edu.sa"><bdi dir="ltr">Rad-AI@iau.edu.sa</bdi></a>. We reply within 30 days; if a request needs longer, we tell you why.</p>
+                <p>In the app you can delete your account yourself: open Me, then Delete my account. To use any of these, write to <a href="mailto:Rad-AI@iau.edu.sa"><bdi dir="ltr">Rad-AI@iau.edu.sa</bdi></a>. We reply within 30 days; if a request needs longer, we tell you why.</p>
                 <h2>Complaints</h2>
                 <p>If our reply does not satisfy you, you can complain to the <a href="https://sdaia.gov.sa" target="_blank" rel="noopener noreferrer">Saudi Data and AI Authority (SDAIA)</a>.</p>
                 <h2>Changes to this notice</h2>
