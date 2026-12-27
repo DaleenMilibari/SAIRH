@@ -78,7 +78,7 @@
                     <li>ask for it to be destroyed when it is no longer needed</li>
                     <li>withdraw your consent at any time</li>
                 </ul>
-                <p>In the app you can delete your account yourself: open Me, then Delete my account. To use any of these, write to <a href="mailto:Rad-AI@iau.edu.sa"><bdi dir="ltr">Rad-AI@iau.edu.sa</bdi></a>. We reply within 30 days; if a request needs longer, we tell you why.</p>
+                <p>In the app you can delete your account yourself: open Me, tap your name, then Delete my account. To use any of these, write to <a href="mailto:Rad-AI@iau.edu.sa"><bdi dir="ltr">Rad-AI@iau.edu.sa</bdi></a>. We reply within 30 days; if a request needs longer, we tell you why.</p>
                 <h2>Complaints</h2>
                 <p>If our reply does not satisfy you, you can complain to the <a href="https://sdaia.gov.sa" target="_blank" rel="noopener noreferrer">Saudi Data and AI Authority (SDAIA)</a>.</p>
                 <h2>Changes to this notice</h2>
